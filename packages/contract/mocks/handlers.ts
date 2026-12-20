@@ -56,15 +56,15 @@ const SID = {
 const SEED_SANGEET = seed.events.find((e: Any) => e.type === "sangeet").id;
 
 const ERROR_TEXT: Record<string, { message: string; messageHi: string }> = {
-  VALIDATION_FAILED: { message: "Body fails the schema.", messageHi: "Form mein kuch gadbad hai. Dobara dekh lo." },
+  VALIDATION_FAILED: { message: "Body fails the schema.", messageHi: "Form mein kuch galat hai. Dobara check karo." },
   UNAUTHENTICATED: { message: "Missing or expired token.", messageHi: "Login dobara kar lo." },
   NOT_FOUND: { message: "Unknown id or not your shaadi.", messageHi: "Yeh nahi mila." },
   VERSION_CONFLICT: { message: "This item changed since you loaded it.", messageHi: "Kisi aur ne pehle badal diya. Naya version dekh lo." },
   DUPLICATE: { message: "A shaadi with this title already exists for you.", messageHi: "Isi naam ki shaadi pehle se hai." },
   TOO_LARGE: { message: "Voice note over 5 minutes or 25 MB, or over 1,000 guests.", messageHi: "Bahut bada hai. Chhota karke bhejo." },
-  RULE_INVALID: { message: "Rule refers to a guest, family or feature that does not exist.", messageHi: "Niyam kisi aise vyakti se juda hai jo list mein nahi." },
-  TABLE_FULL: { message: "That table is already full.", messageHi: "Yeh table bhar chuka hai." },
-  RATE_LIMITED: { message: "More than 3 solve jobs running for one user.", messageHi: "Bahut saare solve chal rahe hain. Thoda ruk jao." },
+  RULE_INVALID: { message: "Rule refers to a guest, family or feature that does not exist.", messageHi: "Ye niyam ek aise mehmaan ka hai jo list mein nahi hai." },
+  TABLE_FULL: { message: "That table is already full.", messageHi: "Ye table bhar gaya hai." },
+  RATE_LIMITED: { message: "More than 3 solve jobs running for one user.", messageHi: "Pehle se seating ban rahi hai. Thoda ruko." },
   INTERNAL: { message: "Something broke on our side.", messageHi: "Server mein gadbad ho gayi. Thodi der baad try karo." },
 };
 const STATUS_FOR: Record<string, number> = {
@@ -288,7 +288,7 @@ function jobPayload(job: MockJob): Any {
     return {
       id: job.id, weddingId: job.weddingId, eventId: job.eventId, mode: job.mode,
       status: "infeasible", stage: "saving", progress: 100, planId: null, clashIds: openIds,
-      message: "Shartein aapas mein lad rahi hain. Panga pehle suljhao!",
+      message: "Kuch niyam aapas mein takra rahe hain. Pehle clash theek karo!",
       messageEn: "Some rules conflict with each other; clear the clash first.",
     };
   }

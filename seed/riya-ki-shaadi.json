@@ -2807,7 +2807,7 @@
         "kind": "manual"
       },
       "status": "active",
-      "reasonText": "Dadi Gulab table par hi baithengi",
+      "reasonText": "Dadi sirf Gulab table par baithengi",
       "reasonTextEn": "Dadi insists on the Gulab table",
       "createdAt": "2026-12-20T07:33:58.000Z",
       "updatedAt": "2026-12-20T07:33:59.000Z",
@@ -2836,7 +2836,7 @@
         "kind": "manual"
       },
       "status": "active",
-      "reasonText": "Iyer parivaar DJ wali table se door rahe",
+      "reasonText": "Iyer parivaar ko DJ se door bithao",
       "reasonTextEn": "Keep the Iyer family away from the DJ-side table",
       "createdAt": "2026-12-20T07:34:00.000Z",
       "updatedAt": "2026-12-20T07:34:01.000Z",
@@ -2867,7 +2867,7 @@
         "kind": "manual"
       },
       "status": "active",
-      "reasonText": "Do icebreaker tables dono side ke hon",
+      "reasonText": "Do tables par dono side ke log mila kar bithao",
       "reasonTextEn": "Keep two icebreaker tables mixed across both sides",
       "createdAt": "2026-12-20T07:34:02.000Z",
       "updatedAt": "2026-12-20T07:34:03.000Z",
@@ -2896,7 +2896,7 @@
         "kind": "manual"
       },
       "status": "active",
-      "reasonText": "Arora aur Sethi uncle ki ladai ho jaati hai",
+      "reasonText": "Arora aur Sethi uncle ki ladai ho jaati hai, door bithao",
       "reasonTextEn": "The Arora and Sethi uncles argue; keep them apart",
       "createdAt": "2026-12-20T07:34:04.000Z",
       "updatedAt": "2026-12-20T07:34:05.000Z",
@@ -2921,7 +2921,7 @@
         "kind": "manual"
       },
       "status": "active",
-      "reasonText": "Guptas ek saath bithao",
+      "reasonText": "Gupta parivaar ek saath baithe",
       "reasonTextEn": "Keep the Gupta family together",
       "createdAt": "2026-12-20T07:34:06.000Z",
       "updatedAt": "2026-12-20T07:34:07.000Z",
@@ -2966,7 +2966,7 @@
         "kind": "manual"
       },
       "status": "active",
-      "reasonText": "Barde buzurg heater ke paas baithenge",
+      "reasonText": "Bade buzurg heater ke paas baithenge",
       "reasonTextEn": "The elders need seats near the heater",
       "createdAt": "2026-12-20T07:34:08.000Z",
       "updatedAt": "2026-12-20T07:34:09.000Z",
@@ -5635,7 +5635,7 @@
       "eventId": "evt_01JF9ASANGEET00000000",
       "status": "open",
       "kind": "feature_capacity",
-      "headline": "Heater ke paas sirf 10 kursiyan, par 14 log garmi maang rahe hain!",
+      "headline": "Heater ke paas sirf 10 kursiyan hain, par 14 logon ko garam jagah chahiye!",
       "headlineEn": "Only 10 seats near the heater, but 14 guests need warmth!",
       "explanation": "14 guests need a warm seat. Only Table Gulab (10 seats) has warmth above 70.",
       "explanationEn": "14 guests need a warm seat. Only Table Gulab (10 seats) has warmth above 70.",
@@ -5672,7 +5672,7 @@
         },
         {
           "id": "opt_soften",
-          "label": "4 logon ki garmi wali shart narm karo",
+          "label": "4 logon ki garam-jagah wali maang optional kar do",
           "labelEn": "Soften the warm-seat rules of 4 guests",
           "effect": "Turns 4 youngest warm-seat rules soft",
           "effectEn": "Turns 4 youngest warm-seat rules soft",
@@ -5680,7 +5680,7 @@
         },
         {
           "id": "opt_bigger_table",
-          "label": "Gulab ko 14 seat ka banao",
+          "label": "Gulab table ko 14 kursiyon wala bana do",
           "labelEn": "Make Gulab a 14-seat table",
           "effect": "Changes Gulab to a 14-seat long table",
           "effectEn": "Changes Gulab to a 14-seat long table",

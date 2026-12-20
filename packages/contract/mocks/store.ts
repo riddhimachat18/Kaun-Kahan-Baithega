@@ -269,18 +269,18 @@ export function jobProgress(job: MockJob, now = Date.now()): JobProgress {
 export function jobMessage(mode: string, tablesChanged: number, notifiedMoved: number): { message: string; messageEn: string } {
   if (mode === "repair" && notifiedMoved === 0) {
     return {
-      message: `Sirf ${tablesChanged} tables hile, baaki sab apni jagah!`,
+      message: `Sirf ${tablesChanged} tables mein badlaav hua, baaki sab apni jagah par hain!`,
       messageEn: `Only ${tablesChanged} tables changed; everyone else kept their seat.`,
     };
   }
   if (notifiedMoved > 0) {
     return {
-      message: `${notifiedMoved} pakke mehmaan hilane pade. Unko phir se batana hoga!`,
+      message: `${notifiedMoved} aise mehmaanon ki seat badli jinhe pehle bata diya tha. Unhe phir se batana hoga!`,
       messageEn: `${notifiedMoved} notified guests had to move; tell them again!`,
     };
   }
   return {
-    message: "Sab bith gaye! Har mehmaan ki jagah tay hai.",
+    message: "Sab baith gaye! Har mehmaan ki seat pakki hai.",
     messageEn: "Everyone is seated; every guest has a place.",
   };
 }

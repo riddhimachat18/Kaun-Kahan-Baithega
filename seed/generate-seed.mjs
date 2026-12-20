@@ -347,13 +347,13 @@ rules.push(rule(3, { type: "away_from_feature", strength: "hard", subjects: [S(i
 rules.push(rule(4, { type: "together", strength: "soft", weight: 60, subjects: [S(ids.pinky), S(ids.bunty)], reasonText: "Pinky aur Bunty ko saath bitha do", reasonTextEn: "Seat Pinky and Bunty together if possible", status: "proposed", confidence: 0.88, source: { kind: "gossip", gossipId: "gsp_01JF96SEEDGOSSIP000", quotes: ["Ho sake to Pinky aur Bunty ko saath bitha dena"] } }));
 rules.push(rule(5, { type: "kids_with_family", strength: "hard", subjects: [F("Sharma parivaar, Lucknow"), F("Malhotra parivaar, Jaipur")], reasonText: "Bachche apni mummy ke saath hi baithenge", reasonTextEn: "Children sit with their own family" }));
 rules.push(rule(6, { type: "accessible_seat", strength: "hard", subjects: [S(ids.sudha)], reasonText: "Sudha bua wheelchair par hain", reasonTextEn: "Sudha bua uses a wheelchair; she needs an accessible table" }));
-rules.push(rule(7, { type: "fixed_table", strength: "soft", weight: 50, subjects: [S(ids.dadiMalhotra)], target: { tableId: tblId["Gulab"] }, reasonText: "Dadi Gulab table par hi baithengi", reasonTextEn: "Dadi insists on the Gulab table", scope: { eventIds: [EV.sangeet] } }));
-rules.push(rule(8, { type: "not_table", strength: "soft", weight: 30, subjects: [F("Iyer parivaar, Chennai")], target: { tableId: tblId["Surajmukhi"] }, reasonText: "Iyer parivaar DJ wali table se door rahe", reasonTextEn: "Keep the Iyer family away from the DJ-side table", scope: { eventIds: [EV.sangeet] } }));
-rules.push(rule(9, { type: "same_side_mix", strength: "soft", weight: 40, subjects: [F("Sharma parivaar, Lucknow"), F("Malhotra parivaar, Jaipur")], reasonText: "Do icebreaker tables dono side ke hon", reasonTextEn: "Keep two icebreaker tables mixed across both sides", scope: { eventIds: [EV.sangeet] } }));
-rules.push(rule(10, { type: "apart", strength: "soft", weight: 70, subjects: [S(adultOf("Arora parivaar, Jalandhar")), S(adultOf("Sethi parivaar, Ludhiana"))], reasonText: "Arora aur Sethi uncle ki ladai ho jaati hai", reasonTextEn: "The Arora and Sethi uncles argue; keep them apart" }));
-rules.push(rule(11, { type: "together", strength: "soft", weight: 85, subjects: [F("Gupta parivaar, Kanpur")], reasonText: "Guptas ek saath bithao", reasonTextEn: "Keep the Gupta family together" }));
+rules.push(rule(7, { type: "fixed_table", strength: "soft", weight: 50, subjects: [S(ids.dadiMalhotra)], target: { tableId: tblId["Gulab"] }, reasonText: "Dadi sirf Gulab table par baithengi", reasonTextEn: "Dadi insists on the Gulab table", scope: { eventIds: [EV.sangeet] } }));
+rules.push(rule(8, { type: "not_table", strength: "soft", weight: 30, subjects: [F("Iyer parivaar, Chennai")], target: { tableId: tblId["Surajmukhi"] }, reasonText: "Iyer parivaar ko DJ se door bithao", reasonTextEn: "Keep the Iyer family away from the DJ-side table", scope: { eventIds: [EV.sangeet] } }));
+rules.push(rule(9, { type: "same_side_mix", strength: "soft", weight: 40, subjects: [F("Sharma parivaar, Lucknow"), F("Malhotra parivaar, Jaipur")], reasonText: "Do tables par dono side ke log mila kar bithao", reasonTextEn: "Keep two icebreaker tables mixed across both sides", scope: { eventIds: [EV.sangeet] } }));
+rules.push(rule(10, { type: "apart", strength: "soft", weight: 70, subjects: [S(adultOf("Arora parivaar, Jalandhar")), S(adultOf("Sethi parivaar, Ludhiana"))], reasonText: "Arora aur Sethi uncle ki ladai ho jaati hai, door bithao", reasonTextEn: "The Arora and Sethi uncles argue; keep them apart" }));
+rules.push(rule(11, { type: "together", strength: "soft", weight: 85, subjects: [F("Gupta parivaar, Kanpur")], reasonText: "Gupta parivaar ek saath baithe", reasonTextEn: "Keep the Gupta family together" }));
 // rules 12-14: hard warm-seat rules covering all 14 elders at the Sangeet -> feature_capacity clash
-rules.push(rule(12, { type: "near_feature", strength: "hard", subjects: warmGuestIds.slice(0, 5).map(S), target: { featureType: "heater" }, reasonText: "Barde buzurg heater ke paas baithenge", reasonTextEn: "The elders need seats near the heater", scope: { eventIds: [EV.sangeet] } }));
+rules.push(rule(12, { type: "near_feature", strength: "hard", subjects: warmGuestIds.slice(0, 5).map(S), target: { featureType: "heater" }, reasonText: "Bade buzurg heater ke paas baithenge", reasonTextEn: "The elders need seats near the heater", scope: { eventIds: [EV.sangeet] } }));
 rules.push(rule(13, { type: "near_feature", strength: "hard", subjects: warmGuestIds.slice(5, 10).map(S), target: { featureType: "heater" }, reasonText: "Thand mein garmi zaroori hai", reasonTextEn: "They cannot sit in the cold corner", scope: { eventIds: [EV.sangeet] } }));
 rules.push(rule(14, { type: "near_feature", strength: "hard", subjects: warmGuestIds.slice(10, 14).map(S), target: { featureType: "heater" }, reasonText: "Ghutne kharab hain, garam jagah do", reasonTextEn: "Warm seats for the remaining elders", scope: { eventIds: [EV.sangeet] } }));
 rules.push(rule(15, { type: "away_from_feature", strength: "soft", weight: 60, subjects: [S(ids.chitra), S(ids.meera)], target: { featureType: "dj_speaker" }, reasonText: "Chitra aur Meera DJ se door rahen", reasonTextEn: "Chitra and Meera prefer to sit away from the DJ", scope: { eventIds: [EV.sangeet] } }));
@@ -419,7 +419,7 @@ events.find((e) => e.id === EV.sangeet).currentPlanId = PLAN_ID;
 const clashId = "clh_01JF99WARMSEATCLASH000";
 const openClash = {
   id: clashId, eventId: EV.sangeet, status: "open", kind: "feature_capacity",
-  headline: "Heater ke paas sirf 10 kursiyan, par 14 log garmi maang rahe hain!",
+  headline: "Heater ke paas sirf 10 kursiyan hain, par 14 logon ko garam jagah chahiye!",
   headlineEn: "Only 10 seats near the heater, but 14 guests need warmth!",
   explanation: "14 guests need a warm seat. Only Table Gulab (10 seats) has warmth above 70.",
   explanationEn: "14 guests need a warm seat. Only Table Gulab (10 seats) has warmth above 70.",
@@ -427,8 +427,8 @@ const openClash = {
   guestIds: warmGuestIds,
   options: [
     { id: "opt_add_heater", label: "Ek aur heater lagao", labelEn: "Add one more heater", effect: "Adds a heater next to Table Chameli (layout change)", effectEn: "Adds a heater next to Table Chameli (layout change)", cost: "low", recommended: true },
-    { id: "opt_soften", label: "4 logon ki garmi wali shart narm karo", labelEn: "Soften the warm-seat rules of 4 guests", effect: "Turns 4 youngest warm-seat rules soft", effectEn: "Turns 4 youngest warm-seat rules soft", cost: "medium" },
-    { id: "opt_bigger_table", label: "Gulab ko 14 seat ka banao", labelEn: "Make Gulab a 14-seat table", effect: "Changes Gulab to a 14-seat long table", effectEn: "Changes Gulab to a 14-seat long table", cost: "low" },
+    { id: "opt_soften", label: "4 logon ki garam-jagah wali maang optional kar do", labelEn: "Soften the warm-seat rules of 4 guests", effect: "Turns 4 youngest warm-seat rules soft", effectEn: "Turns 4 youngest warm-seat rules soft", cost: "medium" },
+    { id: "opt_bigger_table", label: "Gulab table ko 14 kursiyon wala bana do", labelEn: "Make Gulab a 14-seat table", effect: "Changes Gulab to a 14-seat long table", effectEn: "Changes Gulab to a 14-seat long table", cost: "low" },
   ],
   resolvedOptionId: null, detectedBy: "precheck",
   createdAt: "2026-12-20T08:05:00Z", updatedAt: "2026-12-20T08:05:00Z", version: 1,

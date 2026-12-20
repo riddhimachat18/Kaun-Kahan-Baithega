@@ -110,3 +110,9 @@ Choices made where the specs were silent. Newest last.
 - Header: "Sambhal liya" SavePill removed from all pages (OfflineStrip still shows when offline).
 - Gup-Shup (S10): added hero banner (chatting chibis + counts of notes / rules pakka / rules waiting), a 3-step how-it-works strip, tappable example gossip bubbles that fill the text box, a confirmed-rules preview with link to Rules, and an avatar picker in place of the source dropdown. Copy for these lives in screens/gossip/GossipExtras.tsx so the shared i18n files stay untouched. Voice/text/poll logic unchanged.
 - Readable text on red: inside .kkb-carpet the ink tokens flip to cream/gold; cards, paper, cream/gold fills and form fields flip them back to dark ink (theme/index.css). Tailwind colours now go through a color-mix helper so opacity modifiers (text-gold-300/80, bg-velvet-900/70, border-gold-500/30) actually render; before, those classes produced no colour.
+
+## 2026-12-20 — Mandap floor plans, Seating floor view, copy pass (Claude)
+- Mandap: upload the venue's floor plan (image, stored per event in IndexedDB "kkb-floorplans"); hall width sets the scale and length follows the image. Fixtures (screens/hall/fixtures.ts) have fixed real sizes and are locked by default; tables render with chairs. Auto-place keeps existing table ids so current plans stay valid.
+- Seating: floor view (tables where Mandap put them, plan faintly behind, guests around each table) plus the card list; plain toolbar stats; searchable unseated tray.
+- Mock fix: solving an event with no plan now builds a plan from that event's tables instead of copying another event's plan.
+- Copy: rewrote ~170 Hinglish strings to plain everyday Hinglish, added missing keys (cta.solve and others that rendered raw), fixed seed/mock data lines (e.g. "Gulab table ko 14 kursiyon wala bana do").

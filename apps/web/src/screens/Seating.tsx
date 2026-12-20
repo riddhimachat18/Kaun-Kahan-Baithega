@@ -114,7 +114,7 @@ export function Seating() {
               events: s.events.map((e) => e.id === eventId ? { ...e, currentPlanId: j.planId! } : e),
             }));
             cacheSnapshot(wid);
-            if (j.message) toast({ kind: "success", title: j.message, avatar: "ladki", avatarName: "Didi" });
+            if (j.message) toast({ kind: "success", title: (useUiStore.getState().prefs.lang === "en" && (j as { messageEn?: string }).messageEn) || j.message, avatar: "ladki", avatarName: "Didi" });
             // Repairs carry a diff: open S15 automatically (design 5.3 step 7).
             if (pr.plan.diff) navigate(`/shaadi/${wid}/${eventId}/seating?diff=${pr.plan.id}`);
           }
