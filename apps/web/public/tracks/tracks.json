@@ -1,10 +1,7 @@
 {
   "tracks": [
-    { "id": "dhol-baraat", "title": "Dhol Baraat", "titleHi": "ढोल बारात", "mood": "baraat", "durationSec": 150, "file": "/tracks/dhol-baraat.mp3", "license": "placeholder-silence", "source": "generated locally; replace with a Pixabay/YouTube Audio Library track before the demo video" },
-    { "id": "shehnai-vivah", "title": "Shehnai Vivah", "titleHi": "शहनाई विवाह", "mood": "shehnai", "durationSec": 150, "file": "/tracks/shehnai-vivah.mp3", "license": "placeholder-silence", "source": "generated locally; replace before the demo video" },
-    { "id": "sangeet-dhamaka", "title": "Sangeet Dhamaka", "titleHi": "संगीत धमाका", "mood": "sangeet", "durationSec": 150, "file": "/tracks/sangeet-dhamaka.mp3", "license": "placeholder-silence", "source": "generated locally; replace before the demo video" },
-    { "id": "mehendi-humming", "title": "Mehendi Humming", "titleHi": "मेहंदी हमिंग", "mood": "mehendi", "durationSec": 150, "file": "/tracks/mehendi-humming.mp3", "license": "placeholder-silence", "source": "generated locally; replace before the demo video" },
-    { "id": "bhangra-blast", "title": "Bhangra Blast", "titleHi": "भांगड़ा ब्लास्ट", "mood": "sangeet", "durationSec": 150, "file": "/tracks/bhangra-blast.mp3", "license": "placeholder-silence", "source": "generated locally; replace before the demo video" },
-    { "id": "baraat-swagat", "title": "Baraat Swagat", "titleHi": "बारात स्वागत", "mood": "baraat", "durationSec": 150, "file": "/tracks/baraat-swagat.mp3", "license": "placeholder-silence", "source": "generated locally; replace before the demo video" }
+    { "id": "baraat", "title": "Baraat", "titleHi": "बारात", "mood": "baraat", "durationSec": 83, "file": "/tracks/baraat.mp3", "license": "royalty-free", "source": "added by the team; see README credits" },
+    { "id": "sangeet", "title": "Sangeet", "titleHi": "संगीत", "mood": "sangeet", "durationSec": 112, "file": "/tracks/sangeet.mp3", "license": "royalty-free", "source": "added by the team; see README credits" },
+    { "id": "shehnai", "title": "Shehnai", "titleHi": "शहनाई", "mood": "shehnai", "durationSec": 197, "file": "/tracks/shehnai.mp3", "license": "royalty-free", "source": "added by the team; see README credits" }
   ]
 }

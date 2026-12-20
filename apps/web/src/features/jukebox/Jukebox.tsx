@@ -12,7 +12,7 @@ import { Avatar } from "@/ui/Avatar";
 import { Dhol, Shehnai } from "@/ui/motifs";
 import { PlayIcon, PauseIcon, NextIcon, PrevIcon, CloseIcon } from "@/ui/icons";
 
-const MOODS: Mood[] = ["all", "baraat", "sangeet", "shehnai", "mehendi"];
+const MOODS: Mood[] = ["all", "baraat", "sangeet", "shehnai"];
 
 function useSpin(playing: boolean, reduced: boolean) {
   const ref = useRef<SVGSVGElement>(null);
