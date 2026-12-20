@@ -1,0 +1,5 @@
+pydantic>=2.8,<3
+ulid-py>=1.1
+boto3>=1.28
+rapidfuzz>=3.0
+indic-transliteration>=2.3

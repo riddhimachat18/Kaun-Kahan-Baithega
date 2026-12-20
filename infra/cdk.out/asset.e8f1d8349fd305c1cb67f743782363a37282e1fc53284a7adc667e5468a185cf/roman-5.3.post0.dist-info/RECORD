@@ -1,0 +1,13 @@
+../../bin/roman.exe,sha256=SCOrFwW6PHWhKJz3d4wdUjK2T5f92MRBrbTWAUqli8I,108407
+__pycache__/tests.cpython-311.pyc,,
+roman-5.3.post0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4
+roman-5.3.post0.dist-info/METADATA,sha256=visYdbjGSDbI6i8VHZ2dofi5-_hFcv-p8WanuVmZmKo,4487
+roman-5.3.post0.dist-info/RECORD,,
+roman-5.3.post0.dist-info/WHEEL,sha256=YLJXdYXQ2FQ0Uqn2J-6iEIC-3iOey8lH3xCtvFLkd8Q,91
+roman-5.3.post0.dist-info/entry_points.txt,sha256=2JncUpCMFv2rt3uIxoH4cBiuQKBTtWt3t6ZRtmiF0yg,37
+roman-5.3.post0.dist-info/licenses/LICENSE.txt,sha256=PmcdsR32h1FswdtbPWXkqjg-rKPCDOo_r1Og9zNdCjw,2070
+roman-5.3.post0.dist-info/top_level.txt,sha256=8cOAceM4rv6CXNlsBJCDG79MkI0OELtr6jmagYYrf8E,12
+roman/__init__.py,sha256=-02lVf9Pzqe0wkSgDb-3ZHm_xBJDZWykP94OAkmMZsU,4615
+roman/__pycache__/__init__.cpython-311.pyc,,
+roman/py.typed,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0
+tests.py,sha256=quhLvPsmCsfPlm5pwCBiSjNyu4A3X-ksOtbs0jIvAKU,3919
