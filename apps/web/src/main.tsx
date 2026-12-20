@@ -10,7 +10,6 @@ import { Splash } from "./screens/Splash";
 import { USE_MOCKS } from "./api/client";
 import { initQueue } from "./api/queue";
 import { resumeActiveJobs } from "./api/poll";
-import { useUiStore } from "./store/uiStore";
 import { startUiSync } from "./store/uiSync";
 import { wireCrossTabRefresh } from "./store/loaders";
 import { wireQueueFeedback } from "./app/appliers";
@@ -36,10 +35,7 @@ async function boot() {
   wireJukeboxKeys();
 
   // Land where the planner left off (spec 9.2 step 1).
-  const last = useUiStore.getState().lastRoute;
-  if (last && last !== "/" && window.location.pathname === "/") {
-    window.history.replaceState(null, "", last);
-  }
+  // "/" is the public landing page; its "Explore" button resumes lastRoute instead.
 
   const { router } = await import("./app/routes");
   root.render(

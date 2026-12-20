@@ -210,7 +210,7 @@ export function Dashboard({ newOpen = false }: { newOpen?: boolean }) {
         onConfirm={() => confirm && remove(confirm)}
         onCancel={() => setConfirm(null)}
       />
-      <NewShaadi open={newOpen} onClose={() => navigate("/")} />
+      <NewShaadi open={newOpen} onClose={() => navigate("/shaadiyan")} />
     </>
   );
 }

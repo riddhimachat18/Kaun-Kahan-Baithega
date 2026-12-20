@@ -20,14 +20,15 @@ import { Settings } from "@/screens/Settings";
 import { ScreenStub } from "@/screens/ScreenStub";
 import { NotFound } from "@/screens/NotFound";
 import { StepOnePreview } from "@/screens/StepOnePreview";
+import { Landing } from "@/screens/Landing";
 import "./screenAppliers";
 
 export const router = createBrowserRouter([
+  { path: "/", element: <Landing /> },
   {
-    path: "/",
     element: <AppShell />,
     children: [
-      { index: true, element: <Dashboard /> },
+      { path: "shaadiyan", element: <Dashboard /> },
       { path: "new", element: <Dashboard newOpen /> },
       { path: "login", element: <ScreenStub id="S1" title="Swagat hai" titleHi="स्वागत है" step="Cognito sign-in, after mocks" /> },
       { path: "settings", element: <Settings /> },

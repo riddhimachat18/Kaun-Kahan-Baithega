@@ -100,7 +100,7 @@ export function SideRail() {
   const items = useNavItems();
   return (
     <nav aria-label="Main" className="fixed inset-y-0 left-0 z-30 hidden w-[72px] flex-col items-center border-r border-gold-500 bg-velvet-900 py-4 md:flex">
-      <NavLink to="/" aria-label={t("nav.home")} className="kkb-focus group relative mb-4 rounded-full text-gold-300">
+      <NavLink to="/shaadiyan" aria-label={t("nav.home")} className="kkb-focus group relative mb-4 rounded-full text-gold-300">
         <MonogramIcon size={40} />
         <span role="tooltip" className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-cream-50 px-3 py-1 font-quirky text-sm text-ink-900 opacity-0 shadow-pill transition group-hover:opacity-100">
           {t("nav.home")}
