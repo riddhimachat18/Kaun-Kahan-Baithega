@@ -11,6 +11,7 @@ import { Families } from "@/screens/Families";
 import { Gossip } from "@/screens/Gossip";
 import { Rules } from "@/screens/Rules";
 import { Hall } from "@/screens/Hall";
+import { Seating } from "@/screens/Seating";
 import { ScreenStub } from "@/screens/ScreenStub";
 import { NotFound } from "@/screens/NotFound";
 import { StepOnePreview } from "@/screens/StepOnePreview";
@@ -38,9 +39,10 @@ export const router = createBrowserRouter([
           { path: "clashes", element: <ScreenStub id="S16" title="Pange" titleHi="पंगे" step="step 8" /> },
           { path: "clashes/:clid", element: <ScreenStub id="S17" title="Panga Suljhao" titleHi="पंगा सुलझाओ" step="step 8" /> },
           { path: ":event/hall", element: <Hall /> },
-          { path: ":event/seating", element: <ScreenStub id="S13" title="Kaun Kahan Baithega?" titleHi="कौन कहाँ बैठेगा?" step="step 7" eventScoped /> },
-          { path: ":event/late", element: <ScreenStub id="S14" title="Der se aaye mehmaan" titleHi="देर से आए मेहमान" step="step 7" eventScoped /> },
-          { path: ":event/diff/:pid", element: <ScreenStub id="S15" title="Kya badla" titleHi="क्या बदला" step="step 7" eventScoped /> },
+          { path: ":event/seating", element: <Seating /> },
+          { path: ":event/seating/diff/:pid", element: <Seating /> },
+          { path: ":event/late", element: <Seating /> },
+          { path: ":event/diff/:pid", element: <Seating /> },
           { path: ":event/plans", element: <ScreenStub id="S18" title="Purane plan" titleHi="पुराने प्लान" step="step 9" eventScoped /> },
           { path: ":event/export", element: <ScreenStub id="S19" title="Bhejo" titleHi="भेजो" step="step 9" eventScoped /> },
         ],
