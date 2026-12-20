@@ -12,6 +12,8 @@ import { Gossip } from "@/screens/Gossip";
 import { Rules } from "@/screens/Rules";
 import { Hall } from "@/screens/Hall";
 import { Seating } from "@/screens/Seating";
+import { Clashes } from "@/screens/Clashes";
+import { ClashResolver } from "@/screens/ClashResolver";
 import { ScreenStub } from "@/screens/ScreenStub";
 import { NotFound } from "@/screens/NotFound";
 import { StepOnePreview } from "@/screens/StepOnePreview";
@@ -36,8 +38,8 @@ export const router = createBrowserRouter([
           { path: "families", element: <Families /> },
           { path: "gossip", element: <Gossip /> },
           { path: "rules", element: <Rules /> },
-          { path: "clashes", element: <ScreenStub id="S16" title="Pange" titleHi="पंगे" step="step 8" /> },
-          { path: "clashes/:clid", element: <ScreenStub id="S17" title="Panga Suljhao" titleHi="पंगा सुलझाओ" step="step 8" /> },
+          { path: "clashes", element: <Clashes /> },
+          { path: "clashes/:clid", element: <ClashResolver /> },
           { path: ":event/hall", element: <Hall /> },
           { path: ":event/seating", element: <Seating /> },
           { path: ":event/seating/diff/:pid", element: <Seating /> },
