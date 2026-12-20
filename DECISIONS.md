@@ -52,3 +52,9 @@ Choices made where the specs were silent. Newest last.
 - **Expression fallback:** only happy/stressed PNGs exist yet, so empty-state "sleepy" and success "cheering" moments render the happy face with text cues; swap in `_sleepy`/`_cheer` files when the generator grows those faces.
 - **Copy keys** for all of the above were added to both `hinglish.json` and `en.json` (design 8: both languages always ship together).
 
+
+## 2026-12-20 — AWS Free plan (project-based sign-up)
+
+- The AWS account is on the new project-based Free plan. Section 0 of `docs/01-requirements-backend-spec.md` lists the overrides: fixed project region, team members invited by email (no IAM users), Bedrock without cross-region inference (pick an ON_DEMAND in-region model for `BEDROCK_MODEL_ID`), and no Amazon Transcribe.
+- Voice gossip: transcribed in the browser with the Web Speech API (hi-IN) and sent as text gossip; the Transcribe branch of `kkb-gossip` is not built unless the project upgrades to the Paid plan.
+- `.kiro/steering/aws-agent-rules.md` holds AWS Agent Toolkit's rules for the new AWS experience.

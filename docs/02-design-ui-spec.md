@@ -349,6 +349,9 @@ Families as cards in a masonry grid: family name, side colour band, member avata
 
 ### 6.10 S10 Gup-Shup (gossip box)
 
+**Free plan note:** Amazon Transcribe is not on the AWS Free plan, so the recorder transcribes in the browser with the Web Speech API (`SpeechRecognition`, `lang: "hi-IN"`, interim results shown live as Kalam text while she speaks) and submits the final text as text gossip (route 34, `kind: "text"`). Skip routes 33 and the S3 upload. Browsers without `SpeechRecognition` (Firefox) show only the text box with a line: "Is browser mein awaaz nahi chalegi, likh ke batao".
+
+
 Two columns.
 
 **Left (5 cols): the recorder.** A big round mic button (120 px) inside a rangoli ring, label “Gup-shup shuru karo” in Yatra One. Hold to record or tap to toggle; while recording, the ring turns into a live waveform of 32 gold bars around the circle, a timer counts up (max 5:00), and a talking chibi (the selected “gossip source” avatar, default mummy) bobs. Below: “Ya likh ke batao” textarea in Kalam with an example placeholder: “Sharma uncle ko Gupta ji se door rakhna…”. Scope selector: “Sab functions” or pick events. Send button “Bhejo”. Flow: route 33 → PUT to S3 → route 34 → poll route 36 every 1.5 s. Status shows as three steps with icons: “Sun rahe hain” (ear) → “Samajh rahe hain” (thinking chibi) → “Ho gaya”.
