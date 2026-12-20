@@ -1,12 +1,17 @@
 /** Routes of design 5.1. Screens not built yet render ScreenStub so every link works. */
 import { createBrowserRouter } from "react-router-dom";
 import { AppShell } from "./AppShell";
+import { EventSheet } from "./EventSheet";
 import { Dashboard } from "@/screens/Dashboard";
 import { WeddingLayout } from "@/screens/WeddingLayout";
 import { WeddingHome } from "@/screens/WeddingHome";
+import { Guests } from "@/screens/Guests";
+import { GuestImport } from "@/screens/GuestImport";
+import { Families } from "@/screens/Families";
 import { ScreenStub } from "@/screens/ScreenStub";
 import { NotFound } from "@/screens/NotFound";
 import { StepOnePreview } from "@/screens/StepOnePreview";
+import "./screenAppliers";
 
 export const router = createBrowserRouter([
   {
@@ -22,9 +27,9 @@ export const router = createBrowserRouter([
         element: <WeddingLayout />,
         children: [
           { index: true, element: <WeddingHome /> },
-          { path: "guests", element: <ScreenStub id="S6" title="Mehmaan" titleHi="मेहमान" step="step 4" /> },
-          { path: "guests/import", element: <ScreenStub id="S8" title="Sabko ek saath" titleHi="सबको एक साथ जोड़ो" step="step 4" /> },
-          { path: "families", element: <ScreenStub id="S9" title="Khandaan" titleHi="ख़ानदान" step="step 4" /> },
+          { path: "guests", element: <Guests /> },
+          { path: "guests/import", element: <GuestImport /> },
+          { path: "families", element: <Families /> },
           { path: "gossip", element: <ScreenStub id="S10" title="Gup-Shup" titleHi="गपशप" step="step 5" /> },
           { path: "rules", element: <ScreenStub id="S11" title="Niyam" titleHi="नियम" step="step 5" /> },
           { path: "clashes", element: <ScreenStub id="S16" title="Pange" titleHi="पंगे" step="step 8" /> },

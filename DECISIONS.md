@@ -37,3 +37,18 @@ Choices made where the specs were silent. Newest last.
 - **Event chips:** dark accents (sangeet, reception, mehendi, cocktail) use cream text when filled (`accentText()` in `features/events.ts`).
 - **Routes:** every screen of design 5.1 has a route; unbuilt ones render `ScreenStub` with the step that builds them. `/dev/theme` keeps the step-1 theme preview.
 - **Built so far:** shell (rail, header, event tabs, mobile bar, save pill, offline strip, toasts incl. the clash toast), state layer, S0 Splash, S2 Dashboard, S3 New Shaadi, S4 Wedding Home, 404. Next: S5 Event sheet, S6–S9 guests and families (rest of step 4).
+
+## 2026-12-20 — Phase 2, step 4 finished (S5–S9)
+
+- **S5 Event sheet:** right drawer on desktop / bottom sheet on mobile. Create mode posts route 11 and refreshes the snapshot (the applier also seeds the client with the default 30×20 m one-door layout so Hall renders before the next fetch). "Copy hall and RSVPs" uses route 14 (event duplicate); edit mode patches label/labelHi/date/start/order through the queue (route 12, 800 ms debounce, coalesced per event) and delete is an O6 confirm listing layout, RSVPs and plans.
+- **"Seat maybes too" is client-side for now:** the shared contract's Event schema has no `seatMaybes` field, so the sheet keeps the toggle locally (draft) and it is not sent. When the backend adds the field, change the contract first and then wire the body here.
+- **S6 counters** read the first event (guests route is wedding-scoped, not event-scoped); the current event comes from the event tabs on the same screen.
+- **RSVP batching:** flips write the store at once and drain as one PUT per event (400 ms debounce). Consecutive flips of *different* guests accumulate into the pending body; flips of the *same* guest coalesce to the latest status because the queue merges bodies per coalesce key.
+- **Bulk actions** set RSVP per event, set family (per-guest PATCHes coalesced individually) and delete (immediate queue items). Row selection is per-filtered-view.
+- **S7 drawer** autosaves every change through `mutate()` (800 ms debounce, coalesced per guest) — no Save button, per design 6.7. Creating a family from inside the drawer POSTs route 21 first so the guest body can carry the fresh `familyId`. New guests POST route 16 immediately (not queued) because the response assigns ids and default rules; the snapshot reloads right after.
+- **Avatar defaults** mirror route 16's server rule (`features/guests.ts defaultAvatar`), including gender `x` taking the female face; age-group changes re-pick the avatar and pre-switch warm/quiet needs for elders.
+- **S8 CSV tab runs against the mock preview:** the file's name/s3Key are sent to routes 17/18, but the mock returns its canned preview rows and columns, so mapping dropdowns list the detected headers. Paste parsing is heuristic (alias in parentheses, side/age/gender keyword detection) and infers avatars client-side.
+- **S9 assignment UX:** drag-and-drop plus an Enter/click fallback picker (keyboard parity for the DnD gesture). Keep-together segmented patches are coalesced per family.
+- **Expression fallback:** only happy/stressed PNGs exist yet, so empty-state "sleepy" and success "cheering" moments render the happy face with text cues; swap in `_sleepy`/`_cheer` files when the generator grows those faces.
+- **Copy keys** for all of the above were added to both `hinglish.json` and `en.json` (design 8: both languages always ship together).
+

@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { EVENT_META, accentText } from "@/features/events";
 import { useWeddingParams } from "./useWeddingParams";
 import { useUiStore } from "@/store/uiStore";
-import { toast } from "@/ui/toastStore";
+import { useOverlays } from "./overlays";
 
 function Ring({ pct, color }: { pct: number; color: string }) {
   const r = 7;
@@ -72,7 +72,7 @@ export function EventTabs() {
       <button
         type="button"
         aria-label="Add event"
-        onClick={() => toast({ kind: "info", title: "Naya function", body: "Event sheet (S5) agle step mein aayegi." })}
+        onClick={() => useOverlays.getState().openEventCreate()}
         className="kkb-focus shrink-0 rounded-full border-2 border-dashed border-gold-500 px-4 text-gold-300 hover:bg-velvet-600"
       >
         +

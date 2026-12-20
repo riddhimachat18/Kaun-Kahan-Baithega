@@ -6,9 +6,11 @@ import { Link } from "react-router-dom";
 import { Header } from "@/app/Header";
 import { EventTabs } from "@/app/EventTabs";
 import { useWeddingParams } from "@/app/useWeddingParams";
+import { useOverlays } from "@/app/overlays";
 import { EVENT_META } from "@/features/events";
 import { Avatar } from "@/ui/Avatar";
 import { GotaBorder, MandalaCorner } from "@/ui/motifs";
+import { EditIcon } from "@/ui/icons";
 import { useT } from "@/i18n/useT";
 
 function daysTo(date?: string | null): number | null {
@@ -20,6 +22,7 @@ function daysTo(date?: string | null): number | null {
 export function WeddingHome() {
   const t = useT();
   const { wid, snapshot } = useWeddingParams();
+  const openEventEdit = useOverlays((s) => s.openEventEdit);
   if (!snapshot || !wid) return null;
   const { wedding } = snapshot;
   const events = [...snapshot.events].sort((a, b) => a.order - b.order);
@@ -68,6 +71,14 @@ export function WeddingHome() {
                   to={`/shaadi/${wid}/${ev.id}/seating`}
                   className="kkb-card kkb-shimmer kkb-focus relative block min-w-[200px] flex-1 overflow-hidden p-5 transition hover:-translate-y-1"
                 >
+                  <button
+                    type="button"
+                    aria-label={`${ev.label}: ${t("event.editTitle")}`}
+                    onClick={(e) => { e.preventDefault(); openEventEdit(ev.id); }}
+                    className="kkb-focus absolute right-2 top-2 rounded-full p-1 text-ink-600 hover:bg-cream-100"
+                  >
+                    <EditIcon size={16} />
+                  </button>
                   <span className="absolute inset-x-0 top-0 h-2" style={{ background: meta.accent }} />
                   <p className="font-display text-q2 text-ink-900">{ev.label}</p>
                   <p className="font-quirky text-sm text-gold-700" lang="hi">{ev.labelHi}</p>

@@ -5,6 +5,7 @@ import { loadSnapshot } from "@/store/loaders";
 import { useShaadiStore } from "@/store/shaadiStore";
 import { NotFound } from "./NotFound";
 import { Toran } from "@/ui/motifs";
+import { EventSheet } from "@/app/EventSheet";
 
 export function WeddingLayout() {
   const { wid } = useParams<{ wid: string }>();
@@ -16,7 +17,7 @@ export function WeddingLayout() {
   }, [wid]);
 
   if (missing && !snapshot) return <NotFound />;
-  if (!snapshot) {
+  if (!wid || !snapshot) {
     return (
       <div aria-busy="true">
         <Toran />
@@ -27,5 +28,10 @@ export function WeddingLayout() {
       </div>
     );
   }
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+      <EventSheet wid={wid} snapshot={snapshot} />
+    </>
+  );
 }
