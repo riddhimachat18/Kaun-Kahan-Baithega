@@ -19,7 +19,7 @@ const CAST: { a: AvatarKey; line: string; stressed?: boolean }[] = [
 ];
 
 const STEPS = [
-  { icon: "🎙", title: "Tell the gossip", body: "Type what the family says, in Hinglish, Hindi or English. \u201cNani ko heater ke paas bithana\u201d becomes a warm-seat rule for Nani." },
+  { icon: "🎙", title: "Tell the gossip", body: "Record or type what the family says, in Hinglish, Hindi or English. \u201cNani ko heater ke paas bithana\u201d becomes a warm-seat rule for Nani." },
   { icon: "🗺", title: "Draw the hall", body: "Upload the floor plan the venue sent, place tables, heaters, the DJ, the stage and doors. Every table gets a warmth and noise score." },
   { icon: "🪄", title: "Seat everyone", body: "One click seats every guest, for every function, keeping families together and feuding uncles apart." },
   { icon: "😰", title: "Spot the clashes", body: "When two wishes can't both come true, a stressed chibi pops up with the exact rules in conflict and the fixes to choose from." },
@@ -29,7 +29,9 @@ const STEPS = [
 
 const SERVICES: { name: string; icon: string; role: string }[] = [
   { name: "Amazon Bedrock (Amazon Nova)", icon: "🧠", role: "Reads Hinglish gossip and turns it into structured seating rules through the Converse API with tool use, so the output is strict JSON." },
-  { name: "AWS Lambda", icon: "λ", role: "Runs the backend on Python 3.12: the API routes, gossip parsing and the OR-Tools seating solver." },
+  { name: "Amazon Transcribe", icon: "🎙", role: "Turns voice notes from the family into text, detecting Hindi (hi-IN) or Indian English (en-IN) automatically." },
+  { name: "Amazon S3", icon: "🪣", role: "Holds the recorded voice notes while Transcribe reads them; they expire after three days." },
+  { name: "AWS Lambda", icon: "λ", role: "Runs the backend on Python 3.12: the live gossip pipeline behind a function URL, the API routes and the OR-Tools seating solver." },
   { name: "Amazon API Gateway", icon: "🚪", role: "HTTP API in front of every route the app calls." },
   { name: "Amazon DynamoDB", icon: "🗄", role: "One on-demand table (kkb-main) holds weddings, guests, families, rules, hall layouts and seating plans." },
   { name: "AWS Amplify Hosting", icon: "🌐", role: "Hosts this site and the app." },
@@ -39,7 +41,7 @@ const SERVICES: { name: string; icon: string; role: string }[] = [
 
 const OPEN_SOURCE: { name: string; role: string }[] = [
   { name: "AWS Cloud Development Kit (CDK)", role: "The backend (table, functions, API) is defined in TypeScript with aws-cdk-lib and deployed with the CDK CLI." },
-  { name: "AWS SDK for Python (Boto3)", role: "The Lambdas talk to DynamoDB and Amazon Bedrock through Boto3." },
+  { name: "AWS SDK for Python (Boto3)", role: "The Lambdas talk to S3, Transcribe, Bedrock and DynamoDB through Boto3." },
 ];
 
 const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.45 } };
@@ -164,8 +166,8 @@ export function Landing() {
           <motion.div {...fade}>
             <SectionTitle eyebrow="How did we use AWS?" title="Serverless from the first tap to the final chart" light />
             <p className="mx-auto mt-4 max-w-3xl text-center text-cream-100">
-              The app is hosted on Amplify and talks to an API Gateway HTTP API backed by Lambda. Gossip goes to Amazon Bedrock,
-              which returns seating rules; seating runs Google OR-Tools on Lambda; everything is stored in DynamoDB, and the
+              The app is hosted on Amplify. Voice notes go to a Lambda that stores them in S3, transcribes them with Amazon
+              Transcribe and asks Amazon Bedrock for seating rules; seating runs Google OR-Tools on Lambda; everything is stored in DynamoDB, and the
               backend is written with the AWS CDK and deployed through CloudFormation.
             </p>
           </motion.div>
@@ -181,7 +183,7 @@ export function Landing() {
               <Arrow />
               <div className="grid gap-3">
                 <Node title="AWS Lambda · API" sub="routes, versioning, idempotency → Amazon DynamoDB" />
-                <Node title="AWS Lambda · gossip" sub="Hinglish text → Amazon Bedrock (Nova) → seating rules" />
+                <Node title="AWS Lambda · gossip (live)" sub="voice → Amazon S3 → Amazon Transcribe → Amazon Bedrock (Nova) → seating rules" />
                 <Node title="AWS Lambda · solver" sub="Google OR-Tools CP-SAT → seating plan or clashes" />
               </div>
             </div>

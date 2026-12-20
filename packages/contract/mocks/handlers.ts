@@ -1011,8 +1011,10 @@ export const handlers = [
       id: newId("con"), type: body.type, strength: body.strength ?? "soft",
       weight: body.weight ?? (body.strength === "hard" ? 100 : 50),
       subjects: body.subjects ?? [], target: body.target ?? null,
-      scope: body.scope ?? { allEvents: true }, source: { kind: "manual" },
-      status: "active", reasonText: body.reasonText ?? "", reasonTextEn: body.reasonTextEn ?? "",
+      scope: body.scope ?? { allEvents: true }, source: body.source ?? { kind: "manual" },
+      status: body.status === "proposed" ? "proposed" : "active",
+      ...(typeof body.confidence === "number" ? { confidence: body.confidence } : {}),
+      reasonText: body.reasonText ?? "", reasonTextEn: body.reasonTextEn ?? "",
       createdAt: nowIso(), updatedAt: nowIso(), version: 1,
     };
     c.rules.push(rule);

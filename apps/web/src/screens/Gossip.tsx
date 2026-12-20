@@ -27,6 +27,8 @@ import { TranscriptCard } from "./gossip/TranscriptCard";
 import { RuleCard } from "./gossip/RuleCard";
 import { AmbiguitySheet } from "./gossip/AmbiguitySheet";
 import { GossipHero, HowItWorks, ExampleBubbles, RulesPreview } from "./gossip/GossipExtras";
+import { GOSSIP_LIVE_URL, runLiveGossip, type LiveResult } from "@/features/gossip/live";
+import type { Rule } from "@/store/shaadiStore";
 
 const SOURCES: AvatarKey[] = ["mummy", "dada", "dadi", "papa", "ladki", "ladka"];
 const MAX_SEC = 300;
@@ -67,6 +69,7 @@ export function Gossip() {
 
   const handleRef = useRef<RecordingHandle | null>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const [liveMeta, setLiveMeta] = useState<{ lang: string | null; model: string; transcribeMs?: number; bedrockMs?: number; unknown: string[] } | null>(null);
   const pollRef = useRef<number | null>(null);
   const events = useMemo(() => (snapshot ? [...snapshot.events].sort((a, b) => a.order - b.order) : []), [snapshot]);
   const guests = snapshot?.guests ?? [];
@@ -117,10 +120,65 @@ export function Gossip() {
     }, 1500);
   }, [wid, upsertNote, t]);
 
+  /* ------------------------------------------------------------------ live: Transcribe + Bedrock via function URL */
+  // Returns true when the live path handled the note; false means fall back to the regular flow.
+  const runLive = async (input: { text?: string; blob?: Blob; mimeType?: string; durationSec?: number }): Promise<boolean> => {
+    if (!GOSSIP_LIVE_URL || !wid) return false;
+    const kind = input.blob ? "voice" : "text";
+    const pendingId = `live_${Date.now().toString(36)}`;
+    setActiveNote({ id: pendingId, kind, status: "processing", text: input.text ?? null, durationSec: input.durationSec ?? null });
+    setStatus(kind === "voice" ? "sun" : "samajh");
+    setLiveMeta(null);
+    const flip = kind === "voice" ? window.setTimeout(() => setStatus("samajh"), 6000) : null;
+    let result: LiveResult;
+    try {
+      result = await runLiveGossip(input, guests);
+    } catch (e) {
+      if (flip) window.clearTimeout(flip);
+      console.warn("Live gossip failed, using demo flow:", e);
+      setActiveNote(null);
+      return false;
+    }
+    if (flip) window.clearTimeout(flip);
+    const scope = scopeAll ? { allEvents: true } : { eventIds: scopeEvents.length ? scopeEvents : [events[0]?.id].filter(Boolean) as string[] };
+    const created: Rule[] = [];
+    for (const r of result.rules) {
+      try {
+        const res = await rawRequest<{ rule: Rule }>("POST", `/weddings/${wid}/rules`, {
+          type: r.type,
+          strength: r.strength,
+          subjects: r.guestIds.map((id) => ({ kind: "guest", id })),
+          ...(r.featureType ? { target: { featureType: r.featureType } } : {}),
+          scope,
+          reasonText: r.reasonText,
+          reasonTextEn: r.reasonTextEn,
+          status: "proposed",
+          source: { kind: "gossip", gossipId: pendingId, quote: r.quote },
+          confidence: r.confidence,
+        });
+        created.push(res.rule);
+      } catch (e) { console.warn("Rule not saved:", e); }
+    }
+    const note: GossipNoteView = {
+      id: pendingId, kind, status: "ready",
+      transcript: result.transcript, transcriptLatin: result.transcriptLatin,
+      text: input.text ?? result.transcriptLatin, durationSec: input.durationSec ?? null,
+      highlights: [], proposedRules: created, proposedRuleIds: created.map((r) => r.id),
+      ambiguities: [], createdAt: new Date().toISOString(),
+    };
+    upsertNote(wid, note);
+    setActiveNote(note);
+    setLiveMeta({ lang: result.languageCode, model: result.modelId, transcribeMs: result.timings.transcribeMs, bedrockMs: result.timings.bedrockMs, unknown: result.unknownNames ?? [] });
+    setStatus("ready");
+    void loadSnapshot(wid);
+    return true;
+  };
+
   /* ------------------------------------------------------------------ voice flow: route 33 → PUT → route 34 */
   const submitVoice = async (result: RecordingResult) => {
     if (!wid) return;
     setBusy(true);
+    if (await runLive({ blob: result.blob, mimeType: result.mimeType, durationSec: result.durationSec })) { setBusy(false); return; }
     setError(null);
     setStatus("uploading");
     try {
@@ -217,6 +275,7 @@ export function Gossip() {
     if (!text) { setError(t("gossip.emptyText")); return; }
     setBusy(true);
     setError(null);
+    if (await runLive({ text })) { setTyped(""); setBusy(false); return; }
     setStatus("sun");
     try {
       const res = await rawRequest<{ gossip: { id: string; status: string } }>(
@@ -501,6 +560,7 @@ export function Gossip() {
         <section className="space-y-5">
           {activeNote?.status === "ready" ? (
             <>
+              {liveMeta && activeNote.id.startsWith("live_") && <LiveBadge meta={liveMeta} />}
               <TranscriptCard
                 wid={wid}
                 transcript={activeNote.transcript ?? null}
@@ -599,6 +659,19 @@ function ProcessingCard({ status, t }: { status: StatusStep; t: (k: string, v?: 
             transition={{ repeat: Infinity, duration: 1.2, delay: i * 0.2 }} />
         ))}
       </div>
+    </div>
+  );
+}
+
+function LiveBadge({ meta }: { meta: { lang: string | null; model: string; transcribeMs?: number; bedrockMs?: number; unknown: string[] } }) {
+  return (
+    <div className="kkb-card-flat space-y-1 border-l-4 border-mehendi-600 px-4 py-2 text-xs text-ink-900">
+      <p className="font-semibold">⚡ Live on AWS</p>
+      <p className="text-ink-600">
+        {meta.transcribeMs !== undefined && <>Amazon Transcribe ({meta.lang ?? "auto"}) {(meta.transcribeMs / 1000).toFixed(1)}s · </>}
+        Amazon Bedrock ({meta.model.replace(/^.*?amazon\./, "")}) {((meta.bedrockMs ?? 0) / 1000).toFixed(1)}s
+      </p>
+      {meta.unknown.length > 0 && <p className="text-marigold-500">Not in the guest list: {meta.unknown.join(", ")}</p>}
     </div>
   );
 }
