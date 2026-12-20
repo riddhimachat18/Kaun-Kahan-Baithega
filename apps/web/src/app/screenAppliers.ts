@@ -160,3 +160,39 @@ registerApplier("guestsImported", (data, item) => {
 });
 
 export {} // module side-effect registration
+
+/* ------------------------------------------------------------- rules (step 5) */
+
+registerApplier("ruleCreated", (data, item) => {
+  const res = data as { rule?: Rule };
+  applySnapshot(item.weddingId, (s) => ({
+    ...s,
+    rules: res.rule ? [...s.rules, res.rule] : s.rules,
+  }));
+});
+
+registerApplier("rulePatched", (data, item) => {
+  const res = data as { rule?: Rule };
+  applySnapshot(item.weddingId, (s) => ({
+    ...s,
+    rules: res.rule ? s.rules.map((r) => (r.id === res.rule!.id ? res.rule! : r)) : s.rules,
+  }));
+});
+
+registerApplier("ruleDeleted", (_data, item) => {
+  const cid = item.path.split("/").pop() ?? "";
+  applySnapshot(item.weddingId, (s) => ({
+    ...s,
+    rules: s.rules.filter((r) => r.id !== cid),
+  }));
+});
+
+registerApplier("rulesConfirmed", (data, item) => {
+  const res = data as { confirmed?: string[]; rejected?: string[] };
+  applySnapshot(item.weddingId, (s) => ({
+    ...s,
+    rules: s.rules
+      .filter((r) => !(res.rejected ?? []).includes(r.id))
+      .map((r) => ((res.confirmed ?? []).includes(r.id) ? { ...r, status: "active", blockedBy: undefined } : r)),
+  }));
+});

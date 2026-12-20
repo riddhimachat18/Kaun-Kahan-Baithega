@@ -9,6 +9,25 @@ export type Schemas = components["schemas"];
 export type Wedding = Schemas["Wedding"];
 export type Snapshot = Schemas["SnapshotResponse"];
 export type ShaadiEvent = Schemas["Event"];
+export type Rule = Schemas["Rule"];
+export type Ambiguity = Schemas["Ambiguity"];
+
+/** Gossip route-36 payload the screens render (contract GossipResponse.gossip). */
+export interface GossipNoteView {
+  id: string;
+  kind?: "voice" | "text" | null;
+  status: string;
+  durationSec?: number | null;
+  languageCode?: string | null;
+  transcript?: string | null;
+  transcriptLatin?: string | null;
+  text?: string | null;
+  highlights?: Schemas["Highlight"][] | null;
+  proposedRules?: Rule[] | null;
+  ambiguities?: Ambiguity[] | null;
+  proposedRuleIds?: string[] | null;
+  createdAt?: string;
+}
 
 interface ShaadiStore {
   weddings: Wedding[];
@@ -17,12 +36,15 @@ interface ShaadiStore {
   /** true while the snapshot shown came from IndexedDB and a fresh one is loading */
   stale: Record<string, boolean>;
   missing: Record<string, boolean>;
+  gossipNotes: Record<string, GossipNoteView[]>;
   setWeddings: (w: Wedding[]) => void;
   upsertWedding: (w: Wedding) => void;
   removeWedding: (wid: string) => void;
   setSnapshot: (wid: string, snap: Snapshot, stale?: boolean) => void;
   patchSnapshot: (wid: string, fn: (s: Snapshot) => Snapshot) => void;
   markMissing: (wid: string) => void;
+  setGossipNotes: (wid: string, notes: GossipNoteView[]) => void;
+  upsertGossipNote: (wid: string, note: GossipNoteView) => void;
 }
 
 export const useShaadiStore = create<ShaadiStore>((set) => ({
@@ -31,6 +53,7 @@ export const useShaadiStore = create<ShaadiStore>((set) => ({
   snapshots: {},
   stale: {},
   missing: {},
+  gossipNotes: {},
   setWeddings: (weddings) => set({ weddings, weddingsLoaded: true }),
   upsertWedding: (w) =>
     set((s) => {
@@ -50,6 +73,14 @@ export const useShaadiStore = create<ShaadiStore>((set) => ({
   patchSnapshot: (wid, fn) =>
     set((s) => (s.snapshots[wid] ? { snapshots: { ...s.snapshots, [wid]: fn(s.snapshots[wid]) } } : {})),
   markMissing: (wid) => set((s) => ({ missing: { ...s.missing, [wid]: true } })),
+  setGossipNotes: (wid, notes) => set((s) => ({ gossipNotes: { ...s.gossipNotes, [wid]: notes } })),
+  upsertGossipNote: (wid, note) =>
+    set((s) => ({
+      gossipNotes: {
+        ...s.gossipNotes,
+        [wid]: [note, ...(s.gossipNotes[wid] ?? []).filter((n) => n.id !== note.id)],
+      },
+    })),
 }));
 
 export function useSnapshot(wid: string | undefined): Snapshot | undefined {

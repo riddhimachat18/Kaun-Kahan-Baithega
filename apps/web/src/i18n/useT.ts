@@ -5,7 +5,7 @@ import { useUiStore } from "@/store/uiStore";
 type Dict = Record<string, string>;
 const DICTS: Record<"hinglish" | "en", Dict> = { hinglish, en };
 
-export type TKey = keyof typeof hinglish;
+export type TKey = string;
 
 function format(s: string, vars?: Record<string, string | number>): string {
   if (!vars) return s;
