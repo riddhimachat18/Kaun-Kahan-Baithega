@@ -2,22 +2,6 @@
 
 Dec 20, 2026 
 
-## 0. Free plan constraints (overrides the rest of this spec)
-
-The project runs on AWS's new project-based Free plan. Where this section conflicts with later sections, this section wins.
-
-| Topic | Spec said | Free plan reality | What we do |
-| --- | --- | --- | --- |
-| Region | ap-south-1 | One fixed region per project, set by the contact address. Confirm in AWS Settings > View all projects > Overview > Additional info > Region | Deploy everything to the project region. Never create Lambda, API Gateway or other regional resources elsewhere |
-| People | IAM users per person | No IAM users and no IAM Identity Center or Organizations (enabling them would also end the Free plan) | Invite team members by email in AWS Settings. Each person runs `aws login --profile kkb-winterhacks` |
-| Bedrock | Nova Pro via APAC cross-region inference profile | Bedrock is included, but cross-region inference is not. Nova Pro and Nova Lite are not in-region in Mumbai | `BEDROCK_MODEL_ID` must be a model that is ON_DEMAND in the project region and supports Converse tool use. List them with `aws bedrock list-foundation-models --region <project-region> --by-inference-type ON_DEMAND --query "modelSummaries[].modelId"`. Keep the extraction code model-agnostic (Converse API only) |
-| Transcribe | Batch jobs for voice gossip | Paid plan only | Voice notes are transcribed in the browser with the Web Speech API (`SpeechRecognition`, `lang: "hi-IN"`) and sent as text gossip (route 34, `kind: "text"`). The `kkb-gossip` state machine keeps the text path only. If the project upgrades to the Paid plan, the Transcribe path of section 5 can be switched back on |
-| Budget | USD 15 budget alarm | Free plan never charges the card; usage spends the USD 100+ Free Tier credits (6 months) | Still create a budget alert at USD 20 of credits so heavy Bedrock use is noticed |
-| Services used | Cognito, API Gateway, Lambda (zip + container), ECR, DynamoDB, S3, Step Functions, CloudFormation/CDK, CloudWatch, X-Ray, Amplify, Bedrock | All in the Free plan list | No change |
-| Not allowed | | Lambda@Edge, CloudFormation StackSets, any cross-region replication | Not used |
-
-If a service call fails with AccessDenied, run `aws freetier get-account-plan-state --profile kkb-winterhacks` and check the Free plan supported-services list before debugging further.
-
 ## 1. Product overview
 
 Kaun Kahan Baithega (KKB) seats every guest at an Indian wedding automatically. It turns family gossip (voice notes and texts in Hinglish) into seating rules, solves the plan with a constraint solver, and repairs it with the fewest possible moves when a family RSVPs late. Built for Amazon WinterHacks on AWS.
