@@ -93,11 +93,11 @@ export function GossipHero({ notes, pakka, waiting }: { notes: number; pakka: nu
             <Stat n={waiting} label={c.waiting} tone={waiting ? "text-marigold-500" : "text-ink-600"} />
           </div>
         </div>
-        <div className="flex items-end justify-center gap-3 pt-10 lg:gap-5" aria-hidden="true">
+        <div className="flex items-end justify-center gap-4 lg:gap-6" aria-hidden="true">
           {HERO_CAST.map((p) => (
-            <div key={p.avatar} className="relative flex flex-col items-center">
+            <div key={p.avatar} className="flex w-32 flex-col items-center gap-2">
               <motion.div
-                className="absolute -top-10 whitespace-nowrap rounded-2xl rounded-bl-sm border border-gold-500 bg-cream-100 px-3 py-1 font-hand text-sm text-ink-900 shadow-pill"
+                className="relative w-full rounded-2xl border border-gold-500 bg-cream-100 px-2.5 py-1.5 text-center font-hand text-sm leading-snug text-ink-900 shadow-pill after:absolute after:left-1/2 after:top-full after:-ml-1.5 after:border-[6px] after:border-transparent after:border-t-gold-500 after:content-['']"
                 initial={reduced ? false : { opacity: 0, y: 6, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: p.delay, duration: 0.35 }}
