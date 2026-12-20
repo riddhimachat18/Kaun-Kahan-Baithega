@@ -10,6 +10,7 @@ import { GuestImport } from "@/screens/GuestImport";
 import { Families } from "@/screens/Families";
 import { Gossip } from "@/screens/Gossip";
 import { Rules } from "@/screens/Rules";
+import { Hall } from "@/screens/Hall";
 import { ScreenStub } from "@/screens/ScreenStub";
 import { NotFound } from "@/screens/NotFound";
 import { StepOnePreview } from "@/screens/StepOnePreview";
@@ -36,7 +37,7 @@ export const router = createBrowserRouter([
           { path: "rules", element: <Rules /> },
           { path: "clashes", element: <ScreenStub id="S16" title="Pange" titleHi="पंगे" step="step 8" /> },
           { path: "clashes/:clid", element: <ScreenStub id="S17" title="Panga Suljhao" titleHi="पंगा सुलझाओ" step="step 8" /> },
-          { path: ":event/hall", element: <ScreenStub id="S12" title="Mandap" titleHi="मंडप" step="step 6" eventScoped /> },
+          { path: ":event/hall", element: <Hall /> },
           { path: ":event/seating", element: <ScreenStub id="S13" title="Kaun Kahan Baithega?" titleHi="कौन कहाँ बैठेगा?" step="step 7" eventScoped /> },
           { path: ":event/late", element: <ScreenStub id="S14" title="Der se aaye mehmaan" titleHi="देर से आए मेहमान" step="step 7" eventScoped /> },
           { path: ":event/diff/:pid", element: <ScreenStub id="S15" title="Kya badla" titleHi="क्या बदला" step="step 7" eventScoped /> },
