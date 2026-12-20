@@ -19,7 +19,7 @@ const CAST: { a: AvatarKey; line: string; stressed?: boolean }[] = [
 ];
 
 const STEPS = [
-  { icon: "🎙", title: "Tell the gossip", body: "Record or type what the family says, in Hinglish, Hindi or English. \u201cNani ko heater ke paas bithana\u201d becomes a warm-seat rule for Nani." },
+  { icon: "🎙", title: "Tell the gossip", body: "Type what the family says, in Hinglish, Hindi or English. \u201cNani ko heater ke paas bithana\u201d becomes a warm-seat rule for Nani." },
   { icon: "🗺", title: "Draw the hall", body: "Upload the floor plan the venue sent, place tables, heaters, the DJ, the stage and doors. Every table gets a warmth and noise score." },
   { icon: "🪄", title: "Seat everyone", body: "One click seats every guest, for every function, keeping families together and feuding uncles apart." },
   { icon: "😰", title: "Spot the clashes", body: "When two wishes can't both come true, a stressed chibi pops up with the exact rules in conflict and the fixes to choose from." },
@@ -29,25 +29,17 @@ const STEPS = [
 
 const SERVICES: { name: string; icon: string; role: string }[] = [
   { name: "Amazon Bedrock (Amazon Nova)", icon: "🧠", role: "Reads Hinglish gossip and turns it into structured seating rules through the Converse API with tool use, so the output is strict JSON." },
-  { name: "Amazon Transcribe", icon: "🎙", role: "Turns voice notes from the family (hi-IN and en-IN) into text before Bedrock reads them." },
-  { name: "AWS Lambda", icon: "λ", role: "Runs the whole backend: the API, gossip parsing, the pre-check, the seating solver and exports, on Python 3.12 (arm64)." },
-  { name: "Amazon ECR", icon: "📦", role: "Stores the container images for the solver and export Lambdas, which bundle Google OR-Tools." },
-  { name: "AWS Step Functions", icon: "🔀", role: "Two workflows: kkb-gossip (transcribe → parse → save rules) and kkb-solve (pre-check → CP-SAT solve → save plan or raise clashes)." },
-  { name: "Amazon API Gateway", icon: "🚪", role: "HTTP API in front of every route the app calls, with a Cognito JWT authorizer." },
-  { name: "Amazon DynamoDB", icon: "🗄", role: "One on-demand table (kkb-main) holds weddings, guests, families, rules, layouts, plans and clashes." },
-  { name: "Amazon S3", icon: "🪣", role: "Stores voice notes, solver job inputs and outputs, and exported seating charts." },
-  { name: "Amazon Cognito", icon: "🔐", role: "Sign-in for planners; every wedding belongs to its owner." },
-  { name: "AWS Amplify Hosting", icon: "🌐", role: "Hosts this site." },
-  { name: "Amazon CloudWatch", icon: "📈", role: "Logs for every function, plus alarms on solver errors and API 5xx responses." },
-  { name: "AWS CloudFormation", icon: "🏗", role: "The CDK app synthesises to a CloudFormation stack, so the whole backend deploys and rolls back as one unit." },
-  { name: "AWS IAM", icon: "🛡", role: "Least-privilege roles for each Lambda and state machine." },
-  { name: "AWS Budgets", icon: "💰", role: "A monthly cost budget with alerts, created with the stack." },
+  { name: "AWS Lambda", icon: "λ", role: "Runs the backend on Python 3.12: the API routes, gossip parsing and the OR-Tools seating solver." },
+  { name: "Amazon API Gateway", icon: "🚪", role: "HTTP API in front of every route the app calls." },
+  { name: "Amazon DynamoDB", icon: "🗄", role: "One on-demand table (kkb-main) holds weddings, guests, families, rules, hall layouts and seating plans." },
+  { name: "AWS Amplify Hosting", icon: "🌐", role: "Hosts this site and the app." },
+  { name: "Amazon CloudWatch", icon: "📈", role: "Logs from every Lambda, so each solve and each gossip parse can be traced." },
+  { name: "AWS CloudFormation", icon: "🏗", role: "The CDK app synthesises to one CloudFormation stack, so the whole backend deploys and rolls back as a unit." },
 ];
 
 const OPEN_SOURCE: { name: string; role: string }[] = [
-  { name: "AWS Cloud Development Kit (CDK)", role: "The entire backend (tables, functions, workflows, API, auth, alarms) is defined in TypeScript with aws-cdk-lib and deployed with the CDK CLI." },
-  { name: "AWS SDK for Python (Boto3)", role: "Every Lambda talks to DynamoDB, S3, Bedrock and Step Functions through Boto3." },
-  { name: "AWS Lambda base images", role: "The solver and export functions are built on the open-source Lambda Python base image (public.ecr.aws/lambda/python) with the runtime interface client." },
+  { name: "AWS Cloud Development Kit (CDK)", role: "The backend (table, functions, API) is defined in TypeScript with aws-cdk-lib and deployed with the CDK CLI." },
+  { name: "AWS SDK for Python (Boto3)", role: "The Lambdas talk to DynamoDB and Amazon Bedrock through Boto3." },
 ];
 
 const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.45 } };
@@ -172,9 +164,9 @@ export function Landing() {
           <motion.div {...fade}>
             <SectionTitle eyebrow="How did we use AWS?" title="Serverless from the first tap to the final chart" light />
             <p className="mx-auto mt-4 max-w-3xl text-center text-cream-100">
-              Every part of Kaun Kahan Baithega runs on AWS. The app talks to an API Gateway HTTP API backed by Lambda. Gossip
-              flows through Transcribe and Bedrock in a Step Functions workflow; seating runs Google OR-Tools inside a container
-              Lambda in a second workflow; everything is stored in DynamoDB and S3, and the whole stack is written with the AWS CDK.
+              The app is hosted on Amplify and talks to an API Gateway HTTP API backed by Lambda. Gossip goes to Amazon Bedrock,
+              which returns seating rules; seating runs Google OR-Tools on Lambda; everything is stored in DynamoDB, and the
+              backend is written with the AWS CDK and deployed through CloudFormation.
             </p>
           </motion.div>
 
@@ -185,15 +177,15 @@ export function Landing() {
             <div className="mt-5 grid items-center gap-3 text-sm md:grid-cols-[1fr_auto_1fr_auto_1.4fr]">
               <Node title="Planner's browser" sub="React app on AWS Amplify Hosting" />
               <Arrow />
-              <Node title="Amazon API Gateway" sub="HTTP API + Amazon Cognito JWT" />
+              <Node title="Amazon API Gateway" sub="HTTP API" />
               <Arrow />
               <div className="grid gap-3">
                 <Node title="AWS Lambda · API" sub="routes, versioning, idempotency → Amazon DynamoDB" />
-                <Node title="AWS Step Functions · kkb-gossip" sub="Amazon S3 voice note → Amazon Transcribe → Amazon Bedrock (Nova) → rules" />
-                <Node title="AWS Step Functions · kkb-solve" sub="pre-check → OR-Tools CP-SAT on Lambda (image in Amazon ECR) → plan or clashes" />
+                <Node title="AWS Lambda · gossip" sub="Hinglish text → Amazon Bedrock (Nova) → seating rules" />
+                <Node title="AWS Lambda · solver" sub="Google OR-Tools CP-SAT → seating plan or clashes" />
               </div>
             </div>
-            <p className="mt-4 text-xs text-ink-600">Region ap-south-1 (Mumbai). Logs and alarms in Amazon CloudWatch; costs tracked with AWS Budgets.</p>
+            <p className="mt-4 text-xs text-ink-600">Region ap-south-1 (Mumbai). Logs in Amazon CloudWatch; deployed as one AWS CloudFormation stack.</p>
           </motion.div>
 
           {/* services */}
@@ -216,7 +208,7 @@ export function Landing() {
           <motion.div {...fade} className="kkb-card relative p-8">
             <MandalaCorner pos="tr" />
             <h3 className="font-display text-h2 text-ink-900">AWS open source</h3>
-            <div className="mt-5 grid gap-4 md:grid-cols-3">
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
               {OPEN_SOURCE.map((o) => (
                 <div key={o.name} className="rounded-input border border-gold-500/50 bg-cream-100 p-4">
                   <h4 className="font-bold text-ink-900">{o.name}</h4>
