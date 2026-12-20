@@ -1,0 +1,26 @@
+{
+  "name": "@kkb/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kaun Kahan Baithega shared API contract: openapi.yaml, generated TypeScript types, shared constants and MSW 2 mocks.",
+  "exports": {
+    ".": "./index.ts",
+    "./openapi.yaml": "./openapi.yaml",
+    "./types": "./types.ts",
+    "./constants.json": "./constants.json",
+    "./mocks": "./mocks/index.ts"
+  },
+  "scripts": {
+    "gen:types": "openapi-typescript openapi.yaml -o types.ts",
+    "gen:seed": "node ../../seed/generate-seed.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "msw": "^2.7.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.7.0"
+  }
+}

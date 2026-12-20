@@ -1,0 +1,3615 @@
+openapi: 3.1.0
+info:
+  title: Kaun Kahan Baithega API
+  version: 1.0.0
+  description: >
+    Shared API contract for Kaun Kahan Baithega (KKB), generated from section 4 of
+    docs/01-requirements-backend-spec.md. This file is the single source of truth:
+    the frontend builds TypeScript types from it (openapi-typescript) and runs MSW
+    mocks of the same shapes while VITE_USE_MOCKS=true; the backend validates with
+    Pydantic models generated from it (datamodel-code-generator) and runs
+    schemathesis contract tests against it. Every change to an endpoint starts here.
+  contact:
+    name: KKB hackathon team
+servers:
+  - url: /v1
+    description: "HTTP API base: ${VITE_API_BASE_URL}/v1 (paths below are relative to it)"
+security:
+  - bearerAuth: []
+tags:
+  - name: meta
+  - name: me
+  - name: weddings
+  - name: events
+  - name: guests
+  - name: families
+  - name: rsvps
+  - name: layout
+  - name: rules
+  - name: gossip
+  - name: solve
+  - name: plans
+  - name: clashes
+  - name: exports
+  - name: tracks
+
+paths:
+  # --------------------------------------------------------------- 1. health
+  /health:
+    get:
+      operationId: getHealth
+      tags: [meta]
+      summary: Liveness probe (route 1; the only unauthenticated route)
+      security: []
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              example: { status: ok, time: "2026-12-20T07:31:00Z" }
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 2-3. ui state
+  /me/ui-state:
+    get:
+      operationId: getUiState
+      tags: [me]
+      summary: Restore last route, jukebox and prefs (route 2)
+      responses:
+        "200":
+          description: Saved UI state for the caller
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UiStateResponse"
+              example:
+                uiState:
+                  lastRoute: "/shaadi/wed_01JF8ZRIYAKISHAADI01/sangeet/seating"
+                  lastWeddingId: "wed_01JF8ZRIYAKISHAADI01"
+                  lastEventIdByWedding: { "wed_01JF8ZRIYAKISHAADI01": "evt_01JF9ASANGEET00000000" }
+                  jukebox: { trackId: "dhol-baraat", positionSec: 42, playing: false, volume: 0.6 }
+                  dismissedTips: ["guest-import-hint"]
+                  activeJobs: []
+                  prefs: { sound: true, reducedMotion: false, lang: "hinglish" }
+                  updatedAt: "2026-12-20T07:30:59Z"
+                  version: 3
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    put:
+      operationId: putUiState
+      tags: [me]
+      summary: Save UI state, debounced by the client (route 3)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UiState"
+            example:
+              lastRoute: "/shaadi/wed_01JF8ZRIYAKISHAADI01/sangeet/hall"
+              lastWeddingId: "wed_01JF8ZRIYAKISHAADI01"
+              lastEventIdByWedding: { "wed_01JF8ZRIYAKISHAADI01": "evt_01JF9ASANGEET00000000" }
+              jukebox: { trackId: "shehnai-vivah", positionSec: 12, playing: true, volume: 0.5 }
+              dismissedTips: ["guest-import-hint"]
+              activeJobs: []
+              prefs: { sound: true, reducedMotion: false, lang: "hinglish" }
+              version: 3
+      responses:
+        "200":
+          description: Stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UiStateResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 4-10. weddings
+  /weddings:
+    get:
+      operationId: listWeddings
+      tags: [weddings]
+      summary: List my shaadis (route 4)
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Paginated shaadi list for the dashboard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeddingListResponse"
+              example:
+                items:
+                  - id: "wed_01JF8ZRIYAKISHAADI01"
+                    blank: "Riya"
+                    title: "Riya ki Shaadi"
+                    date: "2027-02-14"
+                    city: "Jaipur"
+                    sides:
+                      ladkewale: { label: "Malhotra parivaar" }
+                      ladkiwale: { label: "Sharma parivaar" }
+                    coverAvatar: "ladki"
+                    stats: { guests: 96, events: 3, openClashes: 1, seatedPct: 100 }
+                    version: 1
+                    createdAt: "2026-12-20T07:30:00Z"
+                    updatedAt: "2026-12-20T07:40:00Z"
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    post:
+      operationId: createWedding
+      tags: [weddings]
+      summary: Create a "____ ki Shaadi" with its events (route 5)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeddingCreateRequest"
+            example:
+              blank: "Riya"
+              date: "2027-02-14"
+              city: "Jaipur"
+              sides:
+                ladkewale: { label: "Malhotra parivaar" }
+                ladkiwale: { label: "Sharma parivaar" }
+              events: ["haldi", "mehendi", "sangeet", "shaadi", "reception"]
+              coverAvatar: "ladki"
+      responses:
+        "201":
+          description: Shaadi and its events created; each event gets a default empty layout
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeddingCreatedResponse"
+              example:
+                wedding:
+                  id: "wed_01JF8Z…"
+                  blank: "Riya"
+                  title: "Riya ki Shaadi"
+                  date: "2027-02-14"
+                  city: "Jaipur"
+                  sides: { "...": "..." }
+                  coverAvatar: "ladki"
+                  stats: { guests: 0, events: 5, openClashes: 0, seatedPct: 0 }
+                  version: 1
+                  createdAt: "2026-12-20T07:30:00Z"
+                  updatedAt: "2026-12-20T07:30:00Z"
+                events:
+                  - id: "evt_01JF90…"
+                    type: "haldi"
+                    label: "Haldi"
+                    labelHi: "हल्दी"
+                    order: 0
+                    currentPlanId: null
+                    version: 1
+        "409":
+          $ref: "#/components/responses/ConflictDuplicate"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    get:
+      operationId: getWedding
+      tags: [weddings]
+      summary: Shaadi meta, events and stats (route 6)
+      responses:
+        "200":
+          description: Wedding home payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeddingResponse"
+              example:
+                wedding:
+                  id: "wed_01JF8ZRIYAKISHAADI01"
+                  blank: "Riya"
+                  title: "Riya ki Shaadi"
+                  date: "2027-02-14"
+                  city: "Jaipur"
+                  sides:
+                    ladkewale: { label: "Malhotra parivaar" }
+                    ladkiwale: { label: "Sharma parivaar" }
+                  coverAvatar: "ladki"
+                  stats: { guests: 96, events: 3, openClashes: 1, seatedPct: 100 }
+                  version: 1
+                events:
+                  - id: "evt_01JF90HALDI000000000"
+                    type: "haldi"
+                    label: "Haldi"
+                    labelHi: "हल्दी"
+                    date: "2027-02-12"
+                    startTime: "10:00"
+                    order: 0
+                    currentPlanId: null
+                    stats: { invited: 96, attending: 55, seated: 0, openClashes: 0 }
+                    version: 1
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    patch:
+      operationId: patchWedding
+      tags: [weddings]
+      summary: Rename blank, change date, city or sides (route 7)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WeddingPatchRequest"
+            example:
+              blank: "Riya aur Kabir"
+              date: "2027-02-15"
+              city: "Jaipur"
+              sides:
+                ladkewale: { label: "Malhotra parivaar" }
+                ladkiwale: { label: "Sharma parivaar" }
+              version: 1
+      responses:
+        "200":
+          description: Updated; title rebuilt from blank
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeddingResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    delete:
+      operationId: deleteWedding
+      tags: [weddings]
+      summary: Soft delete for 7 days, then hard delete (route 8)
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletedResponse"
+              example: { ok: true, purgeAfter: "2026-12-27T07:30:00Z" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/duplicate:
+    post:
+      operationId: duplicateWedding
+      tags: [weddings]
+      summary: "Copy as a template: guests, families, rules and layouts; never plans or clashes (route 9)"
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                blank:
+                  type: string
+                  description: Blank for the copy; defaults to "<old blank> (copy)"
+            example: { blank: "Riya (copy)" }
+      responses:
+        "201":
+          description: Template copy created without plans
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DuplicateResponse"
+              example:
+                wedding:
+                  id: "wed_01JF8ZCOPY000000000000"
+                  blank: "Riya (copy)"
+                  title: "Riya (copy) ki Shaadi"
+                  date: "2027-02-14"
+                  city: "Jaipur"
+                  sides: { "...": "..." }
+                  coverAvatar: "ladki"
+                  stats: { guests: 96, events: 3, openClashes: 0, seatedPct: 0 }
+                  version: 1
+                copied: { guests: 96, families: 12, rules: 18, layouts: 3, plans: 0 }
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/snapshot:
+    get:
+      operationId: getWeddingSnapshot
+      tags: [weddings]
+      summary: Everything for one shaadi in one payload; the client caches it (route 10)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+      responses:
+        "200":
+          description: Full shaadi snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SnapshotResponse"
+              example:
+                wedding: { "...": "Shaadi" }
+                events: [{ "...": "Event" }]
+                guests: [{ "...": "Guest" }]
+                families: [{ "...": "Family" }]
+                rules: [{ "...": "Rule" }]
+                rsvps: { "evt_01JF90…": { "gst_01JF91…": "yes" } }
+                layouts: { "evt_01JF90…": { "...": "Layout" } }
+                currentPlans: { "evt_01JF90…": { "...": "Plan" } }
+                openClashes: [{ "...": "Clash" }]
+                serverTime: "2026-12-20T07:31:00Z"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 11-14. events
+  /weddings/{wid}/events:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    post:
+      operationId: createEvent
+      tags: [events]
+      summary: Add an event with a default empty layout (route 11)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventCreateRequest"
+            example: { type: "mehendi", label: "Mehendi", labelHi: "मेहंदी", date: "2027-02-12", startTime: "16:00", order: 3 }
+      responses:
+        "201":
+          description: Event created with a 30x20 m indoor hall, one bottom-centre door, no tables
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventResponse"
+              example:
+                event:
+                  id: "evt_01JF9CMEHENDI00000000"
+                  type: "mehendi"
+                  label: "Mehendi"
+                  labelHi: "मेहंदी"
+                  date: "2027-02-12"
+                  startTime: "16:00"
+                  order: 3
+                  currentPlanId: null
+                  stats: { invited: 0, attending: 0, seated: 0, openClashes: 0 }
+                  version: 1
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+      - $ref: "#/components/parameters/EventId"
+    patch:
+      operationId: patchEvent
+      tags: [events]
+      summary: Edit label, date, order (route 12)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventPatchRequest"
+            example: { label: "Sangeet aur DJ night", date: "2027-02-13", startTime: "20:00", order: 1, version: 1 }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+    delete:
+      operationId: deleteEvent
+      tags: [events]
+      summary: Delete an event and its layouts, RSVPs and plans (route 13)
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletedResponse"
+              example: { ok: true }
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/duplicate:
+    post:
+      operationId: duplicateEvent
+      tags: [events]
+      summary: Copy layout and RSVPs to a new event; never plans (route 14)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: New event with copied layout and RSVP statuses (plans excluded)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventResponse"
+              example:
+                event:
+                  id: "evt_01JF9DSANGEETCOPY0000"
+                  type: "sangeet"
+                  label: "Sangeet (copy)"
+                  labelHi: "संगीत"
+                  date: "2027-02-13"
+                  startTime: "19:00"
+                  order: 3
+                  currentPlanId: null
+                  stats: { invited: 96, attending: 81, seated: 0, openClashes: 0 }
+                  version: 1
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 15-20. guests
+  /weddings/{wid}/guests:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    get:
+      operationId: listGuests
+      tags: [guests]
+      summary: List guests (route 15)
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: familyId
+          in: query
+          schema: { type: string }
+          description: Filter by family
+        - name: side
+          in: query
+          schema: { $ref: "#/components/schemas/Side" }
+          description: Filter by side
+        - name: q
+          in: query
+          schema: { type: string }
+          description: Substring match on name and aliases
+      responses:
+        "200":
+          description: Paginated guest list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GuestListResponse"
+              example:
+                items:
+                  - id: "gst_01JF91KAMLADEVI000000"
+                    name: "Kamla Devi"
+                    aliases: ["Nani", "Nani ji"]
+                    relation: "bride's maternal grandmother"
+                    side: "ladkiwale"
+                    familyId: "fam_01JF92VERMA000000000"
+                    avatar: "dadi"
+                    ageGroup: "elder"
+                    needs: { wheelchair: false, warmSeat: true, quietSeat: true, nearExit: false }
+                    diet: "veg"
+                    version: 1
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    post:
+      operationId: createGuests
+      tags: [guests]
+      summary: Create one or many guests; max 200 per call (route 16)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuestsCreateRequest"
+            example:
+              guests:
+                - name: "Kamla Devi"
+                  aliases: ["Nani", "Nani ji"]
+                  relation: "bride's maternal grandmother"
+                  side: "ladkiwale"
+                  familyId: "fam_01JF92…"
+                  avatar: "dadi"
+                  ageGroup: "elder"
+                  gender: "f"
+                  needs: { wheelchair: false }
+                  rsvp: { "evt_01JF90…": "yes", "evt_01JF9A…": "pending" }
+      responses:
+        "201":
+          description: Guests created with server defaults applied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GuestsCreatedResponse"
+              example:
+                guests:
+                  - id: "gst_01JF91…"
+                    name: "Kamla Devi"
+                    needs: { wheelchair: false, warmSeat: true, quietSeat: true, nearExit: false }
+                    version: 1
+                    "...": "..."
+                defaultRulesCreated: ["con_01JF95…"]
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/guests/import-url:
+    post:
+      operationId: createGuestImportUrl
+      tags: [guests]
+      summary: Presigned PUT URL for a guest CSV upload (route 17)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImportUrlRequest"
+            example: { contentType: "text/csv", sizeBytes: 8192 }
+      responses:
+        "200":
+          description: Upload URL valid for 5 minutes, key scoped to the shaadi
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportUrlResponse"
+              example:
+                uploadUrl: "https://kkb-media-….s3.ap-south-1.amazonaws.com/…?X-Amz-…"
+                s3Key: "guests/wed_…/import-01JF….csv"
+                expiresIn: 300
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/guests/import:
+    post:
+      operationId: importGuests
+      tags: [guests]
+      summary: Parse an uploaded CSV and preview or commit it (route 18)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImportRequest"
+            examples:
+              preview:
+                summary: Parse only
+                value: { s3Key: "guests/wed_…/import-01JF….csv", commit: false }
+              commit:
+                summary: Create the guests with a column mapping
+                value:
+                  s3Key: "guests/wed_…/import-01JF….csv"
+                  commit: true
+                  mapping:
+                    name: "Full Name"
+                    aliases: "Known As"
+                    side: "Side"
+                    family: "Khandaan"
+                    age_group: "Age Group"
+                    gender: "Gender"
+                    wheelchair: "Wheelchair"
+                    phone: "Phone"
+                    "Sangeet": "Sangeet"
+      responses:
+        "200":
+          description: Preview rows with detected columns, or the created guests on commit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportResponse"
+              example:
+                preview:
+                  - row: 2
+                    guest:
+                      name: "Kamla Devi"
+                      aliases: ["Nani"]
+                      side: "ladkiwale"
+                      familyId: null
+                      ageGroup: "elder"
+                      gender: "f"
+                      wheelchair: false
+                      phone: null
+                      rsvp: { "Sangeet": "yes" }
+                    errors: []
+                  - row: 5
+                    guest: { name: "", side: "ladkewale" }
+                    errors: ["row 5: name is missing"]
+                columnsDetected:
+                  name: "Full Name"
+                  aliases: "Known As"
+                  side: "Side"
+                  family: "Khandaan"
+                  age_group: "Age Group"
+                  gender: "Gender"
+                  wheelchair: "Wheelchair"
+                  phone: "Phone"
+                  "Sangeet": "Sangeet"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/guests/{gid}:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    patch:
+      operationId: patchGuest
+      tags: [guests]
+      summary: Edit a guest (route 19)
+      parameters:
+        - $ref: "#/components/parameters/GuestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuestPatchRequest"
+            example:
+              name: "Kamla Devi Verma"
+              aliases: ["Nani", "Nani ji", "Naniji"]
+              avatar: "dadi"
+              needs: { wheelchair: true, warmSeat: true, quietSeat: true, nearExit: false }
+              version: 1
+      responses:
+        "200":
+          description: Updated guest
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GuestResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+    delete:
+      operationId: deleteGuest
+      tags: [guests]
+      summary: Delete a guest; removes them from plans and flags rules that referenced them (route 20)
+      parameters:
+        - $ref: "#/components/parameters/GuestId"
+      responses:
+        "200":
+          description: Deleted with side effects listed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GuestDeletedResponse"
+              example:
+                ok: true
+                removedFromPlans: ["pln_01JF98SANGEETV1000000"]
+                flaggedRuleIds: ["con_01JF95RULE02000000"]
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 21-22. families
+  /weddings/{wid}/families:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    get:
+      operationId: listFamilies
+      tags: [families]
+      summary: List families (route 21, GET side)
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Paginated family list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyListResponse"
+              example:
+                items:
+                  - id: "fam_01JF92SHARMA00000000"
+                    name: "Sharma parivaar, Lucknow"
+                    side: "ladkiwale"
+                    headGuestId: "gst_01JF91ANILSHARMA0000"
+                    keepTogether: "must"
+                    version: 1
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    post:
+      operationId: createFamily
+      tags: [families]
+      summary: Create a family (route 21, POST side)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FamilyCreateRequest"
+            example: { name: "Bua ka parivaar, Agra", side: "ladkiwale", headGuestId: null, keepTogether: "must" }
+      responses:
+        "201":
+          description: Family created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyResponse"
+              example:
+                family:
+                  id: "fam_01JF9EBUAPARIVAAR0000"
+                  name: "Bua ka parivaar, Agra"
+                  side: "ladkiwale"
+                  headGuestId: null
+                  keepTogether: "must"
+                  version: 1
+        "422":
+          $ref: "#/components/responses/RuleInvalid"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/families/{fid}:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    patch:
+      operationId: patchFamily
+      tags: [families]
+      summary: Edit a family (route 22, PATCH side)
+      parameters:
+        - $ref: "#/components/parameters/FamilyId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FamilyPatchRequest"
+            example: { name: "Bua ka parivaar, Agra", keepTogether: "prefer", version: 1 }
+      responses:
+        "200":
+          description: Updated family
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+    delete:
+      operationId: deleteFamily
+      tags: [families]
+      summary: Delete a family; its guests become family-less (route 22, DELETE side)
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletedResponse"
+              example: { ok: true, guestsDetached: 7 }
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 23-24. rsvps
+  /weddings/{wid}/events/{eid}/rsvps:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+      - $ref: "#/components/parameters/EventId"
+    get:
+      operationId: listRsvps
+      tags: [rsvps]
+      summary: RSVP list for one event (route 23)
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/RsvpStatus" }
+          description: Filter by status
+      responses:
+        "200":
+          description: Paginated RSVP items
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RsvpListResponse"
+              example:
+                items:
+                  - guestId: "gst_01JF91KAMLADEVI000000"
+                    status: "yes"
+                    respondedAt: "2026-12-18T10:00:00Z"
+                    lateAdd: false
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    put:
+      operationId: putRsvps
+      tags: [rsvps]
+      summary: Batch set RSVP statuses; flags staleness when a plan exists (route 24)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RsvpBatchRequest"
+            example:
+              updates:
+                - guestId: "gst_01JF91BUA00000000000"
+                  status: "yes"
+                - guestId: "gst_01JF91BUE00000000000"
+                  status: "no"
+      responses:
+        "200":
+          description: Statuses stored; carries the repair banner payload when a plan went stale
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RsvpBatchResponse"
+            example:
+              ok: true
+              updated: 2
+              planStale: true
+              delta: { added: 7, removed: 0 }
+              newClashIds: []
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 25-27. layout
+  /weddings/{wid}/events/{eid}/layout:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+      - $ref: "#/components/parameters/EventId"
+    get:
+      operationId: getLayout
+      tags: [layout]
+      summary: Hall layout with computed warmth, noise and exit distances (route 25)
+      responses:
+        "200":
+          description: Layout for the event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LayoutResponse"
+              example:
+                layout:
+                  version: 1
+                  hall: { widthM: 30, heightM: 20, shape: "rect", indoor: true }
+                  tables:
+                    - id: "tbl_01JF93GULAB000000000"
+                      label: "Gulab"
+                      shape: "round"
+                      capacity: 10
+                      x: 4
+                      y: 7
+                      rotation: 0
+                      accessible: true
+                      reservedFor: null
+                      warmth: 79
+                      noise: 31
+                      distanceToExit: 16.3
+                  features:
+                    - id: "ftr_01JF94HEATER0000000"
+                      type: "heater"
+                      x: 2.5
+                      y: 6.5
+                      radiusM: null
+                      label: "Angithi 1"
+                  computedAt: "2026-12-20T07:45:00Z"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    put:
+      operationId: putLayout
+      tags: [layout]
+      summary: Save the whole layout; returns recomputed warmth and noise (route 26)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LayoutPutRequest"
+            example:
+              version: 4
+              hall: { widthM: 40, heightM: 25, shape: "rect", indoor: false }
+              tables:
+                - id: "tbl_01JF93…"
+                  label: "Gulab"
+                  shape: "round"
+                  capacity: 10
+                  x: 8.5
+                  y: 6
+                  rotation: 0
+                  accessible: true
+                  reservedFor: null
+              features:
+                - id: "ftr_01JF94…"
+                  type: "heater"
+                  x: 9
+                  y: 4
+                  label: "Angithi 1"
+                - id: "ftr_01JF9B…"
+                  type: "door"
+                  x: 20
+                  y: 25
+      responses:
+        "200":
+          description: Same layout with computed fields filled in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LayoutPutResponse"
+            example:
+              layout:
+                version: 5
+                tables:
+                  - id: "tbl_01JF93…"
+                    warmth: 82
+                    noise: 30
+                    distanceToExit: 21.4
+                    "...": "..."
+                computedAt: "…"
+              affectedPlans:
+                - planId: "pln_01JF98…"
+                  guestsNowViolating: 3
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/layout/preview-scores:
+    post:
+      operationId: previewLayoutScores
+      tags: [layout]
+      summary: Compute scores without saving; powers the live heatmap while dragging (route 27)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LayoutPreviewRequest"
+            example:
+              hall: { widthM: 30, heightM: 20, shape: "rect", indoor: true }
+              tables: [{ id: "tbl_01JF93…", capacity: 10, x: 8.5, y: 6 }]
+              features: [{ id: "ftr_01JF94…", type: "heater", x: 9, y: 4 }]
+      responses:
+        "200":
+          description: Computed scores only
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LayoutPreviewResponse"
+            example:
+              tables:
+                - id: "tbl_01JF93…"
+                  warmth: 82
+                  noise: 30
+                  distanceToExit: 21.4
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 28-32. rules
+  /weddings/{wid}/rules:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    get:
+      operationId: listRules
+      tags: [rules]
+      summary: List rules (route 28)
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: eventId
+          in: query
+          schema: { type: string }
+          description: Only rules whose scope covers this event
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/RuleStatus" }
+          description: Filter by status
+      responses:
+        "200":
+          description: Paginated rule list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuleListResponse"
+              example:
+                items:
+                  - id: "con_01JF95RULE01000000"
+                    type: "apart"
+                    strength: "hard"
+                    weight: 100
+                    subjects:
+                      - { kind: "guest", id: "gst_01JF91RAKESHSHARMA000" }
+                      - { kind: "guest", id: "gst_01JF91SURESHGUPTA0000" }
+                    target: null
+                    scope: { allEvents: true }
+                    source:
+                      kind: "gossip"
+                      gossipId: "gsp_01JF96SEEDGOSSIP000"
+                      quotes: ["Sharma uncle ko Gupta ji se door rakhna, dono ki 2019 se baat band hai"]
+                    status: "active"
+                    reasonText: "2019 se baat band hai"
+                    reasonTextEn: "They have not spoken since 2019"
+                    version: 1
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    post:
+      operationId: createRule
+      tags: [rules]
+      summary: Create a manual rule (route 29)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RuleCreateRequest"
+            example:
+              type: "apart"
+              strength: "hard"
+              subjects:
+                - { kind: "guest", id: "gst_01JF91RAKESHSHARMA000" }
+                - { kind: "guest", id: "gst_01JF91SURESHGUPTA0000" }
+              scope: { allEvents: true }
+              reasonText: "2019 se baat band hai"
+              reasonTextEn: "They have not spoken since 2019"
+      responses:
+        "201":
+          description: Rule created as active
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuleResponse"
+        "422":
+          $ref: "#/components/responses/RuleInvalid"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/rules/confirm:
+    post:
+      operationId: confirmRules
+      tags: [rules]
+      summary: Confirm or reject many proposed rules at once (route 32)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RulesConfirmRequest"
+            example:
+              confirm: ["con_01JF95RULE04000000"]
+              reject: ["con_01JF95RULE05000000"]
+      responses:
+        "200":
+          description: Confirmed rules became active, rejected ones were deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RulesConfirmResponse"
+              example:
+                confirmed: ["con_01JF95RULE04000000"]
+                rejected: ["con_01JF95RULE05000000"]
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/rules/{cid}:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    patch:
+      operationId: patchRule
+      tags: [rules]
+      summary: Edit a rule; also used to confirm (status active) or disable it (route 30)
+      parameters:
+        - $ref: "#/components/parameters/RuleId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RulePatchRequest"
+            example:
+              strength: "soft"
+              weight: 80
+              status: "active"
+              version: 1
+      responses:
+        "200":
+          description: Updated rule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuleResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/RuleInvalid"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+    delete:
+      operationId: deleteRule
+      tags: [rules]
+      summary: Delete a rule (route 31)
+      parameters:
+        - $ref: "#/components/parameters/RuleId"
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeletedResponse"
+              example: { ok: true }
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 33-37. gossip
+  /weddings/{wid}/gossip/upload-url:
+    post:
+      operationId: createGossipUploadUrl
+      tags: [gossip]
+      summary: Presigned PUT URL for a voice note (route 33)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GossipUploadUrlRequest"
+            example: { contentType: "audio/webm", durationSec: 42 }
+      responses:
+        "200":
+          description: Presigned PUT scoped to the exact key and content type, 5 minute expiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GossipUploadUrlResponse"
+              example:
+                uploadUrl: "https://kkb-media-….s3.ap-south-1.amazonaws.com/voice/wed_…/gsp_….webm?X-Amz-…"
+                s3Key: "voice/wed_…/gsp_….webm"
+                gossipId: "gsp_01JF96…"
+                expiresIn: 300
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/gossip:
+    parameters:
+      - $ref: "#/components/parameters/WeddingId"
+    post:
+      operationId: submitGossip
+      tags: [gossip]
+      summary: Submit a voice note (s3Key) or text; starts the kkb-gossip workflow (route 34)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GossipSubmitRequest"
+            examples:
+              voice:
+                summary: Voice note after the client PUT the blob to the presigned URL
+                value:
+                  gossipId: "gsp_01JF96…"
+                  kind: "voice"
+                  s3Key: "voice/wed_…/gsp_….webm"
+                  eventScope: { allEvents: true }
+              text:
+                summary: Text gossip; no upload step
+                value:
+                  kind: "text"
+                  text: "Sharma uncle ko Gupta ji se door rakhna, aur Nani ko heater ke paas."
+                  eventScope: { eventIds: ["evt_01JF9A…"] }
+      responses:
+        "202":
+          description: Accepted; the note is transcribing (voice) or parsing (text)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GossipSubmitResponse"
+              example:
+                gossip: { id: "gsp_01JF96…", status: "transcribing" }
+        default:
+          $ref: "#/components/responses/InternalServerError"
+    get:
+      operationId: listGossip
+      tags: [gossip]
+      summary: List past notes, newest first (route 35)
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Paginated gossip notes without heavy transcript payloads
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GossipListResponse"
+              example:
+                items:
+                  - id: "gsp_01JF96SEEDGOSSIP000"
+                    kind: "text"
+                    status: "ready"
+                    languageCode: "hi-IN"
+                    durationSec: null
+                    proposedRuleIds: ["con_01JF95RULE04000000"]
+                    version: 1
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/gossip/{gsid}:
+    get:
+      operationId: getGossip
+      tags: [gossip]
+      summary: Status, transcript, proposed rules and ambiguities; polled by the client (route 36)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/GossipId"
+      responses:
+        "200":
+          description: The gossip note; when status is ready it carries rules and ambiguities
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GossipResponse"
+              example:
+                gossip:
+                  id: "gsp_01JF96…"
+                  status: "ready"
+                  languageCode: "hi-IN"
+                  transcript: "शर्मा अंकल को गुप्ता जी से दूर रखना, और नानी को हीटर के पास।"
+                  transcriptLatin: "Sharma uncle ko Gupta ji se door rakhna, aur Nani ko heater ke paas."
+                  highlights: [{ start: 0, end: 12, guestId: "gst_01JF91…" }]
+                  proposedRules:
+                    - id: "con_01JF95…"
+                      type: "apart"
+                      strength: "hard"
+                      weight: 100
+                      subjects:
+                        - { kind: "guest", id: "gst_01JF91…" }
+                        - { kind: "guest", id: "gst_01JF9C…" }
+                      status: "proposed"
+                      confidence: 0.92
+                      source:
+                        kind: "gossip"
+                        gossipId: "gsp_01JF96…"
+                        quote: "Sharma uncle ko Gupta ji se door rakhna"
+                      reasonText: "Sharma uncle aur Gupta ji alag tables par"
+                  ambiguities:
+                    - id: "amb_1"
+                      mention: "Gupta ji"
+                      quote: "Gupta ji se door"
+                      candidates:
+                        - { guestId: "gst_01JF9C…", name: "Suresh Gupta", score: 0.81 }
+                        - { guestId: "gst_01JF9D…", name: "Ramesh Gupta", score: 0.79 }
+                      blocksRuleIds: ["con_01JF95…"]
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/gossip/{gsid}/resolve:
+    post:
+      operationId: resolveGossipAmbiguities
+      tags: [gossip]
+      summary: Answer ambiguities ("which Sharma uncle?"), rewriting the blocked rules (route 37)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/GossipId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GossipResolveRequest"
+            example:
+              answers:
+                - ambiguityId: "amb_1"
+                  guestId: "gst_01JF9C…"
+                - ambiguityId: "amb_2"
+                  createGuest: { name: "Gupta ji", side: "ladkewale" }
+                - ambiguityId: "amb_3"
+                  skip: true
+      responses:
+        "200":
+          description: Updated gossip with rewritten rules; the chosen alias is learned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GossipResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 38-39. solve jobs
+  /weddings/{wid}/events/{eid}/solve:
+    post:
+      operationId: startSolve
+      tags: [solve]
+      summary: Start a fresh solve or a repair; returns the job to poll (route 38)
+      description: >
+        mode "fresh" ignores basePlanId and the move costs. Only one job per event runs
+        at a time; a second call while one runs returns the running job.
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SolveRequest"
+            example:
+              mode: "repair"
+              basePlanId: "pln_01JF98…"
+              timeLimitSec: 20
+              options:
+                respectLocks: true
+                moveCostNotified: 1000
+                moveCostUnnotified: 10
+                allowSplitFamilies: false
+      responses:
+        "202":
+          description: Job queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SolveStartResponse"
+              example:
+                job: { id: "job_01JF97…", status: "queued", progress: 0 }
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /jobs/{jobId}:
+    get:
+      operationId: getJob
+      tags: [solve]
+      summary: Poll a solve job; the client polls every 1.5 s (route 39)
+      parameters:
+        - $ref: "#/components/parameters/JobId"
+      responses:
+        "200":
+          description: Job with progress, stage and terminal outcome
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobResponse"
+              example:
+                job:
+                  id: "job_01JF97…"
+                  status: "succeeded"
+                  stage: "saving"
+                  progress: 100
+                  planId: "pln_01JF9E…"
+                  clashIds: []
+                  stats:
+                    solveMs: 3820
+                    objective: 1840
+                    moves: 4
+                    tablesChanged: 3
+                    softSatisfied: 41
+                    softTotal: 47
+                  message: "Sirf 3 tables hile, baaki sab apni jagah!"
+                  messageEn: "Only 3 tables changed; everyone else kept their seat."
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 40-46. plans
+  /weddings/{wid}/events/{eid}/plans:
+    get:
+      operationId: listPlans
+      tags: [plans]
+      summary: Plan version summaries for one event (route 40)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "200":
+          description: Newest plan first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanListResponse"
+              example:
+                items:
+                  - id: "pln_01JF98SANGEETV1000000"
+                    eventId: "evt_01JF9ASANGEET00000000"
+                    versionNo: 1
+                    basedOnPlanId: null
+                    origin: "solver"
+                    scoreTotal: 87
+                    notifiedCount: 20
+                    createdAt: "2026-12-20T08:00:00Z"
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/plans/{pid}:
+    get:
+      operationId: getPlan
+      tags: [plans]
+      summary: One plan with assignments and tablesView; pid may be "current" for the active plan (route 41)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/PlanId"
+      responses:
+        "200":
+          description: Full plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanResponse"
+              example:
+                plan:
+                  id: "pln_01JF98SANGEETV1000000"
+                  eventId: "evt_01JF9ASANGEET00000000"
+                  versionNo: 1
+                  basedOnPlanId: null
+                  assignments:
+                    "gst_01JF91KAMLADEVI000000":
+                      tableId: "tbl_01JF93GULAB000000000"
+                      seat: 0
+                      locked: true
+                      notified: true
+                      notifiedAt: "2026-12-20T09:00:00Z"
+                  unseated: []
+                  score: { total: 87, softSatisfied: 41, softTotal: 47, warmthMet: 10, warmthNeeded: 14 }
+                  violations: [{ ruleId: "con_01JF95RULE04000000", guestIds: ["gst_01JF91PRIYANKAPINKY000", "gst_01JF91ABHISHEKBUNTY00"], penalty: 600 }]
+                  diff: null
+                  origin: "solver"
+                  tablesView:
+                    - tableId: "tbl_01JF93GULAB000000000"
+                      guestIds: ["gst_01JF91KAMLADEVI000000"]
+                      fill: 10
+                      capacity: 10
+                      warmth: 79
+                      flags: ["warm", "accessible"]
+                  version: 1
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/plans/{pid}/moves:
+    post:
+      operationId: applyPlanMoves
+      tags: [plans]
+      summary: Manual drag-and-drop moves; broken hard rules become clashes, never errors (route 42)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/PlanId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlanMovesRequest"
+            example:
+              version: 7
+              moves:
+                - guestId: "gst_01JF91…"
+                  toTableId: "tbl_01JF9F…"
+                  seat: null
+      responses:
+        "200":
+          description: Saved plan plus the violations and clashes the move created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanMovesResponse"
+            example:
+              plan: { "...": "updated plan, origin: manual" }
+              newViolations:
+                - ruleId: "con_01JF95…"
+                  strength: "hard"
+                  guestIds: ["gst_01JF91…", "gst_01JF9C…"]
+                  headline: "Sharma uncle aur Gupta ji ek hi table par!"
+                  headlineEn: "Sharma uncle and Gupta ji are at the same table!"
+              newClashIds: ["clh_01JF99…"]
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/TableFull"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/plans/{pid}/activate:
+    post:
+      operationId: activatePlan
+      tags: [plans]
+      summary: Make a plan version current (route 43)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/PlanId"
+      responses:
+        "200":
+          description: Event now points at this plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanActivateResponse"
+              example:
+                plan: { id: "pln_01JF9ESANGEETV2000000", versionNo: 2 }
+                currentPlanId: "pln_01JF9ESANGEETV2000000"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/plans/{pid}/notify:
+    post:
+      operationId: notifyPlanGuests
+      tags: [plans]
+      summary: Mark guests pakka (route 44)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/PlanId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlanNotifyRequest"
+            example: { guestIds: ["gst_01JF91…", "gst_01JF9A…"] }
+      responses:
+        "200":
+          description: Guests marked notified with their table
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanNotifyResponse"
+              example:
+                plan: { "...": "updated plan" }
+                notified: ["gst_01JF91…", "gst_01JF9A…"]
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/plans/{pid}/lock:
+    post:
+      operationId: lockPlanGuests
+      tags: [plans]
+      summary: Lock or unlock guests to their table (route 45)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/PlanId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlanLockRequest"
+            example: { guestIds: ["gst_01JF91KAMLADEVI000000"], locked: true }
+      responses:
+        "200":
+          description: Locks updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanLockResponse"
+              example:
+                plan: { "...": "updated plan" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/events/{eid}/plans/{pid}/diff:
+    get:
+      operationId: diffPlans
+      tags: [plans]
+      summary: Compare two plan versions (route 46)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/PlanId"
+        - name: against
+          in: query
+          required: true
+          schema: { type: string }
+          description: The other plan id (or "current")
+      responses:
+        "200":
+          description: Diff between the two plans
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanDiffResponse"
+              example:
+                diff:
+                  moved:
+                    - guestId: "gst_01JF91BUA00000000000"
+                      fromTableId: "tbl_7"
+                      toTableId: "tbl_9"
+                  added: ["gst_bua", "gst_fufa"]
+                  removed: []
+                  tablesChanged: 3
+                  notifiedMoved: 0
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 47-50. clashes
+  /weddings/{wid}/clashes:
+    get:
+      operationId: listClashes
+      tags: [clashes]
+      summary: List clashes for the shaadi; default status=open (route 47)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - name: eventId
+          in: query
+          schema: { type: string }
+          description: Filter by event
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/ClashStatus" }
+          description: Defaults to open
+      responses:
+        "200":
+          description: Clashes matching the filters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClashListResponse"
+              example:
+                items:
+                  - id: "clh_01JF99WARMSEATCLASH000"
+                    eventId: "evt_01JF9ASANGEET00000000"
+                    status: "open"
+                    kind: "feature_capacity"
+                    headline: "Heater ke paas sirf 10 kursiyan, par 14 log garmi maang rahe hain!"
+                nextCursor: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/clashes/{clid}:
+    get:
+      operationId: getClash
+      tags: [clashes]
+      summary: One clash with its resolution options (route 48)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/ClashId"
+      responses:
+        "200":
+          description: Clash detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClashResponse"
+              example:
+                clash:
+                  id: "clh_01JF99…"
+                  eventId: "evt_01JF9A…"
+                  status: "open"
+                  kind: "feature_capacity"
+                  headline: "Heater ke paas sirf 10 kursiyan, par 14 log garmi maang rahe hain!"
+                  explanation: "14 guests need a warm seat. Only Table Gulab (10 seats) has warmth above 70."
+                  ruleIds: ["con_01JF95…", "…"]
+                  guestIds: ["gst_…"]
+                  options:
+                    - id: "opt_add_heater"
+                      label: "Ek aur heater lagao"
+                      effect: "Adds a heater next to Table Chameli (layout change)"
+                      cost: "low"
+                      recommended: true
+                    - id: "opt_soften"
+                      label: "4 logon ki garmi wali shart narm karo"
+                      effect: "Turns 4 youngest warm-seat rules soft"
+                      cost: "medium"
+                    - id: "opt_bigger_table"
+                      label: "Gulab ko 14 seat ka banao"
+                      effect: "Changes Gulab to a 14-seat long table"
+                      cost: "low"
+                  detectedBy: "precheck"
+                  createdAt: "…"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/clashes/{clid}/resolve:
+    post:
+      operationId: resolveClash
+      tags: [clashes]
+      summary: Apply a resolution option; optionally start a repair right after (route 49)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/ClashId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClashResolveRequest"
+            example: { optionId: "opt_add_heater", thenRepair: true }
+      responses:
+        "200":
+          description: Option applied in one transaction; cascade-fixed clashes auto-resolve
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClashResolveResponse"
+              example:
+                clash: { id: "clh_01JF99…", status: "resolved", resolvedOptionId: "opt_add_heater" }
+                cascadeResolved: ["clh_01JF9A…"]
+                jobId: "job_01JF97…"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/RuleInvalid"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/clashes/{clid}/ignore:
+    post:
+      operationId: ignoreClash
+      tags: [clashes]
+      summary: Ignore a clash; allowed for soft clashes only (route 50)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/ClashId"
+      responses:
+        "200":
+          description: Clash marked ignored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClashResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/RuleInvalid"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 51-52. exports
+  /weddings/{wid}/events/{eid}/exports:
+    post:
+      operationId: startExport
+      tags: [exports]
+      summary: Start an export for one event (route 51)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/EventId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExportStartRequest"
+            example: { format: "pdf_chart" }
+      responses:
+        "202":
+          description: Export job queued; poll route 52
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportResponse"
+              example:
+                export:
+                  id: "xpo_01JF9FCHART0000000000"
+                  eventId: "evt_01JF9ASANGEET00000000"
+                  format: "pdf_chart"
+                  status: "queued"
+                  url: null
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  /weddings/{wid}/exports/{xid}:
+    get:
+      operationId: getExport
+      tags: [exports]
+      summary: Poll an export; returns a presigned download URL when done (route 52)
+      parameters:
+        - $ref: "#/components/parameters/WeddingId"
+        - $ref: "#/components/parameters/ExportId"
+      responses:
+        "200":
+          description: Export status; url valid for 10 minutes once succeeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportResponse"
+            example:
+              export:
+                id: "xpo_01JF9FCHART0000000000"
+                eventId: "evt_01JF9ASANGEET00000000"
+                format: "pdf_chart"
+                status: "succeeded"
+                url: "https://kkb-media-….s3.ap-south-1.amazonaws.com/exports/wed_…/chart.pdf?X-Amz-…"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+  # --------------------------------------------------------------- 53. tracks
+  /tracks:
+    get:
+      operationId: listTracks
+      tags: [tracks]
+      summary: Jukebox track list; same shape as apps/web/public/tracks/tracks.json (route 53)
+      description: >
+        Optional for the MVP: the frontend reads the static tracks.json instead. This route
+        matters only once tracks move to S3.
+      responses:
+        "200":
+          description: Track list with licence and source recorded for each track
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TracksResponse"
+              example:
+                tracks:
+                  - id: "dhol-baraat"
+                    title: "Dhol Baraat"
+                    titleHi: "ढोल बारात"
+                    mood: "baraat"
+                    durationSec: 172
+                    file: "/tracks/dhol-baraat.mp3"
+                    license: "Pixabay Content License"
+                    source: "https://pixabay.com/music/search/dhol/"
+                  - id: "shehnai-vivah"
+                    title: "Shehnai Vivah"
+                    titleHi: "शहनाई विवाह"
+                    mood: "shehnai"
+                    durationSec: 203
+                    file: "/tracks/shehnai-vivah.mp3"
+                    license: "YouTube Audio Library"
+                    source: "https://studio.youtube.com/channel/audio"
+        default:
+          $ref: "#/components/responses/InternalServerError"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    WeddingId:
+      name: wid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Shaadi id (wed_…). Unknown or not-owned ids return 404, never 403.
+    EventId:
+      name: eid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Event id (evt_…)
+    GuestId:
+      name: gid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Guest id (gst_…)
+    FamilyId:
+      name: fid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Family id (fam_…)
+    RuleId:
+      name: cid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Rule id (con_…)
+    GossipId:
+      name: gsid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Gossip note id (gsp_…)
+    JobId:
+      name: jobId
+      in: path
+      required: true
+      schema: { type: string }
+      description: Solve job id (job_…)
+    PlanId:
+      name: pid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Plan id (pln_…) or the literal "current" for the event's active plan
+    ClashId:
+      name: clid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Clash id (clh_…)
+    ExportId:
+      name: xid
+      in: path
+      required: true
+      schema: { type: string }
+      description: Export id (xpo_…)
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+      description: Pagination cursor from a previous nextCursor
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, default: 200, maximum: 500, minimum: 1 }
+      description: Page size, default 200, max 500
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: { type: string, format: uuid }
+      description: Client UUID; a repeat within 24 hours returns the first response.
+
+  responses:
+    BadRequest:
+      description: "400 VALIDATION_FAILED"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "VALIDATION_FAILED"
+              message: "Body fails the schema."
+              messageHi: "Form mein kuch gadbad hai. Dobara dekh lo."
+              details:
+                fields: [{ path: "guests[0].name", issue: "must be 1-80 characters" }]
+    Unauthorized:
+      description: "401 UNAUTHENTICATED"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "UNAUTHENTICATED"
+              message: "Missing or expired token."
+              messageHi: "Login dobara kar lo."
+              details: {}
+    NotFound:
+      description: "404 NOT_FOUND"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "NOT_FOUND"
+              message: "Unknown id or not your shaadi."
+              messageHi: "Yeh nahi mila."
+              details: {}
+    Conflict:
+      description: "409 VERSION_CONFLICT"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "VERSION_CONFLICT"
+              message: "This item changed since you loaded it."
+              messageHi: "Kisi aur ne pehle badal diya. Naya version dekh lo."
+              details: { current: { "...": "current item" } }
+    ConflictDuplicate:
+      description: "409 DUPLICATE"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "DUPLICATE"
+              message: "A shaadi with this title already exists for you."
+              messageHi: "Isi naam ki shaadi pehle se hai."
+              details: {}
+    TooLarge:
+      description: "413 TOO_LARGE"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "TOO_LARGE"
+              message: "Voice note over 5 minutes or 25 MB, or over 1,000 guests."
+              messageHi: "Bahut bada hai. Chhota karke bhejo."
+              details: {}
+    RuleInvalid:
+      description: "422 RULE_INVALID"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "RULE_INVALID"
+              message: "Rule refers to a guest, family or feature that does not exist."
+              messageHi: "Niyam kisi aise vyakti se juda hai jo list mein nahi."
+              details: {}
+    TableFull:
+      description: "422 TABLE_FULL"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "TABLE_FULL"
+              message: "That table is already full."
+              messageHi: "Yeh table bhar chuka hai."
+              details: {}
+    RateLimited:
+      description: "429 RATE_LIMITED"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "RATE_LIMITED"
+              message: "More than 3 solve jobs running for one user."
+              messageHi: "Bahut saare solve chal rahe hain. Thoda ruk jao."
+              details: {}
+    InternalServerError:
+      description: "500 INTERNAL"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            error:
+              code: "INTERNAL"
+              message: "Something broke on our side."
+              messageHi: "Server mein gadbad ho gayi. Thodi der baad try karo."
+              details: { requestId: "req_01JF…" }
+
+  schemas:
+    # ------------------------------------------------------------ enums / primitives
+    AvatarKey:
+      type: string
+      enum: [dada, dadi, papa, mummy, ladka, ladki, munna, munni]
+    AgeGroup:
+      type: string
+      enum: [elder, adult, young, child]
+    Gender:
+      type: string
+      enum: [f, m, x]
+      description: "Only used to pick the default avatar when the client omits it."
+    Side:
+      type: string
+      enum: [ladkewale, ladkiwale, both]
+    Diet:
+      type: string
+      enum: [veg, nonveg, jain]
+    EventType:
+      type: string
+      enum: [haldi, mehendi, dholki, sangeet, cocktail, shaadi, reception, custom]
+    TableShape:
+      type: string
+      enum: [round, rect, sofa]
+    ReservedFor:
+      type: [string, "null"]
+      enum: [family_head, kids, null]
+    FeatureType:
+      type: string
+      enum: [heater, bonfire, door, open_side, ac_vent, stage, dj_speaker, buffet, ramp, washroom, mandap]
+    RuleType:
+      type: string
+      enum: [apart, together, near_feature, away_from_feature, accessible_seat, same_side_mix, kids_with_family, fixed_table, not_table]
+    RuleStrength:
+      type: string
+      enum: [hard, soft]
+    RuleStatus:
+      type: string
+      enum: [proposed, active, disabled]
+    RsvpStatus:
+      type: string
+      enum: [yes, no, maybe, pending]
+    KeepTogether:
+      type: string
+      enum: [must, prefer, no]
+    GossipKind:
+      type: string
+      enum: [voice, text]
+    GossipStatus:
+      type: string
+      enum: [uploaded, transcribing, parsing, ready, failed]
+    JobMode:
+      type: string
+      enum: [fresh, repair]
+    JobStatus:
+      type: string
+      enum: [queued, running, succeeded, infeasible, failed]
+    JobStage:
+      type: string
+      enum: [validating, building, solving, saving]
+    PlanOrigin:
+      type: string
+      enum: [solver, repair, manual]
+    ClashStatus:
+      type: string
+      enum: [open, resolved, ignored]
+    ClashKind:
+      type: string
+      enum: [contradiction, group_too_big, feature_capacity, no_allowed_table, apart_overload, capacity, solver_core, manual_move, lock_broken]
+    ClashDetectedBy:
+      type: string
+      enum: [precheck, solver_core, manual_move]
+    OptionCost:
+      type: string
+      enum: [low, medium, high]
+    ExportFormat:
+      type: string
+      enum: [pdf_chart, pdf_cards, csv, whatsapp_text]
+    ExportStatus:
+      type: string
+      enum: [queued, running, succeeded, failed]
+    TrackMood:
+      type: string
+      enum: [baraat, sangeet, shehnai, mehendi]
+
+    # ------------------------------------------------------------ shared shapes
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, messageHi]
+          properties:
+            code:
+              type: string
+              enum: [VALIDATION_FAILED, UNAUTHENTICATED, NOT_FOUND, VERSION_CONFLICT, DUPLICATE, TOO_LARGE, RULE_INVALID, TABLE_FULL, RATE_LIMITED, INTERNAL]
+            message:
+              type: string
+            messageHi:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+    HealthResponse:
+      type: object
+      required: [status, time]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        time:
+          type: string
+          format: date-time
+    DeletedResponse:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+        purgeAfter:
+          type: string
+          format: date-time
+          description: Soft-delete expiry (weddings, 7 days)
+        removedFromPlans:
+          type: array
+          items: { type: string }
+        guestsDetached:
+          type: integer
+        flaggedRuleIds:
+          type: array
+          items: { type: string }
+
+    UiState:
+      type: object
+      required: [prefs]
+      properties:
+        lastRoute:
+          type: [string, "null"]
+        lastWeddingId:
+          type: [string, "null"]
+        lastEventIdByWedding:
+          type: object
+          additionalProperties: { type: string }
+        jukebox:
+          type: object
+          properties:
+            trackId:
+              type: [string, "null"]
+            positionSec:
+              type: number
+            playing:
+              type: boolean
+            volume:
+              type: number
+        dismissedTips:
+          type: array
+          items: { type: string }
+        activeJobs:
+          type: array
+          description: "Solve/export jobs to keep polling across reloads (section 9.5)"
+          items:
+            type: object
+            properties:
+              jobId: { type: string }
+              weddingId: { type: string }
+              eventId: { type: string }
+              kind: { type: string, enum: [solve, export] }
+        prefs:
+          type: object
+          properties:
+            sound: { type: boolean }
+            reducedMotion: { type: boolean }
+            lang: { type: string, enum: [hinglish, en] }
+        version:
+          type: integer
+        updatedAt:
+          type: string
+          format: date-time
+    UiStateResponse:
+      type: object
+      required: [uiState]
+      properties:
+        uiState:
+          $ref: "#/components/schemas/UiState"
+
+    # ------------------------------------------------------------ wedding
+    Wedding:
+      type: object
+      required: [id, blank, title, sides, stats, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        blank:
+          type: string
+          minLength: 1
+          maxLength: 40
+        title: { type: string }
+        date:
+          type: [string, "null"]
+          format: date
+        city:
+          type: [string, "null"]
+        sides:
+          type: object
+          required: [ladkewale, ladkiwale]
+          properties:
+            ladkewale:
+              type: object
+              properties: { label: { type: string } }
+            ladkiwale:
+              type: object
+              properties: { label: { type: string } }
+        coverAvatar:
+          anyOf:
+            - $ref: "#/components/schemas/AvatarKey"
+            - type: "null"
+        ownerId: { type: string }
+        stats:
+          type: object
+          required: [guests, events, openClashes, seatedPct]
+          properties:
+            guests: { type: integer }
+            events: { type: integer }
+            openClashes: { type: integer }
+            seatedPct: { type: integer }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    WeddingStats:
+      type: object
+      properties:
+        guests: { type: integer }
+        events: { type: integer }
+        openClashes: { type: integer }
+        seatedPct: { type: integer }
+    WeddingCreateRequest:
+      type: object
+      required: [blank, events]
+      properties:
+        blank:
+          type: string
+          description: What the user typed in "____ ki Shaadi"; a trailing "ki Shaadi" is stripped server-side.
+        date: { type: string, format: date }
+        city: { type: string }
+        sides:
+          type: object
+          properties:
+            ladkewale:
+              type: object
+              properties: { label: { type: string } }
+            ladkiwale:
+              type: object
+              properties: { label: { type: string } }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/EventType" }
+        coverAvatar: { $ref: "#/components/schemas/AvatarKey" }
+    WeddingPatchRequest:
+      type: object
+      required: [version]
+      properties:
+        blank: { type: string }
+        date: { type: string, format: date }
+        city: { type: string }
+        sides:
+          type: object
+          properties:
+            ladkewale:
+              type: object
+              properties: { label: { type: string } }
+            ladkiwale:
+              type: object
+              properties: { label: { type: string } }
+        coverAvatar: { $ref: "#/components/schemas/AvatarKey" }
+        version: { type: integer }
+    WeddingResponse:
+      type: object
+      required: [wedding, events]
+      properties:
+        wedding: { $ref: "#/components/schemas/Wedding" }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/Event" }
+    WeddingCreatedResponse:
+      type: object
+      required: [wedding, events]
+      properties:
+        wedding: { $ref: "#/components/schemas/Wedding" }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/Event" }
+    WeddingListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Wedding" }
+        nextCursor:
+          type: [string, "null"]
+    DuplicateResponse:
+      type: object
+      required: [wedding, copied]
+      properties:
+        wedding: { $ref: "#/components/schemas/Wedding" }
+        copied:
+          type: object
+          properties:
+            guests: { type: integer }
+            families: { type: integer }
+            rules: { type: integer }
+            layouts: { type: integer }
+            plans: { type: integer }
+
+    SnapshotResponse:
+      type: object
+      required: [wedding, events, guests, families, rules, rsvps, layouts, currentPlans, openClashes, serverTime]
+      properties:
+        wedding: { $ref: "#/components/schemas/Wedding" }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/Event" }
+        guests:
+          type: array
+          items: { $ref: "#/components/schemas/Guest" }
+        families:
+          type: array
+          items: { $ref: "#/components/schemas/Family" }
+        rules:
+          type: array
+          items: { $ref: "#/components/schemas/Rule" }
+        rsvps:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties: { $ref: "#/components/schemas/RsvpStatus" }
+        layouts:
+          type: object
+          additionalProperties: { $ref: "#/components/schemas/Layout" }
+        currentPlans:
+          type: object
+          additionalProperties: { $ref: "#/components/schemas/Plan" }
+        openClashes:
+          type: array
+          items: { $ref: "#/components/schemas/Clash" }
+        serverTime: { type: string, format: date-time }
+
+    # ------------------------------------------------------------ event
+    Event:
+      type: object
+      required: [id, type, label, labelHi, order, currentPlanId, stats, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        type: { $ref: "#/components/schemas/EventType" }
+        label: { type: string }
+        labelHi: { type: string }
+        date:
+          type: [string, "null"]
+          format: date
+        startTime:
+          type: [string, "null"]
+          description: "HH:mm"
+        order: { type: integer }
+        currentPlanId:
+          type: [string, "null"]
+        stats:
+          type: object
+          required: [invited, attending, seated, openClashes]
+          properties:
+            invited: { type: integer }
+            attending: { type: integer }
+            seated: { type: integer }
+            openClashes: { type: integer }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    EventCreateRequest:
+      type: object
+      required: [type]
+      properties:
+        type: { $ref: "#/components/schemas/EventType" }
+        label: { type: string }
+        labelHi: { type: string }
+        date: { type: string, format: date }
+        startTime: { type: string }
+        order: { type: integer }
+    EventPatchRequest:
+      type: object
+      required: [version]
+      properties:
+        label: { type: string }
+        labelHi: { type: string }
+        date: { type: string, format: date }
+        startTime: { type: string }
+        order: { type: integer }
+        version: { type: integer }
+    EventResponse:
+      type: object
+      required: [event]
+      properties:
+        event: { $ref: "#/components/schemas/Event" }
+
+    # ------------------------------------------------------------ guest / family
+    GuestNeeds:
+      type: object
+      required: [wheelchair, warmSeat, quietSeat, nearExit]
+      properties:
+        wheelchair: { type: boolean }
+        warmSeat: { type: boolean }
+        quietSeat: { type: boolean }
+        nearExit: { type: boolean }
+    Guest:
+      type: object
+      required: [id, name, aliases, side, avatar, ageGroup, needs, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        aliases:
+          type: array
+          maxItems: 10
+          items: { type: string }
+        relation:
+          type: [string, "null"]
+        side: { $ref: "#/components/schemas/Side" }
+        familyId:
+          type: [string, "null"]
+        avatar: { $ref: "#/components/schemas/AvatarKey" }
+        ageGroup: { $ref: "#/components/schemas/AgeGroup" }
+        gender: { $ref: "#/components/schemas/Gender" }
+        needs: { $ref: "#/components/schemas/GuestNeeds" }
+        diet: { $ref: "#/components/schemas/Diet" }
+        phone:
+          type: [string, "null"]
+        notes:
+          type: [string, "null"]
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    GuestInput:
+      type: object
+      required: [name, side]
+      properties:
+        name: { type: string, maxLength: 80 }
+        aliases:
+          type: array
+          maxItems: 10
+          items: { type: string }
+        relation: { type: string }
+        side: { $ref: "#/components/schemas/Side" }
+        familyId: { type: string }
+        avatar: { $ref: "#/components/schemas/AvatarKey" }
+        ageGroup: { $ref: "#/components/schemas/AgeGroup" }
+        gender: { $ref: "#/components/schemas/Gender" }
+        needs:
+          type: object
+          properties:
+            wheelchair: { type: boolean }
+            warmSeat: { type: boolean }
+            quietSeat: { type: boolean }
+            nearExit: { type: boolean }
+        diet: { $ref: "#/components/schemas/Diet" }
+        phone: { type: string }
+        notes: { type: string }
+        rsvp:
+          type: object
+          description: Initial RSVP statuses per event id
+          additionalProperties: { $ref: "#/components/schemas/RsvpStatus" }
+    GuestsCreateRequest:
+      type: object
+      required: [guests]
+      properties:
+        guests:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items: { $ref: "#/components/schemas/GuestInput" }
+    GuestsCreatedResponse:
+      type: object
+      required: [guests, defaultRulesCreated]
+      properties:
+        guests:
+          type: array
+          items: { $ref: "#/components/schemas/Guest" }
+        defaultRulesCreated:
+          type: array
+          description: Rule ids the server created from guest defaults (children get "sit with own family")
+          items: { type: string }
+    GuestPatchRequest:
+      type: object
+      required: [version]
+      properties:
+        name: { type: string }
+        aliases:
+          type: array
+          items: { type: string }
+        relation:
+          type: [string, "null"]
+        side: { $ref: "#/components/schemas/Side" }
+        familyId:
+          type: [string, "null"]
+        avatar: { $ref: "#/components/schemas/AvatarKey" }
+        ageGroup: { $ref: "#/components/schemas/AgeGroup" }
+        needs: { $ref: "#/components/schemas/GuestNeeds" }
+        diet: { $ref: "#/components/schemas/Diet" }
+        phone:
+          type: [string, "null"]
+        notes:
+          type: [string, "null"]
+        version: { type: integer }
+    GuestResponse:
+      type: object
+      required: [guest]
+      properties:
+        guest: { $ref: "#/components/schemas/Guest" }
+    GuestListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Guest" }
+        nextCursor:
+          type: [string, "null"]
+    GuestDeletedResponse:
+      type: object
+      required: [ok, removedFromPlans, flaggedRuleIds]
+      properties:
+        ok: { type: boolean }
+        removedFromPlans:
+          type: array
+          items: { type: string }
+        flaggedRuleIds:
+          type: array
+          items: { type: string }
+
+    Family:
+      type: object
+      required: [id, name, side, headGuestId, keepTogether, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        side: { $ref: "#/components/schemas/Side" }
+        headGuestId:
+          type: [string, "null"]
+        keepTogether: { $ref: "#/components/schemas/KeepTogether" }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    FamilyCreateRequest:
+      type: object
+      required: [name, side]
+      properties:
+        name: { type: string }
+        side: { $ref: "#/components/schemas/Side" }
+        headGuestId:
+          type: [string, "null"]
+        keepTogether: { $ref: "#/components/schemas/KeepTogether" }
+    FamilyPatchRequest:
+      type: object
+      required: [version]
+      properties:
+        name: { type: string }
+        side: { $ref: "#/components/schemas/Side" }
+        headGuestId:
+          type: [string, "null"]
+        keepTogether: { $ref: "#/components/schemas/KeepTogether" }
+        version: { type: integer }
+    FamilyResponse:
+      type: object
+      required: [family]
+      properties:
+        family: { $ref: "#/components/schemas/Family" }
+    FamilyListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Family" }
+        nextCursor:
+          type: [string, "null"]    # ------------------------------------------------------------ rsvp
+    RsvpItem:
+      type: object
+      required: [guestId, status, lateAdd]
+      properties:
+        guestId: { type: string }
+        status: { $ref: "#/components/schemas/RsvpStatus" }
+        respondedAt:
+          type: [string, "null"]
+          format: date-time
+        lateAdd: { type: boolean }
+    RsvpListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/RsvpItem" }
+        nextCursor:
+          type: [string, "null"]
+    RsvpBatchRequest:
+      type: object
+      required: [updates]
+      properties:
+        updates:
+          type: array
+          items:
+            type: object
+            required: [guestId, status]
+            properties:
+              guestId: { type: string }
+              status: { $ref: "#/components/schemas/RsvpStatus" }
+    RsvpBatchResponse:
+      type: object
+      required: [ok, updated]
+      properties:
+        ok: { type: boolean }
+        updated: { type: integer }
+        planStale:
+          type: boolean
+          description: True when an RSVP change touched an event that already has a plan
+        delta:
+          type: object
+          properties:
+            added: { type: integer }
+            removed: { type: integer }
+        newClashIds:
+          type: array
+          items: { type: string }
+
+    # ------------------------------------------------------------ layout
+    Hall:
+      type: object
+      required: [widthM, heightM, shape, indoor]
+      properties:
+        widthM: { type: number }
+        heightM: { type: number }
+        shape: { type: string, enum: [rect] }
+        indoor: { type: boolean }
+    TableItem:
+      type: object
+      required: [id, label, shape, capacity, x, y, rotation, accessible, reservedFor]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        shape: { $ref: "#/components/schemas/TableShape" }
+        capacity:
+          type: integer
+          minimum: 2
+          maximum: 20
+        x: { type: number }
+        y: { type: number }
+        rotation: { type: number }
+        accessible: { type: boolean }
+        reservedFor: { $ref: "#/components/schemas/ReservedFor" }
+        warmth:
+          type: integer
+          minimum: 0
+          maximum: 100
+        noise:
+          type: integer
+          minimum: 0
+          maximum: 100
+        distanceToExit:
+          type: [number, "null"]
+    FeatureItem:
+      type: object
+      required: [id, type, x, y]
+      properties:
+        id: { type: string }
+        type: { $ref: "#/components/schemas/FeatureType" }
+        x: { type: number }
+        y: { type: number }
+        radiusM:
+          type: [number, "null"]
+        label:
+          type: [string, "null"]
+    Layout:
+      type: object
+      required: [hall, tables, features, computedAt, version]
+      properties:
+        hall: { $ref: "#/components/schemas/Hall" }
+        tables:
+          type: array
+          items: { $ref: "#/components/schemas/TableItem" }
+        features:
+          type: array
+          items: { $ref: "#/components/schemas/FeatureItem" }
+        computedAt: { type: string, format: date-time }
+        version: { type: integer }
+    LayoutResponse:
+      type: object
+      required: [layout]
+      properties:
+        layout: { $ref: "#/components/schemas/Layout" }
+    LayoutPutRequest:
+      type: object
+      required: [version, hall, tables, features]
+      properties:
+        version: { type: integer }
+        hall: { $ref: "#/components/schemas/Hall" }
+        tables:
+          type: array
+          items: { $ref: "#/components/schemas/TableItem" }
+        features:
+          type: array
+          items: { $ref: "#/components/schemas/FeatureItem" }
+    LayoutPutResponse:
+      type: object
+      required: [layout, affectedPlans]
+      properties:
+        layout: { $ref: "#/components/schemas/Layout" }
+        affectedPlans:
+          type: array
+          items:
+            type: object
+            required: [planId, guestsNowViolating]
+            properties:
+              planId: { type: string }
+              guestsNowViolating: { type: integer }
+    LayoutPreviewRequest:
+      type: object
+      required: [hall, tables, features]
+      properties:
+        hall: { $ref: "#/components/schemas/Hall" }
+        tables:
+          type: array
+          items: { $ref: "#/components/schemas/TableItem" }
+        features:
+          type: array
+          items: { $ref: "#/components/schemas/FeatureItem" }
+    LayoutPreviewResponse:
+      type: object
+      required: [tables]
+      properties:
+        tables:
+          type: array
+          items:
+            type: object
+            required: [id, warmth, noise, distanceToExit]
+            properties:
+              id: { type: string }
+              warmth: { type: integer }
+              noise: { type: integer }
+              distanceToExit:
+                type: [number, "null"]    # ------------------------------------------------------------ rules
+    Ref:
+      type: object
+      required: [kind, id]
+      properties:
+        kind: { type: string, enum: [guest, family] }
+        id: { type: string }
+    RuleTarget:
+      type: object
+      properties:
+        featureType: { $ref: "#/components/schemas/FeatureType" }
+        tableId: { type: string }
+        maxDistM: { type: number }
+        minDistM: { type: number }
+    RuleScope:
+      type: object
+      properties:
+        allEvents: { type: boolean }
+        eventIds:
+          type: array
+          items: { type: string }
+    RuleSource:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [manual, gossip] }
+        gossipId: { type: string }
+        quote: { type: string }
+        quotes:
+          type: array
+          items: { type: string }
+    Rule:
+      type: object
+      required: [id, type, strength, weight, subjects, scope, source, status, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        type: { $ref: "#/components/schemas/RuleType" }
+        strength: { $ref: "#/components/schemas/RuleStrength" }
+        weight:
+          type: integer
+          minimum: 1
+          maximum: 100
+        subjects:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Ref" }
+        target: { $ref: "#/components/schemas/RuleTarget" }
+        scope: { $ref: "#/components/schemas/RuleScope" }
+        source: { $ref: "#/components/schemas/RuleSource" }
+        status: { $ref: "#/components/schemas/RuleStatus" }
+        reasonText: { type: string }
+        reasonTextEn: { type: string }
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Gossip rules only
+        blockedBy:
+          type: array
+          description: Ambiguity ids that keep this proposed rule greyed until answered
+          items: { type: string }
+        conflictsWith:
+          type: array
+          items: { type: string }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    RuleCreateRequest:
+      type: object
+      required: [type, strength, subjects]
+      properties:
+        type: { $ref: "#/components/schemas/RuleType" }
+        strength: { $ref: "#/components/schemas/RuleStrength" }
+        weight: { type: integer }
+        subjects:
+          type: array
+          items: { $ref: "#/components/schemas/Ref" }
+        target: { $ref: "#/components/schemas/RuleTarget" }
+        scope: { $ref: "#/components/schemas/RuleScope" }
+        reasonText: { type: string }
+        reasonTextEn: { type: string }
+    RulePatchRequest:
+      type: object
+      required: [version]
+      properties:
+        type: { $ref: "#/components/schemas/RuleType" }
+        strength: { $ref: "#/components/schemas/RuleStrength" }
+        weight: { type: integer }
+        subjects:
+          type: array
+          items: { $ref: "#/components/schemas/Ref" }
+        target: { $ref: "#/components/schemas/RuleTarget" }
+        scope: { $ref: "#/components/schemas/RuleScope" }
+        status: { $ref: "#/components/schemas/RuleStatus" }
+        reasonText: { type: string }
+        reasonTextEn: { type: string }
+        version: { type: integer }
+    RuleResponse:
+      type: object
+      required: [rule]
+      properties:
+        rule: { $ref: "#/components/schemas/Rule" }
+    RuleListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Rule" }
+        nextCursor:
+          type: [string, "null"]
+    RulesConfirmRequest:
+      type: object
+      properties:
+        confirm:
+          type: array
+          items: { type: string }
+        reject:
+          type: array
+          items: { type: string }
+    RulesConfirmResponse:
+      type: object
+      required: [confirmed, rejected]
+      properties:
+        confirmed:
+          type: array
+          items: { type: string }
+        rejected:
+          type: array
+          items: { type: string }
+
+    # ------------------------------------------------------------ gossip
+    ImportUrlRequest:
+      type: object
+      required: [contentType]
+      properties:
+        contentType: { type: string, enum: [text/csv] }
+        sizeBytes: { type: integer }
+    ImportUrlResponse:
+      type: object
+      required: [uploadUrl, s3Key, expiresIn]
+      properties:
+        uploadUrl: { type: string }
+        s3Key: { type: string }
+        expiresIn: { type: integer }
+    ImportRequest:
+      type: object
+      required: [s3Key, commit]
+      properties:
+        s3Key: { type: string }
+        commit: { type: boolean }
+        mapping:
+          type: object
+          description: CSV column to field mapping; keys are the accepted column names
+          additionalProperties: true
+    ImportResponse:
+      type: object
+      properties:
+        preview:
+          type: array
+          items:
+            type: object
+            required: [row, guest, errors]
+            properties:
+              row: { type: integer }
+              guest:
+                type: object
+                additionalProperties: true
+              errors:
+                type: array
+                items: { type: string }
+        columnsDetected:
+          type: object
+          additionalProperties: true
+        guests:
+          type: array
+          items: { $ref: "#/components/schemas/Guest" }
+        defaultRulesCreated:
+          type: array
+          items: { type: string }
+        skipped:
+          type: array
+          items:
+            type: object
+            properties:
+              row: { type: integer }
+              errors:
+                type: array
+                items: { type: string }
+
+    GossipUploadUrlRequest:
+      type: object
+      required: [contentType, durationSec]
+      properties:
+        contentType:
+          type: string
+          enum: [audio/webm, audio/mp4, audio/mpeg, audio/wav, audio/ogg]
+        durationSec:
+          type: integer
+          maximum: 300
+    GossipUploadUrlResponse:
+      type: object
+      required: [uploadUrl, s3Key, gossipId, expiresIn]
+      properties:
+        uploadUrl: { type: string }
+        s3Key: { type: string }
+        gossipId: { type: string }
+        expiresIn: { type: integer }
+    GossipSubmitRequest:
+      type: object
+      required: [kind, eventScope]
+      properties:
+        kind: { $ref: "#/components/schemas/GossipKind" }
+        gossipId: { type: string }
+        s3Key: { type: string }
+        text:
+          type: string
+          maxLength: 4000
+        eventScope: { $ref: "#/components/schemas/RuleScope" }
+    GossipSubmitResponse:
+      type: object
+      required: [gossip]
+      properties:
+        gossip:
+          type: object
+          required: [id, status]
+          properties:
+            id: { type: string }
+            status: { $ref: "#/components/schemas/GossipStatus" }
+    AmbiguityCandidate:
+      type: object
+      required: [guestId, name, score]
+      properties:
+        guestId: { type: string }
+        name: { type: string }
+        score: { type: number }
+    Ambiguity:
+      type: object
+      required: [id, mention, candidates, blocksRuleIds]
+      properties:
+        id: { type: string }
+        mention: { type: string }
+        quote: { type: string }
+        candidates:
+          type: array
+          items: { $ref: "#/components/schemas/AmbiguityCandidate" }
+        blocksRuleIds:
+          type: array
+          items: { type: string }
+        allowCreateGuest:
+          type: boolean
+          description: True when no candidate scored above 0.55
+    Highlight:
+      type: object
+      required: [start, end, guestId]
+      properties:
+        start: { type: integer }
+        end: { type: integer }
+        guestId: { type: string }
+      description: Character offsets into transcriptLatin
+    GossipNote:
+      type: object
+      required: [id, kind, status, proposedRuleIds, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/GossipKind" }
+        s3Key:
+          type: [string, "null"]
+        durationSec:
+          type: [integer, "null"]
+        languageCode:
+          type: [string, "null"]
+          enum: [hi-IN, en-IN, null]
+        transcript: { type: string }
+        transcriptLatin: { type: string }
+        text: { type: string }
+        status: { $ref: "#/components/schemas/GossipStatus" }
+        proposedRuleIds:
+          type: array
+          items: { type: string }
+        ambiguities:
+          type: array
+          items: { $ref: "#/components/schemas/Ambiguity" }
+        highlights:
+          type: array
+          items: { $ref: "#/components/schemas/Highlight" }
+        eventScope: { $ref: "#/components/schemas/RuleScope" }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    GossipListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/GossipNote" }
+        nextCursor:
+          type: [string, "null"]
+    GossipResponse:
+      type: object
+      required: [gossip]
+      properties:
+        gossip:
+          allOf:
+            - $ref: "#/components/schemas/GossipNote"
+            - type: object
+              properties:
+                proposedRules:
+                  type: array
+                  items: { $ref: "#/components/schemas/Rule" }
+    GossipResolveRequest:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          type: array
+          items:
+            type: object
+            required: [ambiguityId]
+            properties:
+              ambiguityId: { type: string }
+              guestId: { type: string }
+              createGuest:
+                type: object
+                properties:
+                  name: { type: string }
+                  side: { $ref: "#/components/schemas/Side" }
+              skip: { type: boolean }
+
+    # ------------------------------------------------------------ solve / jobs
+    SolveOptions:
+      type: object
+      properties:
+        respectLocks: { type: boolean, default: true }
+        moveCostNotified: { type: integer, default: 1000 }
+        moveCostUnnotified: { type: integer, default: 10 }
+        allowSplitFamilies: { type: boolean, default: false }
+    SolveRequest:
+      type: object
+      required: [mode]
+      properties:
+        mode: { $ref: "#/components/schemas/JobMode" }
+        basePlanId: { type: string }
+        timeLimitSec: { type: integer, default: 20 }
+        options: { $ref: "#/components/schemas/SolveOptions" }
+    SolveStartResponse:
+      type: object
+      required: [job]
+      properties:
+        job:
+          type: object
+          required: [id, status, progress]
+          properties:
+            id: { type: string }
+            status: { $ref: "#/components/schemas/JobStatus" }
+            progress: { type: integer }
+    SolveJob:
+      type: object
+      required: [id, weddingId, eventId, mode, status, progress, stage, clashIds, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        weddingId: { type: string }
+        eventId: { type: string }
+        mode: { $ref: "#/components/schemas/JobMode" }
+        status: { $ref: "#/components/schemas/JobStatus" }
+        progress:
+          type: integer
+          minimum: 0
+          maximum: 100
+        stage: { $ref: "#/components/schemas/JobStage" }
+        planId:
+          type: [string, "null"]
+        clashIds:
+          type: array
+          items: { type: string }
+        stats:
+          type: object
+          properties:
+            solveMs: { type: integer }
+            objective: { type: integer }
+            moves: { type: integer }
+            tablesChanged: { type: integer }
+            softSatisfied: { type: integer }
+            softTotal: { type: integer }
+        message: { type: string }
+        messageEn: { type: string }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+        ttl: { type: integer }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    JobResponse:
+      type: object
+      required: [job]
+      properties:
+        job: { $ref: "#/components/schemas/SolveJob" }
+
+    # ------------------------------------------------------------ plans
+    PlanAssignment:
+      type: object
+      required: [tableId, seat, locked, notified]
+      properties:
+        tableId: { type: string }
+        seat:
+          type: [integer, "null"]
+        locked: { type: boolean }
+        notified: { type: boolean }
+        notifiedAt:
+          type: [string, "null"]
+          format: date-time
+    PlanScore:
+      type: object
+      required: [total, softSatisfied, softTotal, warmthMet, warmthNeeded]
+      properties:
+        total:
+          type: integer
+          minimum: 0
+          maximum: 100
+        softSatisfied: { type: integer }
+        softTotal: { type: integer }
+        warmthMet: { type: integer }
+        warmthNeeded: { type: integer }
+    PlanViolation:
+      type: object
+      required: [ruleId, guestIds]
+      properties:
+        ruleId: { type: string }
+        strength: { $ref: "#/components/schemas/RuleStrength" }
+        guestIds:
+          type: array
+          items: { type: string }
+        penalty: { type: integer }
+        headline: { type: string }
+        headlineEn: { type: string }
+    PlanDiffEntry:
+      type: object
+      properties:
+        guestId: { type: string }
+        fromTableId: { type: string }
+        toTableId: { type: string }
+    PlanDiff:
+      type: object
+      required: [moved, added, removed, tablesChanged, notifiedMoved]
+      properties:
+        moved:
+          type: array
+          items: { $ref: "#/components/schemas/PlanDiffEntry" }
+        added:
+          type: array
+          items: { type: string }
+        removed:
+          type: array
+          items: { type: string }
+        tablesChanged: { type: integer }
+        notifiedMoved: { type: integer }
+    TableView:
+      type: object
+      required: [tableId, guestIds, fill, capacity, warmth, flags]
+      properties:
+        tableId: { type: string }
+        guestIds:
+          type: array
+          items: { type: string }
+        fill: { type: integer }
+        capacity: { type: integer }
+        warmth: { type: integer }
+        flags:
+          type: array
+          items: { type: string, enum: [warm, quiet, accessible] }
+    Plan:
+      type: object
+      required: [id, eventId, versionNo, basedOnPlanId, assignments, unseated, score, violations, origin, tablesView, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        eventId: { type: string }
+        versionNo: { type: integer }
+        basedOnPlanId:
+          type: [string, "null"]
+        assignments:
+          type: object
+          additionalProperties: { $ref: "#/components/schemas/PlanAssignment" }
+        unseated:
+          type: array
+          items: { type: string }
+        score: { $ref: "#/components/schemas/PlanScore" }
+        violations:
+          type: array
+          items: { $ref: "#/components/schemas/PlanViolation" }
+        diff:
+          type: [object, "null"]
+        origin: { $ref: "#/components/schemas/PlanOrigin" }
+        tablesView:
+          type: array
+          items: { $ref: "#/components/schemas/TableView" }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    PlanSummary:
+      type: object
+      required: [id, eventId, versionNo, origin, createdAt]
+      properties:
+        id: { type: string }
+        eventId: { type: string }
+        versionNo: { type: integer }
+        basedOnPlanId:
+          type: [string, "null"]
+        origin: { $ref: "#/components/schemas/PlanOrigin" }
+        scoreTotal: { type: integer }
+        notifiedCount: { type: integer }
+        createdAt: { type: string, format: date-time }
+    PlanResponse:
+      type: object
+      required: [plan]
+      properties:
+        plan: { $ref: "#/components/schemas/Plan" }
+    PlanListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/PlanSummary" }
+        nextCursor:
+          type: [string, "null"]
+    PlanMovesRequest:
+      type: object
+      required: [version, moves]
+      properties:
+        version: { type: integer }
+        moves:
+          type: array
+          items:
+            type: object
+            required: [guestId, toTableId]
+            properties:
+              guestId: { type: string }
+              toTableId: { type: string }
+              seat:
+                type: [integer, "null"]
+    PlanMovesResponse:
+      type: object
+      required: [plan, newViolations, newClashIds]
+      properties:
+        plan: { $ref: "#/components/schemas/Plan" }
+        newViolations:
+          type: array
+          items: { $ref: "#/components/schemas/PlanViolation" }
+        newClashIds:
+          type: array
+          items: { type: string }
+    PlanActivateResponse:
+      type: object
+      required: [plan, currentPlanId]
+      properties:
+        plan: { $ref: "#/components/schemas/Plan" }
+        currentPlanId: { type: string }
+    PlanNotifyRequest:
+      type: object
+      properties:
+        guestIds:
+          type: array
+          items: { type: string }
+        all: { type: boolean }
+    PlanNotifyResponse:
+      type: object
+      required: [plan, notified]
+      properties:
+        plan: { $ref: "#/components/schemas/Plan" }
+        notified:
+          type: array
+          items: { type: string }
+    PlanLockRequest:
+      type: object
+      required: [guestIds, locked]
+      properties:
+        guestIds:
+          type: array
+          items: { type: string }
+        locked: { type: boolean }
+    PlanLockResponse:
+      type: object
+      required: [plan]
+      properties:
+        plan: { $ref: "#/components/schemas/Plan" }
+    PlanDiffResponse:
+      type: object
+      required: [diff]
+      properties:
+        diff: { $ref: "#/components/schemas/PlanDiff" }
+
+    # ------------------------------------------------------------ clashes
+    ClashOption:
+      type: object
+      required: [id, label, effect, cost]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        labelEn: { type: string }
+        effect: { type: string }
+        effectEn: { type: string }
+        cost: { $ref: "#/components/schemas/OptionCost" }
+        recommended: { type: boolean }
+    Clash:
+      type: object
+      required: [id, eventId, status, kind, headline, explanation, ruleIds, guestIds, options, detectedBy, version, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        eventId: { type: string }
+        status: { $ref: "#/components/schemas/ClashStatus" }
+        kind: { $ref: "#/components/schemas/ClashKind" }
+        headline: { type: string }
+        headlineEn: { type: string }
+        explanation: { type: string }
+        explanationEn: { type: string }
+        ruleIds:
+          type: array
+          items: { type: string }
+        guestIds:
+          type: array
+          items: { type: string }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/ClashOption" }
+        resolvedOptionId:
+          type: [string, "null"]
+        resolvedBy:
+          type: [string, "null"]
+          description: "The literal \"cascade\" when another clash's resolution auto-fixed this one"
+        detectedBy: { $ref: "#/components/schemas/ClashDetectedBy" }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ClashResponse:
+      type: object
+      required: [clash]
+      properties:
+        clash: { $ref: "#/components/schemas/Clash" }
+    ClashListResponse:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Clash" }
+        nextCursor:
+          type: [string, "null"]
+    ClashResolveRequest:
+      type: object
+      required: [optionId]
+      properties:
+        optionId: { type: string }
+        thenRepair: { type: boolean }
+    ClashResolveResponse:
+      type: object
+      required: [clash, cascadeResolved]
+      properties:
+        clash: { $ref: "#/components/schemas/Clash" }
+        cascadeResolved:
+          type: array
+          items: { type: string }
+        jobId:
+          type: [string, "null"]
+          description: Present when thenRepair started a repair solve
+
+    # ------------------------------------------------------------ exports / tracks
+    ExportStartRequest:
+      type: object
+      required: [format]
+      properties:
+        format: { $ref: "#/components/schemas/ExportFormat" }
+    ExportItem:
+      type: object
+      required: [id, eventId, format, status]
+      properties:
+        id: { type: string }
+        eventId: { type: string }
+        format: { $ref: "#/components/schemas/ExportFormat" }
+        status: { $ref: "#/components/schemas/ExportStatus" }
+        url:
+          type: [string, "null"]
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+        createdAt: { type: string, format: date-time }
+    ExportResponse:
+      type: object
+      required: [export]
+      properties:
+        export: { $ref: "#/components/schemas/ExportItem" }
+    Track:
+      type: object
+      required: [id, title, titleHi, mood, durationSec, file, license, source]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        titleHi: { type: string }
+        mood: { $ref: "#/components/schemas/TrackMood" }
+        durationSec: { type: integer }
+        file: { type: string }
+        license: { type: string }
+        source: { type: string }
+    TracksResponse:
+      type: object
+      required: [tracks]
+      properties:
+        tracks:
+          type: array
+          items: { $ref: "#/components/schemas/Track" }

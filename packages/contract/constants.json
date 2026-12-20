@@ -1,0 +1,65 @@
+{
+  "$comment": "Kaun Kahan Baithega shared constants (backend spec sections 4.4, 6.1, 6.2, 7.2). SCORE_THRESHOLDS lives here and is shared by the API, the solver and the MSW mocks.",
+  "warmth": {
+    "baseIndoor": 50,
+    "baseOutdoor": 30
+  },
+  "noiseBase": 10,
+  "scoreThresholds": {
+    "warmWarmth": 70,
+    "quietNoise": 35,
+    "nearExitM": 8
+  },
+  "features": {
+    "heater": { "group": "warm", "strength": 45, "reachM": 4 },
+    "bonfire": { "group": "warm", "strength": 60, "reachM": 6 },
+    "door": { "group": "cold", "strength": 30, "reachM": 5 },
+    "open_side": { "group": "cold", "strength": 25, "reachM": 6 },
+    "ac_vent": { "group": "cold", "strength": 35, "reachM": 4 },
+    "dj_speaker": { "group": "loud", "strength": 70, "reachM": 6 },
+    "stage": { "group": "loud", "strength": 40, "reachM": 8 },
+    "buffet": { "group": "loud", "strength": 15, "reachM": 4 }
+  },
+  "unscoredFeatures": ["ramp", "washroom", "mandap"],
+  "exitFeatures": ["door", "ramp"],
+  "ruleDefaults": {
+    "nearFeatureMaxDistM": 5,
+    "awayFromFeatureMinDistM": 5,
+    "softWeightDefault": 50
+  },
+  "implicitRuleWeights": {
+    "warmSeat": 70,
+    "quietSeat": 60,
+    "nearExit": 50,
+    "familyPrefer": 40,
+    "familyMust": "hard"
+  },
+  "solverDefaults": {
+    "timeLimitSec": 20,
+    "maxSeconds": 25,
+    "workers": 4,
+    "seed": 7,
+    "moveCostNotified": 1000,
+    "moveCostUnnotified": 10,
+    "tableChangePenalty": 50,
+    "emptySeatSlack": 3,
+    "evenFillPenaltyPerSeat": 2
+  },
+  "repairDefaults": {
+    "respectLocks": true,
+    "moveCostNotified": 1000,
+    "moveCostUnnotified": 10,
+    "allowSplitFamilies": false
+  },
+  "limits": {
+    "guestsPerShaadi": 1000,
+    "tablesPerEvent": 60,
+    "bulkGuestsPerCall": 200,
+    "voiceMaxSec": 300,
+    "voiceMaxMb": 25,
+    "nameMaxChars": 80,
+    "aliasesPerGuest": 10,
+    "gossipTextChars": 4000,
+    "planDiffTablesChangedTarget": 3
+  }
+}

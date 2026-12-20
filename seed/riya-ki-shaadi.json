@@ -1,0 +1,5697 @@
+{
+  "seedMeta": {
+    "name": "riya-ki-shaadi",
+    "generatedBy": "seed/generate-seed.mjs",
+    "specSection": "docs/01-requirements-backend-spec.md section 4.4",
+    "generatedAt": "2026-12-20T07:34:23.000Z"
+  },
+  "wedding": {
+    "id": "wed_01JF8ZRIYAKISHAADI01",
+    "blank": "Riya",
+    "title": "Riya ki Shaadi",
+    "date": "2027-02-14",
+    "city": "Jaipur",
+    "sides": {
+      "ladkewale": {
+        "label": "Malhotra parivaar"
+      },
+      "ladkiwale": {
+        "label": "Sharma parivaar"
+      }
+    },
+    "coverAvatar": "ladki",
+    "ownerId": "seed-demo-user",
+    "stats": {
+      "guests": 96,
+      "events": 3,
+      "openClashes": 1,
+      "seatedPct": 100
+    },
+    "version": 1,
+    "createdAt": "2026-12-20T07:30:00Z",
+    "updatedAt": "2026-12-20T07:34:22.000Z"
+  },
+  "events": [
+    {
+      "id": "evt_01JF90HALDI000000000",
+      "type": "haldi",
+      "label": "Haldi",
+      "labelHi": "हल्दी",
+      "date": "2027-02-12",
+      "startTime": "10:00",
+      "order": 0,
+      "currentPlanId": null,
+      "stats": {
+        "invited": 96,
+        "attending": 49,
+        "seated": 0,
+        "openClashes": 0
+      },
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:37.000Z",
+      "updatedAt": "2026-12-20T07:33:38.000Z"
+    },
+    {
+      "id": "evt_01JF9ASANGEET00000000",
+      "type": "sangeet",
+      "label": "Sangeet",
+      "labelHi": "संगीत",
+      "date": "2027-02-13",
+      "startTime": "19:00",
+      "order": 1,
+      "currentPlanId": "pln_01JF98SANGEETV1000000",
+      "stats": {
+        "invited": 96,
+        "attending": 81,
+        "seated": 81,
+        "openClashes": 1
+      },
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:39.000Z",
+      "updatedAt": "2026-12-20T07:33:40.000Z"
+    },
+    {
+      "id": "evt_01JF9BSHAADI0000000000",
+      "type": "shaadi",
+      "label": "Shaadi",
+      "labelHi": "शादी",
+      "date": "2027-02-14",
+      "startTime": "18:30",
+      "order": 2,
+      "currentPlanId": null,
+      "stats": {
+        "invited": 96,
+        "attending": 85,
+        "seated": 0,
+        "openClashes": 0
+      },
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:41.000Z",
+      "updatedAt": "2026-12-20T07:33:42.000Z"
+    }
+  ],
+  "families": [
+    {
+      "id": "fam_01JF920SHARMA000000",
+      "name": "Sharma parivaar, Lucknow",
+      "side": "ladkiwale",
+      "headGuestId": "gst_01JF91RIYASHARMA00000",
+      "keepTogether": "must",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:01.000Z",
+      "updatedAt": "2026-12-20T07:30:02.000Z"
+    },
+    {
+      "id": "fam_01JF921VERMA0000000",
+      "name": "Verma parivaar, Kanpur",
+      "side": "ladkiwale",
+      "headGuestId": "gst_01JF91KAMLADEVI000000",
+      "keepTogether": "must",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:03.000Z",
+      "updatedAt": "2026-12-20T07:30:04.000Z"
+    },
+    {
+      "id": "fam_01JF922GUPTA0000000",
+      "name": "Gupta parivaar, Kanpur",
+      "side": "ladkiwale",
+      "headGuestId": "gst_01JF91SURESHGUPTA0000",
+      "keepTogether": "prefer",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:05.000Z",
+      "updatedAt": "2026-12-20T07:30:06.000Z"
+    },
+    {
+      "id": "fam_01JF923IYER00000000",
+      "name": "Iyer parivaar, Chennai",
+      "side": "ladkiwale",
+      "headGuestId": "gst_01JF91CHITRAIYER00000",
+      "keepTogether": "prefer",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:07.000Z",
+      "updatedAt": "2026-12-20T07:30:08.000Z"
+    },
+    {
+      "id": "fam_01JF924CHAWLA000000",
+      "name": "Chawla parivaar, Delhi",
+      "side": "ladkiwale",
+      "headGuestId": "gst_01JF91MEERACHAWLA00000",
+      "keepTogether": "prefer",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:09.000Z",
+      "updatedAt": "2026-12-20T07:30:10.000Z"
+    },
+    {
+      "id": "fam_01JF925KHANNA000000",
+      "name": "Khanna parivaar, Delhi",
+      "side": "ladkiwale",
+      "headGuestId": "gst_01JF8Z0000000000000000000000000X",
+      "keepTogether": "no",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:11.000Z",
+      "updatedAt": "2026-12-20T07:30:12.000Z"
+    },
+    {
+      "id": "fam_01JF926MALHOTRA0000",
+      "name": "Malhotra parivaar, Jaipur",
+      "side": "ladkewale",
+      "headGuestId": "gst_01JF91KABIRMALHOTRA00",
+      "keepTogether": "must",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:13.000Z",
+      "updatedAt": "2026-12-20T07:30:14.000Z"
+    },
+    {
+      "id": "fam_01JF927BHATNAGAR000",
+      "name": "Bhatnagar parivaar, Jaipur",
+      "side": "ladkewale",
+      "headGuestId": "gst_01JF8Z00000000000000000000000017",
+      "keepTogether": "prefer",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:15.000Z",
+      "updatedAt": "2026-12-20T07:30:16.000Z"
+    },
+    {
+      "id": "fam_01JF928SETHI0000000",
+      "name": "Sethi parivaar, Ludhiana",
+      "side": "ladkewale",
+      "headGuestId": "gst_01JF8Z0000000000000000000000001E",
+      "keepTogether": "prefer",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:17.000Z",
+      "updatedAt": "2026-12-20T07:30:18.000Z"
+    },
+    {
+      "id": "fam_01JF929KAPOOR000000",
+      "name": "Kapoor parivaar, Amritsar",
+      "side": "ladkewale",
+      "headGuestId": "gst_01JF8Z0000000000000000000000001N",
+      "keepTogether": "prefer",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:19.000Z",
+      "updatedAt": "2026-12-20T07:30:20.000Z"
+    },
+    {
+      "id": "fam_01JF92AARORA0000000",
+      "name": "Arora parivaar, Jalandhar",
+      "side": "ladkewale",
+      "headGuestId": "gst_01JF8Z0000000000000000000000001W",
+      "keepTogether": "prefer",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:21.000Z",
+      "updatedAt": "2026-12-20T07:30:22.000Z"
+    },
+    {
+      "id": "fam_01JF92BMEHTA0000000",
+      "name": "Mehta parivaar, Ahmedabad",
+      "side": "ladkewale",
+      "headGuestId": "gst_01JF8Z00000000000000000000000023",
+      "keepTogether": "no",
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:23.000Z",
+      "updatedAt": "2026-12-20T07:30:24.000Z"
+    }
+  ],
+  "guests": [
+    {
+      "id": "gst_01JF91RIYASHARMA00000",
+      "name": "Riya Sharma",
+      "aliases": [
+        "Riya",
+        "dulhan"
+      ],
+      "relation": "bride",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:25.000Z",
+      "updatedAt": "2026-12-20T07:30:26.000Z"
+    },
+    {
+      "id": "gst_01JF91KABIRMALHOTRA00",
+      "name": "Kabir Malhotra",
+      "aliases": [
+        "Kabir",
+        "dulha"
+      ],
+      "relation": "groom",
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:27.000Z",
+      "updatedAt": "2026-12-20T07:30:28.000Z"
+    },
+    {
+      "id": "gst_01JF91KAMLADEVI000000",
+      "name": "Kamla Devi",
+      "aliases": [
+        "Nani",
+        "Nani ji"
+      ],
+      "relation": "bride's maternal grandmother",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:29.000Z",
+      "updatedAt": "2026-12-20T07:30:30.000Z"
+    },
+    {
+      "id": "gst_01JF91RAKESHSHARMA000",
+      "name": "Rakesh Sharma",
+      "aliases": [
+        "Sharma uncle",
+        "Rakesh chacha"
+      ],
+      "relation": "bride's paternal uncle",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:31.000Z",
+      "updatedAt": "2026-12-20T07:30:32.000Z"
+    },
+    {
+      "id": "gst_01JF91SURESHGUPTA0000",
+      "name": "Suresh Gupta",
+      "aliases": [
+        "Suresh ji",
+        "Gupta ji"
+      ],
+      "relation": "bride's neighbour and family friend",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF922GUPTA0000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:33.000Z",
+      "updatedAt": "2026-12-20T07:30:34.000Z"
+    },
+    {
+      "id": "gst_01JF91RAMESHGUPTA0000",
+      "name": "Ramesh Gupta",
+      "aliases": [
+        "Ramesh ji",
+        "Gupta ji"
+      ],
+      "relation": "Suresh Gupta's elder brother",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF922GUPTA0000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:35.000Z",
+      "updatedAt": "2026-12-20T07:30:36.000Z"
+    },
+    {
+      "id": "gst_01JF91OMPRAKASHMALH00",
+      "name": "Om Prakash Malhotra",
+      "aliases": [
+        "Tauji",
+        "Tau"
+      ],
+      "relation": "groom's paternal uncle",
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:37.000Z",
+      "updatedAt": "2026-12-20T07:30:38.000Z"
+    },
+    {
+      "id": "gst_01JF91PRIYANKAPINKY000",
+      "name": "Priyanka Sharma",
+      "aliases": [
+        "Pinky",
+        "Pinky didi"
+      ],
+      "relation": "bride's cousin",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:39.000Z",
+      "updatedAt": "2026-12-20T07:30:40.000Z"
+    },
+    {
+      "id": "gst_01JF91ABHISHEKBUNTY00",
+      "name": "Abhishek Malhotra",
+      "aliases": [
+        "Bunty",
+        "Bunty bhaiya"
+      ],
+      "relation": "groom's cousin",
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:41.000Z",
+      "updatedAt": "2026-12-20T07:30:42.000Z"
+    },
+    {
+      "id": "gst_01JF91SUDHASHARMA0000",
+      "name": "Sudha Sharma",
+      "aliases": [
+        "Sudha bua"
+      ],
+      "relation": "bride's paternal aunt",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": true,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:43.000Z",
+      "updatedAt": "2026-12-20T07:30:44.000Z"
+    },
+    {
+      "id": "gst_01JF91SUSHILAMALHOTRA0",
+      "name": "Sushila Malhotra",
+      "aliases": [
+        "Dadi",
+        "Dadi ji"
+      ],
+      "relation": "groom's paternal grandmother",
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:45.000Z",
+      "updatedAt": "2026-12-20T07:30:46.000Z"
+    },
+    {
+      "id": "gst_01JF91MEENAMALHOTRA000",
+      "name": "Meena Malhotra",
+      "aliases": [
+        "Chachi"
+      ],
+      "relation": "groom's aunt",
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:47.000Z",
+      "updatedAt": "2026-12-20T07:30:48.000Z"
+    },
+    {
+      "id": "gst_01JF91CHITRAIYER00000",
+      "name": "Chitra Iyer",
+      "aliases": [
+        "Chitra akka"
+      ],
+      "relation": "bride's college friend",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF923IYER00000000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:49.000Z",
+      "updatedAt": "2026-12-20T07:30:50.000Z"
+    },
+    {
+      "id": "gst_01JF91MEERACHAWLA00000",
+      "name": "Meera Chawla",
+      "aliases": [
+        "Meera"
+      ],
+      "relation": "bride's school friend",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF924CHAWLA000000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:51.000Z",
+      "updatedAt": "2026-12-20T07:30:52.000Z"
+    },
+    {
+      "id": "gst_01JF91PANDITSHASTRI000",
+      "name": "Pandit Shastri",
+      "aliases": [
+        "Panditji"
+      ],
+      "relation": "officiating priest",
+      "side": "both",
+      "familyId": null,
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": true
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:53.000Z",
+      "updatedAt": "2026-12-20T07:30:54.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000001",
+      "name": "Sunita Sharma",
+      "aliases": [
+        "Sunita"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:55.000Z",
+      "updatedAt": "2026-12-20T07:30:56.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000002",
+      "name": "Meera Sharma",
+      "aliases": [
+        "Meera"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:57.000Z",
+      "updatedAt": "2026-12-20T07:30:58.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000003",
+      "name": "Tarun Sharma",
+      "aliases": [
+        "Tarun"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:30:59.000Z",
+      "updatedAt": "2026-12-20T07:31:00.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000004",
+      "name": "Kiran Sharma",
+      "aliases": [
+        "Kiran"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:01.000Z",
+      "updatedAt": "2026-12-20T07:31:02.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000005",
+      "name": "Varun Sharma",
+      "aliases": [
+        "Varun"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:03.000Z",
+      "updatedAt": "2026-12-20T07:31:04.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000006",
+      "name": "Munni Sharma",
+      "aliases": [
+        "Munni"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF920SHARMA000000",
+      "avatar": "munni",
+      "ageGroup": "child",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:05.000Z",
+      "updatedAt": "2026-12-20T07:31:06.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000007",
+      "name": "Indu Verma",
+      "aliases": [
+        "Bade Papa (ladkiwale)"
+      ],
+      "relation": "bride's paternal uncle",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:07.000Z",
+      "updatedAt": "2026-12-20T07:31:08.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000008",
+      "name": "Manoj Verma",
+      "aliases": [
+        "Manoj"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:09.000Z",
+      "updatedAt": "2026-12-20T07:31:10.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000009",
+      "name": "Anita Verma",
+      "aliases": [
+        "Anita"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:11.000Z",
+      "updatedAt": "2026-12-20T07:31:12.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000A",
+      "name": "Vandana Verma",
+      "aliases": [
+        "Vandana"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:13.000Z",
+      "updatedAt": "2026-12-20T07:31:14.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000B",
+      "name": "Madhu Verma",
+      "aliases": [
+        "Madhu"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:15.000Z",
+      "updatedAt": "2026-12-20T07:31:16.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000C",
+      "name": "Kunal Verma",
+      "aliases": [
+        "Kunal"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:17.000Z",
+      "updatedAt": "2026-12-20T07:31:18.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000D",
+      "name": "Golu Verma",
+      "aliases": [
+        "Golu"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF921VERMA0000000",
+      "avatar": "munna",
+      "ageGroup": "child",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:19.000Z",
+      "updatedAt": "2026-12-20T07:31:20.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000E",
+      "name": "Kakoli Gupta",
+      "aliases": [
+        "Kakoli"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF922GUPTA0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:21.000Z",
+      "updatedAt": "2026-12-20T07:31:22.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000F",
+      "name": "Anita Gupta",
+      "aliases": [
+        "Anita"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF922GUPTA0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:23.000Z",
+      "updatedAt": "2026-12-20T07:31:24.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000G",
+      "name": "Kiran Gupta",
+      "aliases": [
+        "Kiran"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF922GUPTA0000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:25.000Z",
+      "updatedAt": "2026-12-20T07:31:26.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000H",
+      "name": "Sahil Gupta",
+      "aliases": [
+        "Sahil"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF922GUPTA0000000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:27.000Z",
+      "updatedAt": "2026-12-20T07:31:28.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000J",
+      "name": "Pari Gupta",
+      "aliases": [
+        "Pari"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF922GUPTA0000000",
+      "avatar": "munni",
+      "ageGroup": "child",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:29.000Z",
+      "updatedAt": "2026-12-20T07:31:30.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000K",
+      "name": "Arun Iyer",
+      "aliases": [
+        "Bua (ladkiwale)"
+      ],
+      "relation": "bride's paternal uncle",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF923IYER00000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:31.000Z",
+      "updatedAt": "2026-12-20T07:31:32.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000M",
+      "name": "Ritu Iyer",
+      "aliases": [
+        "Ritu"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF923IYER00000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:33.000Z",
+      "updatedAt": "2026-12-20T07:31:34.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000N",
+      "name": "Sarla Iyer",
+      "aliases": [
+        "Sarla"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF923IYER00000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:35.000Z",
+      "updatedAt": "2026-12-20T07:31:36.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000P",
+      "name": "Rohan Iyer",
+      "aliases": [
+        "Rohan"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF923IYER00000000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:37.000Z",
+      "updatedAt": "2026-12-20T07:31:38.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000Q",
+      "name": "Golu Iyer",
+      "aliases": [
+        "Golu"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF923IYER00000000",
+      "avatar": "munna",
+      "ageGroup": "child",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:39.000Z",
+      "updatedAt": "2026-12-20T07:31:40.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000R",
+      "name": "Lakshmi Chawla",
+      "aliases": [
+        "Maasi (ladkiwale)"
+      ],
+      "relation": "bride's eldest paternal uncle",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF924CHAWLA000000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:41.000Z",
+      "updatedAt": "2026-12-20T07:31:42.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000S",
+      "name": "Bhavna Chawla",
+      "aliases": [
+        "Bhavna"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF924CHAWLA000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:43.000Z",
+      "updatedAt": "2026-12-20T07:31:44.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000T",
+      "name": "Madhu Chawla",
+      "aliases": [
+        "Madhu"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF924CHAWLA000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:45.000Z",
+      "updatedAt": "2026-12-20T07:31:46.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000V",
+      "name": "Sneha Chawla",
+      "aliases": [
+        "Sneha"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF924CHAWLA000000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:47.000Z",
+      "updatedAt": "2026-12-20T07:31:48.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000W",
+      "name": "Munni Chawla",
+      "aliases": [
+        "Munni"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF924CHAWLA000000",
+      "avatar": "munni",
+      "ageGroup": "child",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:49.000Z",
+      "updatedAt": "2026-12-20T07:31:50.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000X",
+      "name": "Sunita Khanna",
+      "aliases": [
+        "Chacha (ladkiwale)"
+      ],
+      "relation": "bride's paternal uncle",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF925KHANNA000000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:51.000Z",
+      "updatedAt": "2026-12-20T07:31:52.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000Y",
+      "name": "Bharat Khanna",
+      "aliases": [
+        "Bua (ladkiwale)"
+      ],
+      "relation": "bride's paternal uncle",
+      "side": "ladkiwale",
+      "familyId": "fam_01JF925KHANNA000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:53.000Z",
+      "updatedAt": "2026-12-20T07:31:54.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000000Z",
+      "name": "Tanvi Khanna",
+      "aliases": [
+        "Tanvi"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF925KHANNA000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:55.000Z",
+      "updatedAt": "2026-12-20T07:31:56.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000010",
+      "name": "Kabir Khanna",
+      "aliases": [
+        "Kabir"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF925KHANNA000000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:57.000Z",
+      "updatedAt": "2026-12-20T07:31:58.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000011",
+      "name": "Chintu Khanna",
+      "aliases": [
+        "Chintu"
+      ],
+      "relation": null,
+      "side": "ladkiwale",
+      "familyId": "fam_01JF925KHANNA000000",
+      "avatar": "munna",
+      "ageGroup": "child",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:31:59.000Z",
+      "updatedAt": "2026-12-20T07:32:00.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000012",
+      "name": "Hema Malhotra",
+      "aliases": [
+        "Hema"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:01.000Z",
+      "updatedAt": "2026-12-20T07:32:02.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000013",
+      "name": "Ajay Malhotra",
+      "aliases": [
+        "Ajay"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:03.000Z",
+      "updatedAt": "2026-12-20T07:32:04.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000014",
+      "name": "Leela Malhotra",
+      "aliases": [
+        "Leela"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:05.000Z",
+      "updatedAt": "2026-12-20T07:32:06.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000015",
+      "name": "Imran Malhotra",
+      "aliases": [
+        "Imran"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:07.000Z",
+      "updatedAt": "2026-12-20T07:32:08.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000016",
+      "name": "Babli Malhotra",
+      "aliases": [
+        "Babli"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF926MALHOTRA0000",
+      "avatar": "munni",
+      "ageGroup": "child",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:09.000Z",
+      "updatedAt": "2026-12-20T07:32:10.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000017",
+      "name": "Poonam Bhatnagar",
+      "aliases": [
+        "Mama (ladkewale)"
+      ],
+      "relation": "groom's maternal uncle",
+      "side": "ladkewale",
+      "familyId": "fam_01JF927BHATNAGAR000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:11.000Z",
+      "updatedAt": "2026-12-20T07:32:12.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000018",
+      "name": "Hema Bhatnagar",
+      "aliases": [
+        "Bua (ladkewale)"
+      ],
+      "relation": "groom's maternal aunt",
+      "side": "ladkewale",
+      "familyId": "fam_01JF927BHATNAGAR000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:13.000Z",
+      "updatedAt": "2026-12-20T07:32:14.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000019",
+      "name": "Tarun Bhatnagar",
+      "aliases": [
+        "Tarun"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF927BHATNAGAR000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:15.000Z",
+      "updatedAt": "2026-12-20T07:32:16.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001A",
+      "name": "Payal Bhatnagar",
+      "aliases": [
+        "Payal"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF927BHATNAGAR000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:17.000Z",
+      "updatedAt": "2026-12-20T07:32:18.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001B",
+      "name": "Prakash Bhatnagar",
+      "aliases": [
+        "Prakash"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF927BHATNAGAR000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:19.000Z",
+      "updatedAt": "2026-12-20T07:32:20.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001C",
+      "name": "Priya Bhatnagar",
+      "aliases": [
+        "Priya"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF927BHATNAGAR000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:21.000Z",
+      "updatedAt": "2026-12-20T07:32:22.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001D",
+      "name": "Pappu Bhatnagar",
+      "aliases": [
+        "Pappu"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF927BHATNAGAR000",
+      "avatar": "munna",
+      "ageGroup": "child",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:23.000Z",
+      "updatedAt": "2026-12-20T07:32:24.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001E",
+      "name": "Manoj Sethi",
+      "aliases": [
+        "Maasi (ladkewale)"
+      ],
+      "relation": "groom's maternal uncle",
+      "side": "ladkewale",
+      "familyId": "fam_01JF928SETHI0000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:25.000Z",
+      "updatedAt": "2026-12-20T07:32:26.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001F",
+      "name": "Yogesh Sethi",
+      "aliases": [
+        "Nana (ladkewale)"
+      ],
+      "relation": "groom's eldest paternal uncle",
+      "side": "ladkewale",
+      "familyId": "fam_01JF928SETHI0000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:27.000Z",
+      "updatedAt": "2026-12-20T07:32:28.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001G",
+      "name": "Tanvi Sethi",
+      "aliases": [
+        "Tanvi"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF928SETHI0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:29.000Z",
+      "updatedAt": "2026-12-20T07:32:30.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001H",
+      "name": "Esha Sethi",
+      "aliases": [
+        "Esha"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF928SETHI0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:31.000Z",
+      "updatedAt": "2026-12-20T07:32:32.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001J",
+      "name": "Indu Sethi",
+      "aliases": [
+        "Indu"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF928SETHI0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:33.000Z",
+      "updatedAt": "2026-12-20T07:32:34.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001K",
+      "name": "Varun Sethi",
+      "aliases": [
+        "Varun"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF928SETHI0000000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:35.000Z",
+      "updatedAt": "2026-12-20T07:32:36.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001M",
+      "name": "Anshu Sethi",
+      "aliases": [
+        "Anshu"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF928SETHI0000000",
+      "avatar": "munni",
+      "ageGroup": "child",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:37.000Z",
+      "updatedAt": "2026-12-20T07:32:38.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001N",
+      "name": "Esha Kapoor",
+      "aliases": [
+        "Maasi (ladkewale)"
+      ],
+      "relation": "groom's maternal aunt",
+      "side": "ladkewale",
+      "familyId": "fam_01JF929KAPOOR000000",
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:39.000Z",
+      "updatedAt": "2026-12-20T07:32:40.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001P",
+      "name": "Naresh Kapoor",
+      "aliases": [
+        "Bua (ladkewale)"
+      ],
+      "relation": "groom's eldest paternal uncle",
+      "side": "ladkewale",
+      "familyId": "fam_01JF929KAPOOR000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:41.000Z",
+      "updatedAt": "2026-12-20T07:32:42.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001Q",
+      "name": "Umesh Kapoor",
+      "aliases": [
+        "Umesh"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF929KAPOOR000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:43.000Z",
+      "updatedAt": "2026-12-20T07:32:44.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001R",
+      "name": "Yogesh Kapoor",
+      "aliases": [
+        "Yogesh"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF929KAPOOR000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:45.000Z",
+      "updatedAt": "2026-12-20T07:32:46.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001S",
+      "name": "Ila Kapoor",
+      "aliases": [
+        "Ila"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF929KAPOOR000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:47.000Z",
+      "updatedAt": "2026-12-20T07:32:48.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001T",
+      "name": "Sahil Kapoor",
+      "aliases": [
+        "Sahil"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF929KAPOOR000000",
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:49.000Z",
+      "updatedAt": "2026-12-20T07:32:50.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001V",
+      "name": "Bablu Kapoor",
+      "aliases": [
+        "Bablu"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF929KAPOOR000000",
+      "avatar": "munna",
+      "ageGroup": "child",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:51.000Z",
+      "updatedAt": "2026-12-20T07:32:52.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001W",
+      "name": "Naveen Arora",
+      "aliases": [
+        "Chacha (ladkewale)"
+      ],
+      "relation": "groom's eldest paternal uncle",
+      "side": "ladkewale",
+      "familyId": "fam_01JF92AARORA0000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:53.000Z",
+      "updatedAt": "2026-12-20T07:32:54.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001X",
+      "name": "Ram Arora",
+      "aliases": [
+        "Nana (ladkewale)"
+      ],
+      "relation": "groom's maternal grandfather",
+      "side": "ladkewale",
+      "familyId": "fam_01JF92AARORA0000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:55.000Z",
+      "updatedAt": "2026-12-20T07:32:56.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001Y",
+      "name": "Girish Arora",
+      "aliases": [
+        "Girish"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF92AARORA0000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:57.000Z",
+      "updatedAt": "2026-12-20T07:32:58.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000001Z",
+      "name": "Indu Arora",
+      "aliases": [
+        "Indu"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF92AARORA0000000",
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:32:59.000Z",
+      "updatedAt": "2026-12-20T07:33:00.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000020",
+      "name": "Arun Arora",
+      "aliases": [
+        "Arun"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF92AARORA0000000",
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:01.000Z",
+      "updatedAt": "2026-12-20T07:33:02.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000021",
+      "name": "Alisha Arora",
+      "aliases": [
+        "Alisha"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF92AARORA0000000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:03.000Z",
+      "updatedAt": "2026-12-20T07:33:04.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000022",
+      "name": "Bablu Arora",
+      "aliases": [
+        "Bablu"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF92AARORA0000000",
+      "avatar": "munna",
+      "ageGroup": "child",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:05.000Z",
+      "updatedAt": "2026-12-20T07:33:06.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000023",
+      "name": "Ajay Mehta",
+      "aliases": [
+        "Chacha (ladkewale)"
+      ],
+      "relation": "groom's paternal aunt",
+      "side": "ladkewale",
+      "familyId": "fam_01JF92BMEHTA0000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:07.000Z",
+      "updatedAt": "2026-12-20T07:33:08.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000024",
+      "name": "Rajesh Mehta",
+      "aliases": [
+        "Bade Papa (ladkewale)"
+      ],
+      "relation": "groom's paternal uncle",
+      "side": "ladkewale",
+      "familyId": "fam_01JF92BMEHTA0000000",
+      "avatar": "dada",
+      "ageGroup": "elder",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:09.000Z",
+      "updatedAt": "2026-12-20T07:33:10.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000025",
+      "name": "Pinky Mehta",
+      "aliases": [
+        "Pinky"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF92BMEHTA0000000",
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:11.000Z",
+      "updatedAt": "2026-12-20T07:33:12.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000026",
+      "name": "Chintu Mehta",
+      "aliases": [
+        "Chintu"
+      ],
+      "relation": null,
+      "side": "ladkewale",
+      "familyId": "fam_01JF92BMEHTA0000000",
+      "avatar": "munna",
+      "ageGroup": "child",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:13.000Z",
+      "updatedAt": "2026-12-20T07:33:14.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000027",
+      "name": "Usha Dua",
+      "aliases": [],
+      "relation": "caterer's manager",
+      "side": "both",
+      "familyId": null,
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:15.000Z",
+      "updatedAt": "2026-12-20T07:33:16.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000028",
+      "name": "Deepak Trivedi",
+      "aliases": [],
+      "relation": "caterer's manager",
+      "side": "both",
+      "familyId": null,
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:17.000Z",
+      "updatedAt": "2026-12-20T07:33:18.000Z"
+    },
+    {
+      "id": "gst_01JF8Z00000000000000000000000029",
+      "name": "Yogesh Dua",
+      "aliases": [],
+      "relation": "photographer friend",
+      "side": "both",
+      "familyId": null,
+      "avatar": "papa",
+      "ageGroup": "adult",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:19.000Z",
+      "updatedAt": "2026-12-20T07:33:20.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002A",
+      "name": "Gauri Joshi",
+      "aliases": [],
+      "relation": "orchestra lead",
+      "side": "both",
+      "familyId": null,
+      "avatar": "mummy",
+      "ageGroup": "adult",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:21.000Z",
+      "updatedAt": "2026-12-20T07:33:22.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002B",
+      "name": "Vandana Trivedi",
+      "aliases": [],
+      "relation": "mehandi artist",
+      "side": "both",
+      "familyId": null,
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:23.000Z",
+      "updatedAt": "2026-12-20T07:33:24.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002C",
+      "name": "Payal Dua",
+      "aliases": [],
+      "relation": "mehandi artist",
+      "side": "both",
+      "familyId": null,
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:25.000Z",
+      "updatedAt": "2026-12-20T07:33:26.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002D",
+      "name": "Bhavna Trivedi",
+      "aliases": [],
+      "relation": "photographer friend",
+      "side": "both",
+      "familyId": null,
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:27.000Z",
+      "updatedAt": "2026-12-20T07:33:28.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002E",
+      "name": "Leela Saxena",
+      "aliases": [],
+      "relation": "photographer friend",
+      "side": "both",
+      "familyId": null,
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:29.000Z",
+      "updatedAt": "2026-12-20T07:33:30.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002F",
+      "name": "Sarla Saxena",
+      "aliases": [],
+      "relation": "caterer's manager",
+      "side": "both",
+      "familyId": null,
+      "avatar": "ladki",
+      "ageGroup": "young",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:31.000Z",
+      "updatedAt": "2026-12-20T07:33:32.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002G",
+      "name": "Madhu Dua",
+      "aliases": [],
+      "relation": "mehandi artist",
+      "side": "both",
+      "familyId": null,
+      "avatar": "dadi",
+      "ageGroup": "elder",
+      "gender": "f",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": true,
+        "quietSeat": true,
+        "nearExit": false
+      },
+      "diet": "veg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:33.000Z",
+      "updatedAt": "2026-12-20T07:33:34.000Z"
+    },
+    {
+      "id": "gst_01JF8Z0000000000000000000000002H",
+      "name": "Anil Dua",
+      "aliases": [],
+      "relation": "mehandi artist",
+      "side": "both",
+      "familyId": null,
+      "avatar": "ladka",
+      "ageGroup": "young",
+      "gender": "m",
+      "needs": {
+        "wheelchair": false,
+        "warmSeat": false,
+        "quietSeat": false,
+        "nearExit": false
+      },
+      "diet": "nonveg",
+      "phone": null,
+      "notes": null,
+      "version": 1,
+      "createdAt": "2026-12-20T07:33:35.000Z",
+      "updatedAt": "2026-12-20T07:33:36.000Z"
+    }
+  ],
+  "rules": [
+    {
+      "id": "con_01JF95RULE01000000",
+      "type": "apart",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91RAKESHSHARMA000"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF91SURESHGUPTA0000"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "gossip",
+        "gossipId": "gsp_01JF96SEEDGOSSIP000",
+        "quotes": [
+          "Sharma uncle ko Gupta ji se door rakhna, dono ki 2019 se baat band hai"
+        ]
+      },
+      "status": "active",
+      "reasonText": "2019 se baat band hai",
+      "reasonTextEn": "They have not spoken since 2019",
+      "createdAt": "2026-12-20T07:33:46.000Z",
+      "updatedAt": "2026-12-20T07:33:47.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE02000000",
+      "type": "near_feature",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91KAMLADEVI000000"
+        }
+      ],
+      "target": {
+        "featureType": "heater"
+      },
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "gossip",
+        "gossipId": "gsp_01JF96SEEDGOSSIP000",
+        "quotes": [
+          "Nani ko heater ke paas bithana, unke ghutne kharab hain"
+        ]
+      },
+      "status": "active",
+      "reasonText": "Nani ke ghutne kharab hain, heater ke paas",
+      "reasonTextEn": "Nani's knees are bad; keep her near the heater",
+      "createdAt": "2026-12-20T07:33:48.000Z",
+      "updatedAt": "2026-12-20T07:33:49.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE03000000",
+      "type": "away_from_feature",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91OMPRAKASHMALH00"
+        }
+      ],
+      "target": {
+        "featureType": "dj_speaker"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Tauji ko shor se sar dukhta hai",
+      "reasonTextEn": "Loud noise gives Tauji a headache",
+      "createdAt": "2026-12-20T07:33:50.000Z",
+      "updatedAt": "2026-12-20T07:33:51.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE04000000",
+      "type": "together",
+      "strength": "soft",
+      "weight": 60,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91PRIYANKAPINKY000"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF91ABHISHEKBUNTY00"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "gossip",
+        "gossipId": "gsp_01JF96SEEDGOSSIP000",
+        "quotes": [
+          "Ho sake to Pinky aur Bunty ko saath bitha dena"
+        ]
+      },
+      "status": "proposed",
+      "reasonText": "Pinky aur Bunty ko saath bitha do",
+      "reasonTextEn": "Seat Pinky and Bunty together if possible",
+      "createdAt": "2026-12-20T07:33:52.000Z",
+      "updatedAt": "2026-12-20T07:33:53.000Z",
+      "version": 1,
+      "confidence": 0.88
+    },
+    {
+      "id": "con_01JF95RULE05000000",
+      "type": "kids_with_family",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "family",
+          "id": "fam_01JF920SHARMA000000"
+        },
+        {
+          "kind": "family",
+          "id": "fam_01JF926MALHOTRA0000"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Bachche apni mummy ke saath hi baithenge",
+      "reasonTextEn": "Children sit with their own family",
+      "createdAt": "2026-12-20T07:33:54.000Z",
+      "updatedAt": "2026-12-20T07:33:55.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE06000000",
+      "type": "accessible_seat",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91SUDHASHARMA0000"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Sudha bua wheelchair par hain",
+      "reasonTextEn": "Sudha bua uses a wheelchair; she needs an accessible table",
+      "createdAt": "2026-12-20T07:33:56.000Z",
+      "updatedAt": "2026-12-20T07:33:57.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE07000000",
+      "type": "fixed_table",
+      "strength": "soft",
+      "weight": 50,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91SUSHILAMALHOTRA0"
+        }
+      ],
+      "target": {
+        "tableId": "tbl_01JF8Z0000000000000000000000002J"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Dadi Gulab table par hi baithengi",
+      "reasonTextEn": "Dadi insists on the Gulab table",
+      "createdAt": "2026-12-20T07:33:58.000Z",
+      "updatedAt": "2026-12-20T07:33:59.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE08000000",
+      "type": "not_table",
+      "strength": "soft",
+      "weight": 30,
+      "subjects": [
+        {
+          "kind": "family",
+          "id": "fam_01JF923IYER00000000"
+        }
+      ],
+      "target": {
+        "tableId": "tbl_01JF8Z0000000000000000000000002R"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Iyer parivaar DJ wali table se door rahe",
+      "reasonTextEn": "Keep the Iyer family away from the DJ-side table",
+      "createdAt": "2026-12-20T07:34:00.000Z",
+      "updatedAt": "2026-12-20T07:34:01.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE09000000",
+      "type": "same_side_mix",
+      "strength": "soft",
+      "weight": 40,
+      "subjects": [
+        {
+          "kind": "family",
+          "id": "fam_01JF920SHARMA000000"
+        },
+        {
+          "kind": "family",
+          "id": "fam_01JF926MALHOTRA0000"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Do icebreaker tables dono side ke hon",
+      "reasonTextEn": "Keep two icebreaker tables mixed across both sides",
+      "createdAt": "2026-12-20T07:34:02.000Z",
+      "updatedAt": "2026-12-20T07:34:03.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE10000000",
+      "type": "apart",
+      "strength": "soft",
+      "weight": 70,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000001Y"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000001G"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Arora aur Sethi uncle ki ladai ho jaati hai",
+      "reasonTextEn": "The Arora and Sethi uncles argue; keep them apart",
+      "createdAt": "2026-12-20T07:34:04.000Z",
+      "updatedAt": "2026-12-20T07:34:05.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE11000000",
+      "type": "together",
+      "strength": "soft",
+      "weight": 85,
+      "subjects": [
+        {
+          "kind": "family",
+          "id": "fam_01JF922GUPTA0000000"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Guptas ek saath bithao",
+      "reasonTextEn": "Keep the Gupta family together",
+      "createdAt": "2026-12-20T07:34:06.000Z",
+      "updatedAt": "2026-12-20T07:34:07.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE12000000",
+      "type": "near_feature",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91KAMLADEVI000000"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF91OMPRAKASHMALH00"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF91SUDHASHARMA0000"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF91SUSHILAMALHOTRA0"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF91PANDITSHASTRI000"
+        }
+      ],
+      "target": {
+        "featureType": "heater"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Barde buzurg heater ke paas baithenge",
+      "reasonTextEn": "The elders need seats near the heater",
+      "createdAt": "2026-12-20T07:34:08.000Z",
+      "updatedAt": "2026-12-20T07:34:09.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE13000000",
+      "type": "near_feature",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z00000000000000000000000007"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000000K"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000000R"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000000X"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000000Y"
+        }
+      ],
+      "target": {
+        "featureType": "heater"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Thand mein garmi zaroori hai",
+      "reasonTextEn": "They cannot sit in the cold corner",
+      "createdAt": "2026-12-20T07:34:10.000Z",
+      "updatedAt": "2026-12-20T07:34:11.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE14000000",
+      "type": "near_feature",
+      "strength": "hard",
+      "weight": 100,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z00000000000000000000000017"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z00000000000000000000000018"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000001E"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF8Z0000000000000000000000001F"
+        }
+      ],
+      "target": {
+        "featureType": "heater"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Ghutne kharab hain, garam jagah do",
+      "reasonTextEn": "Warm seats for the remaining elders",
+      "createdAt": "2026-12-20T07:34:12.000Z",
+      "updatedAt": "2026-12-20T07:34:13.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE15000000",
+      "type": "away_from_feature",
+      "strength": "soft",
+      "weight": 60,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91CHITRAIYER00000"
+        },
+        {
+          "kind": "guest",
+          "id": "gst_01JF91MEERACHAWLA00000"
+        }
+      ],
+      "target": {
+        "featureType": "dj_speaker"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Chitra aur Meera DJ se door rahen",
+      "reasonTextEn": "Chitra and Meera prefer to sit away from the DJ",
+      "createdAt": "2026-12-20T07:34:14.000Z",
+      "updatedAt": "2026-12-20T07:34:15.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE16000000",
+      "type": "together",
+      "strength": "soft",
+      "weight": 40,
+      "subjects": [
+        {
+          "kind": "family",
+          "id": "fam_01JF929KAPOOR000000"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Kapoor cousins ek table par",
+      "reasonTextEn": "Seat the Kapoor cousins at one table",
+      "createdAt": "2026-12-20T07:34:16.000Z",
+      "updatedAt": "2026-12-20T07:34:17.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE17000000",
+      "type": "not_table",
+      "strength": "soft",
+      "weight": 30,
+      "subjects": [
+        {
+          "kind": "guest",
+          "id": "gst_01JF91MEENAMALHOTRA000"
+        }
+      ],
+      "target": {
+        "tableId": "tbl_01JF8Z0000000000000000000000002M"
+      },
+      "scope": {
+        "eventIds": [
+          "evt_01JF9ASANGEET00000000"
+        ]
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "active",
+      "reasonText": "Chachi Mogra table pasand nahi karti",
+      "reasonTextEn": "Chachi does not like the Mogra table",
+      "createdAt": "2026-12-20T07:34:18.000Z",
+      "updatedAt": "2026-12-20T07:34:19.000Z",
+      "version": 1
+    },
+    {
+      "id": "con_01JF95RULE18000000",
+      "type": "together",
+      "strength": "soft",
+      "weight": 70,
+      "subjects": [
+        {
+          "kind": "family",
+          "id": "fam_01JF927BHATNAGAR000"
+        }
+      ],
+      "target": null,
+      "scope": {
+        "allEvents": true
+      },
+      "source": {
+        "kind": "manual"
+      },
+      "status": "disabled",
+      "reasonText": "Bhatnagar parivaar saath mein",
+      "reasonTextEn": "Keep the Bhatnagar family together",
+      "createdAt": "2026-12-20T07:34:20.000Z",
+      "updatedAt": "2026-12-20T07:34:21.000Z",
+      "version": 1
+    }
+  ],
+  "rsvps": {
+    "evt_01JF90HALDI000000000": {
+      "gst_01JF91RIYASHARMA00000": "yes",
+      "gst_01JF91KABIRMALHOTRA00": "yes",
+      "gst_01JF91KAMLADEVI000000": "yes",
+      "gst_01JF91RAKESHSHARMA000": "yes",
+      "gst_01JF91SURESHGUPTA0000": "yes",
+      "gst_01JF91RAMESHGUPTA0000": "pending",
+      "gst_01JF91OMPRAKASHMALH00": "yes",
+      "gst_01JF91PRIYANKAPINKY000": "yes",
+      "gst_01JF91ABHISHEKBUNTY00": "yes",
+      "gst_01JF91SUDHASHARMA0000": "yes",
+      "gst_01JF91SUSHILAMALHOTRA0": "yes",
+      "gst_01JF91MEENAMALHOTRA000": "pending",
+      "gst_01JF91CHITRAIYER00000": "maybe",
+      "gst_01JF91MEERACHAWLA00000": "yes",
+      "gst_01JF91PANDITSHASTRI000": "yes",
+      "gst_01JF8Z00000000000000000000000001": "yes",
+      "gst_01JF8Z00000000000000000000000002": "no",
+      "gst_01JF8Z00000000000000000000000003": "yes",
+      "gst_01JF8Z00000000000000000000000004": "yes",
+      "gst_01JF8Z00000000000000000000000005": "yes",
+      "gst_01JF8Z00000000000000000000000006": "pending",
+      "gst_01JF8Z00000000000000000000000007": "yes",
+      "gst_01JF8Z00000000000000000000000008": "maybe",
+      "gst_01JF8Z00000000000000000000000009": "yes",
+      "gst_01JF8Z0000000000000000000000000A": "yes",
+      "gst_01JF8Z0000000000000000000000000B": "no",
+      "gst_01JF8Z0000000000000000000000000C": "pending",
+      "gst_01JF8Z0000000000000000000000000D": "maybe",
+      "gst_01JF8Z0000000000000000000000000E": "no",
+      "gst_01JF8Z0000000000000000000000000F": "yes",
+      "gst_01JF8Z0000000000000000000000000G": "no",
+      "gst_01JF8Z0000000000000000000000000H": "yes",
+      "gst_01JF8Z0000000000000000000000000J": "pending",
+      "gst_01JF8Z0000000000000000000000000K": "yes",
+      "gst_01JF8Z0000000000000000000000000M": "pending",
+      "gst_01JF8Z0000000000000000000000000N": "pending",
+      "gst_01JF8Z0000000000000000000000000P": "yes",
+      "gst_01JF8Z0000000000000000000000000Q": "yes",
+      "gst_01JF8Z0000000000000000000000000R": "no",
+      "gst_01JF8Z0000000000000000000000000S": "yes",
+      "gst_01JF8Z0000000000000000000000000T": "yes",
+      "gst_01JF8Z0000000000000000000000000V": "yes",
+      "gst_01JF8Z0000000000000000000000000W": "yes",
+      "gst_01JF8Z0000000000000000000000000X": "yes",
+      "gst_01JF8Z0000000000000000000000000Y": "pending",
+      "gst_01JF8Z0000000000000000000000000Z": "yes",
+      "gst_01JF8Z00000000000000000000000010": "pending",
+      "gst_01JF8Z00000000000000000000000011": "pending",
+      "gst_01JF8Z00000000000000000000000012": "pending",
+      "gst_01JF8Z00000000000000000000000013": "yes",
+      "gst_01JF8Z00000000000000000000000014": "yes",
+      "gst_01JF8Z00000000000000000000000015": "yes",
+      "gst_01JF8Z00000000000000000000000016": "pending",
+      "gst_01JF8Z00000000000000000000000017": "pending",
+      "gst_01JF8Z00000000000000000000000018": "pending",
+      "gst_01JF8Z00000000000000000000000019": "yes",
+      "gst_01JF8Z0000000000000000000000001A": "pending",
+      "gst_01JF8Z0000000000000000000000001B": "yes",
+      "gst_01JF8Z0000000000000000000000001C": "yes",
+      "gst_01JF8Z0000000000000000000000001D": "pending",
+      "gst_01JF8Z0000000000000000000000001E": "yes",
+      "gst_01JF8Z0000000000000000000000001F": "no",
+      "gst_01JF8Z0000000000000000000000001G": "yes",
+      "gst_01JF8Z0000000000000000000000001H": "pending",
+      "gst_01JF8Z0000000000000000000000001J": "maybe",
+      "gst_01JF8Z0000000000000000000000001K": "no",
+      "gst_01JF8Z0000000000000000000000001M": "no",
+      "gst_01JF8Z0000000000000000000000001N": "no",
+      "gst_01JF8Z0000000000000000000000001P": "pending",
+      "gst_01JF8Z0000000000000000000000001Q": "yes",
+      "gst_01JF8Z0000000000000000000000001R": "yes",
+      "gst_01JF8Z0000000000000000000000001S": "pending",
+      "gst_01JF8Z0000000000000000000000001T": "no",
+      "gst_01JF8Z0000000000000000000000001V": "pending",
+      "gst_01JF8Z0000000000000000000000001W": "pending",
+      "gst_01JF8Z0000000000000000000000001X": "maybe",
+      "gst_01JF8Z0000000000000000000000001Y": "pending",
+      "gst_01JF8Z0000000000000000000000001Z": "no",
+      "gst_01JF8Z00000000000000000000000020": "yes",
+      "gst_01JF8Z00000000000000000000000021": "pending",
+      "gst_01JF8Z00000000000000000000000022": "yes",
+      "gst_01JF8Z00000000000000000000000023": "yes",
+      "gst_01JF8Z00000000000000000000000024": "yes",
+      "gst_01JF8Z00000000000000000000000025": "yes",
+      "gst_01JF8Z00000000000000000000000026": "pending",
+      "gst_01JF8Z00000000000000000000000027": "yes",
+      "gst_01JF8Z00000000000000000000000028": "yes",
+      "gst_01JF8Z00000000000000000000000029": "no",
+      "gst_01JF8Z0000000000000000000000002A": "pending",
+      "gst_01JF8Z0000000000000000000000002B": "pending",
+      "gst_01JF8Z0000000000000000000000002C": "maybe",
+      "gst_01JF8Z0000000000000000000000002D": "maybe",
+      "gst_01JF8Z0000000000000000000000002E": "yes",
+      "gst_01JF8Z0000000000000000000000002F": "pending",
+      "gst_01JF8Z0000000000000000000000002G": "pending",
+      "gst_01JF8Z0000000000000000000000002H": "yes"
+    },
+    "evt_01JF9ASANGEET00000000": {
+      "gst_01JF91RIYASHARMA00000": "yes",
+      "gst_01JF91KABIRMALHOTRA00": "yes",
+      "gst_01JF91KAMLADEVI000000": "yes",
+      "gst_01JF91RAKESHSHARMA000": "yes",
+      "gst_01JF91SURESHGUPTA0000": "yes",
+      "gst_01JF91RAMESHGUPTA0000": "yes",
+      "gst_01JF91OMPRAKASHMALH00": "yes",
+      "gst_01JF91PRIYANKAPINKY000": "yes",
+      "gst_01JF91ABHISHEKBUNTY00": "yes",
+      "gst_01JF91SUDHASHARMA0000": "yes",
+      "gst_01JF91SUSHILAMALHOTRA0": "yes",
+      "gst_01JF91MEENAMALHOTRA000": "yes",
+      "gst_01JF91CHITRAIYER00000": "yes",
+      "gst_01JF91MEERACHAWLA00000": "yes",
+      "gst_01JF91PANDITSHASTRI000": "yes",
+      "gst_01JF8Z00000000000000000000000001": "yes",
+      "gst_01JF8Z00000000000000000000000002": "yes",
+      "gst_01JF8Z00000000000000000000000003": "yes",
+      "gst_01JF8Z00000000000000000000000004": "no",
+      "gst_01JF8Z00000000000000000000000005": "maybe",
+      "gst_01JF8Z00000000000000000000000006": "yes",
+      "gst_01JF8Z00000000000000000000000007": "yes",
+      "gst_01JF8Z00000000000000000000000008": "yes",
+      "gst_01JF8Z00000000000000000000000009": "yes",
+      "gst_01JF8Z0000000000000000000000000A": "yes",
+      "gst_01JF8Z0000000000000000000000000B": "no",
+      "gst_01JF8Z0000000000000000000000000C": "yes",
+      "gst_01JF8Z0000000000000000000000000D": "yes",
+      "gst_01JF8Z0000000000000000000000000E": "pending",
+      "gst_01JF8Z0000000000000000000000000F": "yes",
+      "gst_01JF8Z0000000000000000000000000G": "yes",
+      "gst_01JF8Z0000000000000000000000000H": "yes",
+      "gst_01JF8Z0000000000000000000000000J": "yes",
+      "gst_01JF8Z0000000000000000000000000K": "yes",
+      "gst_01JF8Z0000000000000000000000000M": "no",
+      "gst_01JF8Z0000000000000000000000000N": "yes",
+      "gst_01JF8Z0000000000000000000000000P": "yes",
+      "gst_01JF8Z0000000000000000000000000Q": "yes",
+      "gst_01JF8Z0000000000000000000000000R": "yes",
+      "gst_01JF8Z0000000000000000000000000S": "yes",
+      "gst_01JF8Z0000000000000000000000000T": "yes",
+      "gst_01JF8Z0000000000000000000000000V": "pending",
+      "gst_01JF8Z0000000000000000000000000W": "yes",
+      "gst_01JF8Z0000000000000000000000000X": "yes",
+      "gst_01JF8Z0000000000000000000000000Y": "yes",
+      "gst_01JF8Z0000000000000000000000000Z": "yes",
+      "gst_01JF8Z00000000000000000000000010": "no",
+      "gst_01JF8Z00000000000000000000000011": "pending",
+      "gst_01JF8Z00000000000000000000000012": "yes",
+      "gst_01JF8Z00000000000000000000000013": "yes",
+      "gst_01JF8Z00000000000000000000000014": "yes",
+      "gst_01JF8Z00000000000000000000000015": "yes",
+      "gst_01JF8Z00000000000000000000000016": "no",
+      "gst_01JF8Z00000000000000000000000017": "yes",
+      "gst_01JF8Z00000000000000000000000018": "yes",
+      "gst_01JF8Z00000000000000000000000019": "pending",
+      "gst_01JF8Z0000000000000000000000001A": "yes",
+      "gst_01JF8Z0000000000000000000000001B": "yes",
+      "gst_01JF8Z0000000000000000000000001C": "yes",
+      "gst_01JF8Z0000000000000000000000001D": "yes",
+      "gst_01JF8Z0000000000000000000000001E": "yes",
+      "gst_01JF8Z0000000000000000000000001F": "yes",
+      "gst_01JF8Z0000000000000000000000001G": "yes",
+      "gst_01JF8Z0000000000000000000000001H": "yes",
+      "gst_01JF8Z0000000000000000000000001J": "yes",
+      "gst_01JF8Z0000000000000000000000001K": "yes",
+      "gst_01JF8Z0000000000000000000000001M": "yes",
+      "gst_01JF8Z0000000000000000000000001N": "yes",
+      "gst_01JF8Z0000000000000000000000001P": "maybe",
+      "gst_01JF8Z0000000000000000000000001Q": "maybe",
+      "gst_01JF8Z0000000000000000000000001R": "yes",
+      "gst_01JF8Z0000000000000000000000001S": "yes",
+      "gst_01JF8Z0000000000000000000000001T": "yes",
+      "gst_01JF8Z0000000000000000000000001V": "yes",
+      "gst_01JF8Z0000000000000000000000001W": "yes",
+      "gst_01JF8Z0000000000000000000000001X": "yes",
+      "gst_01JF8Z0000000000000000000000001Y": "yes",
+      "gst_01JF8Z0000000000000000000000001Z": "yes",
+      "gst_01JF8Z00000000000000000000000020": "yes",
+      "gst_01JF8Z00000000000000000000000021": "yes",
+      "gst_01JF8Z00000000000000000000000022": "yes",
+      "gst_01JF8Z00000000000000000000000023": "yes",
+      "gst_01JF8Z00000000000000000000000024": "yes",
+      "gst_01JF8Z00000000000000000000000025": "yes",
+      "gst_01JF8Z00000000000000000000000026": "yes",
+      "gst_01JF8Z00000000000000000000000027": "yes",
+      "gst_01JF8Z00000000000000000000000028": "no",
+      "gst_01JF8Z00000000000000000000000029": "pending",
+      "gst_01JF8Z0000000000000000000000002A": "pending",
+      "gst_01JF8Z0000000000000000000000002B": "yes",
+      "gst_01JF8Z0000000000000000000000002C": "yes",
+      "gst_01JF8Z0000000000000000000000002D": "yes",
+      "gst_01JF8Z0000000000000000000000002E": "yes",
+      "gst_01JF8Z0000000000000000000000002F": "yes",
+      "gst_01JF8Z0000000000000000000000002G": "yes",
+      "gst_01JF8Z0000000000000000000000002H": "yes"
+    },
+    "evt_01JF9BSHAADI0000000000": {
+      "gst_01JF91RIYASHARMA00000": "yes",
+      "gst_01JF91KABIRMALHOTRA00": "yes",
+      "gst_01JF91KAMLADEVI000000": "yes",
+      "gst_01JF91RAKESHSHARMA000": "maybe",
+      "gst_01JF91SURESHGUPTA0000": "no",
+      "gst_01JF91RAMESHGUPTA0000": "yes",
+      "gst_01JF91OMPRAKASHMALH00": "yes",
+      "gst_01JF91PRIYANKAPINKY000": "yes",
+      "gst_01JF91ABHISHEKBUNTY00": "yes",
+      "gst_01JF91SUDHASHARMA0000": "yes",
+      "gst_01JF91SUSHILAMALHOTRA0": "yes",
+      "gst_01JF91MEENAMALHOTRA000": "yes",
+      "gst_01JF91CHITRAIYER00000": "yes",
+      "gst_01JF91MEERACHAWLA00000": "maybe",
+      "gst_01JF91PANDITSHASTRI000": "yes",
+      "gst_01JF8Z00000000000000000000000001": "yes",
+      "gst_01JF8Z00000000000000000000000002": "yes",
+      "gst_01JF8Z00000000000000000000000003": "yes",
+      "gst_01JF8Z00000000000000000000000004": "yes",
+      "gst_01JF8Z00000000000000000000000005": "yes",
+      "gst_01JF8Z00000000000000000000000006": "yes",
+      "gst_01JF8Z00000000000000000000000007": "yes",
+      "gst_01JF8Z00000000000000000000000008": "yes",
+      "gst_01JF8Z00000000000000000000000009": "yes",
+      "gst_01JF8Z0000000000000000000000000A": "yes",
+      "gst_01JF8Z0000000000000000000000000B": "yes",
+      "gst_01JF8Z0000000000000000000000000C": "yes",
+      "gst_01JF8Z0000000000000000000000000D": "yes",
+      "gst_01JF8Z0000000000000000000000000E": "yes",
+      "gst_01JF8Z0000000000000000000000000F": "yes",
+      "gst_01JF8Z0000000000000000000000000G": "yes",
+      "gst_01JF8Z0000000000000000000000000H": "yes",
+      "gst_01JF8Z0000000000000000000000000J": "yes",
+      "gst_01JF8Z0000000000000000000000000K": "yes",
+      "gst_01JF8Z0000000000000000000000000M": "yes",
+      "gst_01JF8Z0000000000000000000000000N": "no",
+      "gst_01JF8Z0000000000000000000000000P": "yes",
+      "gst_01JF8Z0000000000000000000000000Q": "yes",
+      "gst_01JF8Z0000000000000000000000000R": "yes",
+      "gst_01JF8Z0000000000000000000000000S": "maybe",
+      "gst_01JF8Z0000000000000000000000000T": "yes",
+      "gst_01JF8Z0000000000000000000000000V": "no",
+      "gst_01JF8Z0000000000000000000000000W": "yes",
+      "gst_01JF8Z0000000000000000000000000X": "yes",
+      "gst_01JF8Z0000000000000000000000000Y": "yes",
+      "gst_01JF8Z0000000000000000000000000Z": "yes",
+      "gst_01JF8Z00000000000000000000000010": "yes",
+      "gst_01JF8Z00000000000000000000000011": "yes",
+      "gst_01JF8Z00000000000000000000000012": "yes",
+      "gst_01JF8Z00000000000000000000000013": "yes",
+      "gst_01JF8Z00000000000000000000000014": "no",
+      "gst_01JF8Z00000000000000000000000015": "yes",
+      "gst_01JF8Z00000000000000000000000016": "yes",
+      "gst_01JF8Z00000000000000000000000017": "yes",
+      "gst_01JF8Z00000000000000000000000018": "no",
+      "gst_01JF8Z00000000000000000000000019": "yes",
+      "gst_01JF8Z0000000000000000000000001A": "yes",
+      "gst_01JF8Z0000000000000000000000001B": "yes",
+      "gst_01JF8Z0000000000000000000000001C": "yes",
+      "gst_01JF8Z0000000000000000000000001D": "yes",
+      "gst_01JF8Z0000000000000000000000001E": "yes",
+      "gst_01JF8Z0000000000000000000000001F": "yes",
+      "gst_01JF8Z0000000000000000000000001G": "yes",
+      "gst_01JF8Z0000000000000000000000001H": "yes",
+      "gst_01JF8Z0000000000000000000000001J": "yes",
+      "gst_01JF8Z0000000000000000000000001K": "yes",
+      "gst_01JF8Z0000000000000000000000001M": "yes",
+      "gst_01JF8Z0000000000000000000000001N": "yes",
+      "gst_01JF8Z0000000000000000000000001P": "maybe",
+      "gst_01JF8Z0000000000000000000000001Q": "yes",
+      "gst_01JF8Z0000000000000000000000001R": "yes",
+      "gst_01JF8Z0000000000000000000000001S": "yes",
+      "gst_01JF8Z0000000000000000000000001T": "yes",
+      "gst_01JF8Z0000000000000000000000001V": "yes",
+      "gst_01JF8Z0000000000000000000000001W": "yes",
+      "gst_01JF8Z0000000000000000000000001X": "yes",
+      "gst_01JF8Z0000000000000000000000001Y": "yes",
+      "gst_01JF8Z0000000000000000000000001Z": "yes",
+      "gst_01JF8Z00000000000000000000000020": "yes",
+      "gst_01JF8Z00000000000000000000000021": "yes",
+      "gst_01JF8Z00000000000000000000000022": "yes",
+      "gst_01JF8Z00000000000000000000000023": "yes",
+      "gst_01JF8Z00000000000000000000000024": "yes",
+      "gst_01JF8Z00000000000000000000000025": "yes",
+      "gst_01JF8Z00000000000000000000000026": "yes",
+      "gst_01JF8Z00000000000000000000000027": "yes",
+      "gst_01JF8Z00000000000000000000000028": "yes",
+      "gst_01JF8Z00000000000000000000000029": "yes",
+      "gst_01JF8Z0000000000000000000000002A": "maybe",
+      "gst_01JF8Z0000000000000000000000002B": "yes",
+      "gst_01JF8Z0000000000000000000000002C": "yes",
+      "gst_01JF8Z0000000000000000000000002D": "yes",
+      "gst_01JF8Z0000000000000000000000002E": "yes",
+      "gst_01JF8Z0000000000000000000000002F": "yes",
+      "gst_01JF8Z0000000000000000000000002G": "yes",
+      "gst_01JF8Z0000000000000000000000002H": "no"
+    }
+  },
+  "layouts": {
+    "evt_01JF90HALDI000000000": {
+      "hall": {
+        "widthM": 24,
+        "heightM": 16,
+        "shape": "rect",
+        "indoor": false
+      },
+      "tables": [
+        {
+          "id": "tbl_01JF8Z00000000000000000000000035",
+          "label": "Table 1",
+          "shape": "round",
+          "capacity": 8,
+          "x": 4,
+          "y": 6,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 35,
+          "noise": 10,
+          "distanceToExit": 12.8
+        },
+        {
+          "id": "tbl_01JF8Z00000000000000000000000036",
+          "label": "Table 2",
+          "shape": "round",
+          "capacity": 8,
+          "x": 10,
+          "y": 6,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 58,
+          "noise": 11,
+          "distanceToExit": 10.2
+        },
+        {
+          "id": "tbl_01JF8Z00000000000000000000000037",
+          "label": "Table 3",
+          "shape": "round",
+          "capacity": 8,
+          "x": 16,
+          "y": 6,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 44,
+          "noise": 13,
+          "distanceToExit": 10.8
+        },
+        {
+          "id": "tbl_01JF8Z00000000000000000000000038",
+          "label": "Table 4",
+          "shape": "round",
+          "capacity": 8,
+          "x": 4,
+          "y": 12,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 35,
+          "noise": 10,
+          "distanceToExit": 8.9
+        },
+        {
+          "id": "tbl_01JF8Z00000000000000000000000039",
+          "label": "Table 5",
+          "shape": "round",
+          "capacity": 8,
+          "x": 10,
+          "y": 12,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 50,
+          "noise": 11,
+          "distanceToExit": 4.5
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003A",
+          "label": "Table 6",
+          "shape": "round",
+          "capacity": 8,
+          "x": 16,
+          "y": 12,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 38,
+          "noise": 12,
+          "distanceToExit": 5.7
+        }
+      ],
+      "features": [
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003B",
+          "type": "bonfire",
+          "x": 10,
+          "y": 9,
+          "radiusM": null,
+          "label": "Haldi bonfire"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003C",
+          "type": "open_side",
+          "x": 0,
+          "y": 8,
+          "radiusM": null,
+          "label": "Open lawn side"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003D",
+          "type": "door",
+          "x": 12,
+          "y": 16,
+          "radiusM": null,
+          "label": "Lawn gate"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003E",
+          "type": "buffet",
+          "x": 22,
+          "y": 8,
+          "radiusM": null,
+          "label": "Chai counter"
+        }
+      ],
+      "computedAt": "2026-12-20T07:33:44.000Z",
+      "version": 1
+    },
+    "evt_01JF9ASANGEET00000000": {
+      "hall": {
+        "widthM": 30,
+        "heightM": 20,
+        "shape": "rect",
+        "indoor": true
+      },
+      "tables": [
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002J",
+          "label": "Gulab",
+          "shape": "round",
+          "capacity": 10,
+          "x": 4,
+          "y": 7,
+          "rotation": 0,
+          "accessible": true,
+          "reservedFor": null,
+          "warmth": 79,
+          "noise": 39,
+          "distanceToExit": 15.8
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002K",
+          "label": "Chameli",
+          "shape": "round",
+          "capacity": 10,
+          "x": 9,
+          "y": 7,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 57,
+          "noise": 58,
+          "distanceToExit": 13.6
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002M",
+          "label": "Mogra",
+          "shape": "round",
+          "capacity": 10,
+          "x": 14,
+          "y": 7,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 50,
+          "noise": 67,
+          "distanceToExit": 13
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002N",
+          "label": "Rajnigandha",
+          "shape": "round",
+          "capacity": 10,
+          "x": 19,
+          "y": 7,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 48,
+          "noise": 65,
+          "distanceToExit": 13.6
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002P",
+          "label": "Kachnar",
+          "shape": "round",
+          "capacity": 10,
+          "x": 24,
+          "y": 7,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 47,
+          "noise": 51,
+          "distanceToExit": 15.8
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002Q",
+          "label": "Kamal",
+          "shape": "round",
+          "capacity": 10,
+          "x": 4,
+          "y": 14,
+          "rotation": 0,
+          "accessible": true,
+          "reservedFor": null,
+          "warmth": 54,
+          "noise": 23,
+          "distanceToExit": 10.8
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002R",
+          "label": "Surajmukhi",
+          "shape": "round",
+          "capacity": 10,
+          "x": 9,
+          "y": 14,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 48,
+          "noise": 29,
+          "distanceToExit": 7.2
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002S",
+          "label": "Juhi",
+          "shape": "round",
+          "capacity": 10,
+          "x": 14,
+          "y": 14,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 42,
+          "noise": 32,
+          "distanceToExit": 6.1
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002T",
+          "label": "Bela",
+          "shape": "round",
+          "capacity": 10,
+          "x": 19,
+          "y": 14,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 40,
+          "noise": 32,
+          "distanceToExit": 7.2
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000002V",
+          "label": "Nargis",
+          "shape": "round",
+          "capacity": 10,
+          "x": 24,
+          "y": 14,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 38,
+          "noise": 29,
+          "distanceToExit": 10.8
+        }
+      ],
+      "features": [
+        {
+          "id": "ftr_01JF8Z0000000000000000000000002W",
+          "type": "heater",
+          "x": 2.5,
+          "y": 6.5,
+          "radiusM": null,
+          "label": "Angithi 1"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000002X",
+          "type": "door",
+          "x": 15,
+          "y": 20,
+          "radiusM": null,
+          "label": "Main door"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000002Y",
+          "type": "ramp",
+          "x": 13,
+          "y": 20,
+          "radiusM": null,
+          "label": "Wheelchair ramp"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000002Z",
+          "type": "stage",
+          "x": 15,
+          "y": 1,
+          "radiusM": null,
+          "label": "Sangeet stage"
+        },
+        {
+          "id": "ftr_01JF8Z00000000000000000000000030",
+          "type": "dj_speaker",
+          "x": 20,
+          "y": 1,
+          "radiusM": null,
+          "label": "DJ speaker left"
+        },
+        {
+          "id": "ftr_01JF8Z00000000000000000000000031",
+          "type": "dj_speaker",
+          "x": 10,
+          "y": 1,
+          "radiusM": null,
+          "label": "DJ speaker right"
+        },
+        {
+          "id": "ftr_01JF8Z00000000000000000000000032",
+          "type": "buffet",
+          "x": 28,
+          "y": 10,
+          "radiusM": null,
+          "label": "Buffet counter"
+        },
+        {
+          "id": "ftr_01JF8Z00000000000000000000000033",
+          "type": "ac_vent",
+          "x": 28,
+          "y": 18,
+          "radiusM": null,
+          "label": "AC vent"
+        },
+        {
+          "id": "ftr_01JF8Z00000000000000000000000034",
+          "type": "washroom",
+          "x": 0,
+          "y": 19,
+          "radiusM": null,
+          "label": "Washrooms"
+        }
+      ],
+      "computedAt": "2026-12-20T07:33:43.000Z",
+      "version": 1
+    },
+    "evt_01JF9BSHAADI0000000000": {
+      "hall": {
+        "widthM": 40,
+        "heightM": 25,
+        "shape": "rect",
+        "indoor": true
+      },
+      "tables": [
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003F",
+          "label": "Table 1",
+          "shape": "round",
+          "capacity": 10,
+          "x": 6,
+          "y": 9,
+          "rotation": 0,
+          "accessible": true,
+          "reservedFor": null,
+          "warmth": 43,
+          "noise": 17,
+          "distanceToExit": 21.3
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003G",
+          "label": "Table 2",
+          "shape": "round",
+          "capacity": 10,
+          "x": 12,
+          "y": 9,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 48,
+          "noise": 24,
+          "distanceToExit": 17.9
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003H",
+          "label": "Table 3",
+          "shape": "round",
+          "capacity": 10,
+          "x": 18,
+          "y": 9,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 48,
+          "noise": 36,
+          "distanceToExit": 16.1
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003J",
+          "label": "Table 4",
+          "shape": "round",
+          "capacity": 10,
+          "x": 24,
+          "y": 9,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 49,
+          "noise": 32,
+          "distanceToExit": 16.1
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003K",
+          "label": "Table 5",
+          "shape": "round",
+          "capacity": 10,
+          "x": 30,
+          "y": 9,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 49,
+          "noise": 23,
+          "distanceToExit": 17.9
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003M",
+          "label": "Table 6",
+          "shape": "round",
+          "capacity": 10,
+          "x": 36,
+          "y": 9,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 50,
+          "noise": 21,
+          "distanceToExit": 21.3
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003N",
+          "label": "Table 7",
+          "shape": "round",
+          "capacity": 10,
+          "x": 6,
+          "y": 16,
+          "rotation": 0,
+          "accessible": true,
+          "reservedFor": null,
+          "warmth": 43,
+          "noise": 15,
+          "distanceToExit": 16.6
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003P",
+          "label": "Table 8",
+          "shape": "round",
+          "capacity": 10,
+          "x": 12,
+          "y": 16,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 46,
+          "noise": 18,
+          "distanceToExit": 12
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003Q",
+          "label": "Table 9",
+          "shape": "round",
+          "capacity": 10,
+          "x": 18,
+          "y": 16,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 45,
+          "noise": 21,
+          "distanceToExit": 9.2
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003R",
+          "label": "Table 10",
+          "shape": "round",
+          "capacity": 10,
+          "x": 24,
+          "y": 16,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 46,
+          "noise": 21,
+          "distanceToExit": 9.2
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003S",
+          "label": "Table 11",
+          "shape": "round",
+          "capacity": 10,
+          "x": 30,
+          "y": 16,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 48,
+          "noise": 18,
+          "distanceToExit": 12
+        },
+        {
+          "id": "tbl_01JF8Z0000000000000000000000003T",
+          "label": "Table 12",
+          "shape": "round",
+          "capacity": 10,
+          "x": 36,
+          "y": 16,
+          "rotation": 0,
+          "accessible": false,
+          "reservedFor": null,
+          "warmth": 49,
+          "noise": 19,
+          "distanceToExit": 16.6
+        }
+      ],
+      "features": [
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003V",
+          "type": "mandap",
+          "x": 20,
+          "y": 2,
+          "radiusM": null,
+          "label": "Pheras mandap"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003W",
+          "type": "door",
+          "x": 20,
+          "y": 25,
+          "radiusM": null,
+          "label": "Banquet door"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003X",
+          "type": "ramp",
+          "x": 22,
+          "y": 25,
+          "radiusM": null,
+          "label": "Ramp"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003Y",
+          "type": "stage",
+          "x": 20,
+          "y": 6,
+          "radiusM": null,
+          "label": "Phere stage"
+        },
+        {
+          "id": "ftr_01JF8Z0000000000000000000000003Z",
+          "type": "ac_vent",
+          "x": 0,
+          "y": 12,
+          "radiusM": null,
+          "label": "AC vent A"
+        },
+        {
+          "id": "ftr_01JF8Z00000000000000000000000040",
+          "type": "buffet",
+          "x": 38,
+          "y": 12,
+          "radiusM": null,
+          "label": "Dinner buffet"
+        }
+      ],
+      "computedAt": "2026-12-20T07:33:45.000Z",
+      "version": 1
+    }
+  },
+  "plans": {
+    "evt_01JF9ASANGEET00000000": [
+      {
+        "id": "pln_01JF98SANGEETV1000000",
+        "eventId": "evt_01JF9ASANGEET00000000",
+        "versionNo": 1,
+        "basedOnPlanId": null,
+        "assignments": {
+          "gst_01JF91KAMLADEVI000000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 0,
+            "locked": true,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91SUDHASHARMA0000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 1,
+            "locked": true,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91SUSHILAMALHOTRA0": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 2,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91PANDITSHASTRI000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 3,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91OMPRAKASHMALH00": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 4,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF8Z00000000000000000000000007": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 5,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF8Z0000000000000000000000000K": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 6,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF8Z0000000000000000000000000R": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 7,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF8Z0000000000000000000000000X": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 8,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF8Z0000000000000000000000000Y": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "seat": 9,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91RIYASHARMA00000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 0,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91KABIRMALHOTRA00": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 1,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91RAKESHSHARMA000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 2,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91SURESHGUPTA0000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 3,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91RAMESHGUPTA0000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 4,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91PRIYANKAPINKY000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 5,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91ABHISHEKBUNTY00": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 6,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91MEENAMALHOTRA000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 7,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91CHITRAIYER00000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 8,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF91MEERACHAWLA00000": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "seat": 9,
+            "locked": false,
+            "notified": true,
+            "notifiedAt": "2026-12-20T09:00:00Z"
+          },
+          "gst_01JF8Z00000000000000000000000001": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 0,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000002": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 1,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000003": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 2,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000006": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 3,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000008": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 4,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000009": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 5,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000A": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 6,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000C": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 7,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000D": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 8,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000F": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "seat": 9,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000G": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 0,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000H": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 1,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000J": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 2,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000N": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 3,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000P": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 4,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000Q": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 5,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000S": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 6,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000T": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 7,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000W": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 8,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000000Z": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "seat": 9,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000012": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 0,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000013": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 1,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000014": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 2,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000015": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 3,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000017": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 4,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000018": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 5,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001A": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 6,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001B": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 7,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001C": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 8,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001D": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "seat": 9,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001E": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 0,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001F": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 1,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001G": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 2,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001H": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 3,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001J": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 4,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001K": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 5,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001M": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 6,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001N": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 7,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001R": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 8,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001S": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "seat": 9,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001T": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 0,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001V": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 1,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001W": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 2,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001X": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 3,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001Y": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 4,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000001Z": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 5,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000020": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 6,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000021": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 7,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000022": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 8,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000023": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "seat": 9,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000024": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 0,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000025": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 1,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000026": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 2,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z00000000000000000000000027": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 3,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000002B": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 4,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000002C": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 5,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000002D": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 6,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000002E": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 7,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000002F": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 8,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000002G": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "seat": 9,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          },
+          "gst_01JF8Z0000000000000000000000002H": {
+            "tableId": "tbl_01JF8Z0000000000000000000000002P",
+            "seat": 0,
+            "locked": false,
+            "notified": false,
+            "notifiedAt": null
+          }
+        },
+        "unseated": [],
+        "score": {
+          "total": 87,
+          "softSatisfied": 41,
+          "softTotal": 47,
+          "warmthMet": 10,
+          "warmthNeeded": 14
+        },
+        "violations": [
+          {
+            "ruleId": "con_01JF95RULE04000000",
+            "guestIds": [
+              "gst_01JF91PRIYANKAPINKY000",
+              "gst_01JF91ABHISHEKBUNTY00"
+            ],
+            "penalty": 600
+          }
+        ],
+        "diff": null,
+        "origin": "solver",
+        "tablesView": [
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002J",
+            "guestIds": [
+              "gst_01JF91KAMLADEVI000000",
+              "gst_01JF91SUDHASHARMA0000",
+              "gst_01JF91SUSHILAMALHOTRA0",
+              "gst_01JF91PANDITSHASTRI000",
+              "gst_01JF91OMPRAKASHMALH00",
+              "gst_01JF8Z00000000000000000000000007",
+              "gst_01JF8Z0000000000000000000000000K",
+              "gst_01JF8Z0000000000000000000000000R",
+              "gst_01JF8Z0000000000000000000000000X",
+              "gst_01JF8Z0000000000000000000000000Y"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 79,
+            "flags": [
+              "warm",
+              "accessible"
+            ]
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002K",
+            "guestIds": [
+              "gst_01JF8Z00000000000000000000000001",
+              "gst_01JF8Z00000000000000000000000002",
+              "gst_01JF8Z00000000000000000000000003",
+              "gst_01JF8Z00000000000000000000000006",
+              "gst_01JF8Z00000000000000000000000008",
+              "gst_01JF8Z00000000000000000000000009",
+              "gst_01JF8Z0000000000000000000000000A",
+              "gst_01JF8Z0000000000000000000000000C",
+              "gst_01JF8Z0000000000000000000000000D",
+              "gst_01JF8Z0000000000000000000000000F"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 57,
+            "flags": []
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002M",
+            "guestIds": [
+              "gst_01JF8Z00000000000000000000000012",
+              "gst_01JF8Z00000000000000000000000013",
+              "gst_01JF8Z00000000000000000000000014",
+              "gst_01JF8Z00000000000000000000000015",
+              "gst_01JF8Z00000000000000000000000017",
+              "gst_01JF8Z00000000000000000000000018",
+              "gst_01JF8Z0000000000000000000000001A",
+              "gst_01JF8Z0000000000000000000000001B",
+              "gst_01JF8Z0000000000000000000000001C",
+              "gst_01JF8Z0000000000000000000000001D"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 50,
+            "flags": []
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002N",
+            "guestIds": [
+              "gst_01JF8Z0000000000000000000000001T",
+              "gst_01JF8Z0000000000000000000000001V",
+              "gst_01JF8Z0000000000000000000000001W",
+              "gst_01JF8Z0000000000000000000000001X",
+              "gst_01JF8Z0000000000000000000000001Y",
+              "gst_01JF8Z0000000000000000000000001Z",
+              "gst_01JF8Z00000000000000000000000020",
+              "gst_01JF8Z00000000000000000000000021",
+              "gst_01JF8Z00000000000000000000000022",
+              "gst_01JF8Z00000000000000000000000023"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 48,
+            "flags": []
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002P",
+            "guestIds": [
+              "gst_01JF8Z0000000000000000000000002H"
+            ],
+            "fill": 1,
+            "capacity": 10,
+            "warmth": 47,
+            "flags": []
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+            "guestIds": [
+              "gst_01JF91RIYASHARMA00000",
+              "gst_01JF91KABIRMALHOTRA00",
+              "gst_01JF91RAKESHSHARMA000",
+              "gst_01JF91SURESHGUPTA0000",
+              "gst_01JF91RAMESHGUPTA0000",
+              "gst_01JF91PRIYANKAPINKY000",
+              "gst_01JF91ABHISHEKBUNTY00",
+              "gst_01JF91MEENAMALHOTRA000",
+              "gst_01JF91CHITRAIYER00000",
+              "gst_01JF91MEERACHAWLA00000"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 54,
+            "flags": [
+              "quiet",
+              "accessible"
+            ]
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002R",
+            "guestIds": [
+              "gst_01JF8Z0000000000000000000000000G",
+              "gst_01JF8Z0000000000000000000000000H",
+              "gst_01JF8Z0000000000000000000000000J",
+              "gst_01JF8Z0000000000000000000000000N",
+              "gst_01JF8Z0000000000000000000000000P",
+              "gst_01JF8Z0000000000000000000000000Q",
+              "gst_01JF8Z0000000000000000000000000S",
+              "gst_01JF8Z0000000000000000000000000T",
+              "gst_01JF8Z0000000000000000000000000W",
+              "gst_01JF8Z0000000000000000000000000Z"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 48,
+            "flags": [
+              "quiet"
+            ]
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002S",
+            "guestIds": [
+              "gst_01JF8Z0000000000000000000000001E",
+              "gst_01JF8Z0000000000000000000000001F",
+              "gst_01JF8Z0000000000000000000000001G",
+              "gst_01JF8Z0000000000000000000000001H",
+              "gst_01JF8Z0000000000000000000000001J",
+              "gst_01JF8Z0000000000000000000000001K",
+              "gst_01JF8Z0000000000000000000000001M",
+              "gst_01JF8Z0000000000000000000000001N",
+              "gst_01JF8Z0000000000000000000000001R",
+              "gst_01JF8Z0000000000000000000000001S"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 42,
+            "flags": [
+              "quiet"
+            ]
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002T",
+            "guestIds": [
+              "gst_01JF8Z00000000000000000000000024",
+              "gst_01JF8Z00000000000000000000000025",
+              "gst_01JF8Z00000000000000000000000026",
+              "gst_01JF8Z00000000000000000000000027",
+              "gst_01JF8Z0000000000000000000000002B",
+              "gst_01JF8Z0000000000000000000000002C",
+              "gst_01JF8Z0000000000000000000000002D",
+              "gst_01JF8Z0000000000000000000000002E",
+              "gst_01JF8Z0000000000000000000000002F",
+              "gst_01JF8Z0000000000000000000000002G"
+            ],
+            "fill": 10,
+            "capacity": 10,
+            "warmth": 40,
+            "flags": [
+              "quiet"
+            ]
+          },
+          {
+            "tableId": "tbl_01JF8Z0000000000000000000000002V",
+            "guestIds": [],
+            "fill": 0,
+            "capacity": 10,
+            "warmth": 38,
+            "flags": [
+              "quiet"
+            ]
+          }
+        ],
+        "version": 1,
+        "createdAt": "2026-12-20T08:00:00Z",
+        "updatedAt": "2026-12-20T08:00:00Z"
+      }
+    ]
+  },
+  "currentPlans": {
+    "evt_01JF9ASANGEET00000000": {
+      "id": "pln_01JF98SANGEETV1000000",
+      "eventId": "evt_01JF9ASANGEET00000000",
+      "versionNo": 1,
+      "basedOnPlanId": null,
+      "assignments": {
+        "gst_01JF91KAMLADEVI000000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 0,
+          "locked": true,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91SUDHASHARMA0000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 1,
+          "locked": true,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91SUSHILAMALHOTRA0": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 2,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91PANDITSHASTRI000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 3,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91OMPRAKASHMALH00": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 4,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF8Z00000000000000000000000007": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 5,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF8Z0000000000000000000000000K": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 6,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF8Z0000000000000000000000000R": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 7,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF8Z0000000000000000000000000X": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 8,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF8Z0000000000000000000000000Y": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "seat": 9,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91RIYASHARMA00000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 0,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91KABIRMALHOTRA00": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 1,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91RAKESHSHARMA000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 2,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91SURESHGUPTA0000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 3,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91RAMESHGUPTA0000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 4,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91PRIYANKAPINKY000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 5,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91ABHISHEKBUNTY00": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 6,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91MEENAMALHOTRA000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 7,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91CHITRAIYER00000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 8,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF91MEERACHAWLA00000": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "seat": 9,
+          "locked": false,
+          "notified": true,
+          "notifiedAt": "2026-12-20T09:00:00Z"
+        },
+        "gst_01JF8Z00000000000000000000000001": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 0,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000002": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 1,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000003": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 2,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000006": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 3,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000008": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 4,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000009": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 5,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000A": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 6,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000C": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 7,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000D": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 8,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000F": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "seat": 9,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000G": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 0,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000H": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 1,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000J": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 2,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000N": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 3,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000P": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 4,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000Q": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 5,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000S": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 6,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000T": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 7,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000W": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 8,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000000Z": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "seat": 9,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000012": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 0,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000013": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 1,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000014": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 2,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000015": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 3,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000017": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 4,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000018": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 5,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001A": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 6,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001B": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 7,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001C": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 8,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001D": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "seat": 9,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001E": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 0,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001F": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 1,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001G": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 2,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001H": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 3,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001J": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 4,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001K": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 5,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001M": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 6,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001N": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 7,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001R": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 8,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001S": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "seat": 9,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001T": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 0,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001V": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 1,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001W": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 2,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001X": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 3,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001Y": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 4,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000001Z": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 5,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000020": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 6,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000021": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 7,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000022": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 8,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000023": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "seat": 9,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000024": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 0,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000025": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 1,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000026": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 2,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z00000000000000000000000027": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 3,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000002B": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 4,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000002C": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 5,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000002D": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 6,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000002E": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 7,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000002F": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 8,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000002G": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "seat": 9,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        },
+        "gst_01JF8Z0000000000000000000000002H": {
+          "tableId": "tbl_01JF8Z0000000000000000000000002P",
+          "seat": 0,
+          "locked": false,
+          "notified": false,
+          "notifiedAt": null
+        }
+      },
+      "unseated": [],
+      "score": {
+        "total": 87,
+        "softSatisfied": 41,
+        "softTotal": 47,
+        "warmthMet": 10,
+        "warmthNeeded": 14
+      },
+      "violations": [
+        {
+          "ruleId": "con_01JF95RULE04000000",
+          "guestIds": [
+            "gst_01JF91PRIYANKAPINKY000",
+            "gst_01JF91ABHISHEKBUNTY00"
+          ],
+          "penalty": 600
+        }
+      ],
+      "diff": null,
+      "origin": "solver",
+      "tablesView": [
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002J",
+          "guestIds": [
+            "gst_01JF91KAMLADEVI000000",
+            "gst_01JF91SUDHASHARMA0000",
+            "gst_01JF91SUSHILAMALHOTRA0",
+            "gst_01JF91PANDITSHASTRI000",
+            "gst_01JF91OMPRAKASHMALH00",
+            "gst_01JF8Z00000000000000000000000007",
+            "gst_01JF8Z0000000000000000000000000K",
+            "gst_01JF8Z0000000000000000000000000R",
+            "gst_01JF8Z0000000000000000000000000X",
+            "gst_01JF8Z0000000000000000000000000Y"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 79,
+          "flags": [
+            "warm",
+            "accessible"
+          ]
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002K",
+          "guestIds": [
+            "gst_01JF8Z00000000000000000000000001",
+            "gst_01JF8Z00000000000000000000000002",
+            "gst_01JF8Z00000000000000000000000003",
+            "gst_01JF8Z00000000000000000000000006",
+            "gst_01JF8Z00000000000000000000000008",
+            "gst_01JF8Z00000000000000000000000009",
+            "gst_01JF8Z0000000000000000000000000A",
+            "gst_01JF8Z0000000000000000000000000C",
+            "gst_01JF8Z0000000000000000000000000D",
+            "gst_01JF8Z0000000000000000000000000F"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 57,
+          "flags": []
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002M",
+          "guestIds": [
+            "gst_01JF8Z00000000000000000000000012",
+            "gst_01JF8Z00000000000000000000000013",
+            "gst_01JF8Z00000000000000000000000014",
+            "gst_01JF8Z00000000000000000000000015",
+            "gst_01JF8Z00000000000000000000000017",
+            "gst_01JF8Z00000000000000000000000018",
+            "gst_01JF8Z0000000000000000000000001A",
+            "gst_01JF8Z0000000000000000000000001B",
+            "gst_01JF8Z0000000000000000000000001C",
+            "gst_01JF8Z0000000000000000000000001D"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 50,
+          "flags": []
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002N",
+          "guestIds": [
+            "gst_01JF8Z0000000000000000000000001T",
+            "gst_01JF8Z0000000000000000000000001V",
+            "gst_01JF8Z0000000000000000000000001W",
+            "gst_01JF8Z0000000000000000000000001X",
+            "gst_01JF8Z0000000000000000000000001Y",
+            "gst_01JF8Z0000000000000000000000001Z",
+            "gst_01JF8Z00000000000000000000000020",
+            "gst_01JF8Z00000000000000000000000021",
+            "gst_01JF8Z00000000000000000000000022",
+            "gst_01JF8Z00000000000000000000000023"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 48,
+          "flags": []
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002P",
+          "guestIds": [
+            "gst_01JF8Z0000000000000000000000002H"
+          ],
+          "fill": 1,
+          "capacity": 10,
+          "warmth": 47,
+          "flags": []
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002Q",
+          "guestIds": [
+            "gst_01JF91RIYASHARMA00000",
+            "gst_01JF91KABIRMALHOTRA00",
+            "gst_01JF91RAKESHSHARMA000",
+            "gst_01JF91SURESHGUPTA0000",
+            "gst_01JF91RAMESHGUPTA0000",
+            "gst_01JF91PRIYANKAPINKY000",
+            "gst_01JF91ABHISHEKBUNTY00",
+            "gst_01JF91MEENAMALHOTRA000",
+            "gst_01JF91CHITRAIYER00000",
+            "gst_01JF91MEERACHAWLA00000"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 54,
+          "flags": [
+            "quiet",
+            "accessible"
+          ]
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002R",
+          "guestIds": [
+            "gst_01JF8Z0000000000000000000000000G",
+            "gst_01JF8Z0000000000000000000000000H",
+            "gst_01JF8Z0000000000000000000000000J",
+            "gst_01JF8Z0000000000000000000000000N",
+            "gst_01JF8Z0000000000000000000000000P",
+            "gst_01JF8Z0000000000000000000000000Q",
+            "gst_01JF8Z0000000000000000000000000S",
+            "gst_01JF8Z0000000000000000000000000T",
+            "gst_01JF8Z0000000000000000000000000W",
+            "gst_01JF8Z0000000000000000000000000Z"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 48,
+          "flags": [
+            "quiet"
+          ]
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002S",
+          "guestIds": [
+            "gst_01JF8Z0000000000000000000000001E",
+            "gst_01JF8Z0000000000000000000000001F",
+            "gst_01JF8Z0000000000000000000000001G",
+            "gst_01JF8Z0000000000000000000000001H",
+            "gst_01JF8Z0000000000000000000000001J",
+            "gst_01JF8Z0000000000000000000000001K",
+            "gst_01JF8Z0000000000000000000000001M",
+            "gst_01JF8Z0000000000000000000000001N",
+            "gst_01JF8Z0000000000000000000000001R",
+            "gst_01JF8Z0000000000000000000000001S"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 42,
+          "flags": [
+            "quiet"
+          ]
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002T",
+          "guestIds": [
+            "gst_01JF8Z00000000000000000000000024",
+            "gst_01JF8Z00000000000000000000000025",
+            "gst_01JF8Z00000000000000000000000026",
+            "gst_01JF8Z00000000000000000000000027",
+            "gst_01JF8Z0000000000000000000000002B",
+            "gst_01JF8Z0000000000000000000000002C",
+            "gst_01JF8Z0000000000000000000000002D",
+            "gst_01JF8Z0000000000000000000000002E",
+            "gst_01JF8Z0000000000000000000000002F",
+            "gst_01JF8Z0000000000000000000000002G"
+          ],
+          "fill": 10,
+          "capacity": 10,
+          "warmth": 40,
+          "flags": [
+            "quiet"
+          ]
+        },
+        {
+          "tableId": "tbl_01JF8Z0000000000000000000000002V",
+          "guestIds": [],
+          "fill": 0,
+          "capacity": 10,
+          "warmth": 38,
+          "flags": [
+            "quiet"
+          ]
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-20T08:00:00Z",
+      "updatedAt": "2026-12-20T08:00:00Z"
+    }
+  },
+  "openClashes": [
+    {
+      "id": "clh_01JF99WARMSEATCLASH000",
+      "eventId": "evt_01JF9ASANGEET00000000",
+      "status": "open",
+      "kind": "feature_capacity",
+      "headline": "Heater ke paas sirf 10 kursiyan, par 14 log garmi maang rahe hain!",
+      "headlineEn": "Only 10 seats near the heater, but 14 guests need warmth!",
+      "explanation": "14 guests need a warm seat. Only Table Gulab (10 seats) has warmth above 70.",
+      "explanationEn": "14 guests need a warm seat. Only Table Gulab (10 seats) has warmth above 70.",
+      "ruleIds": [
+        "con_01JF95RULE12000000",
+        "con_01JF95RULE13000000",
+        "con_01JF95RULE14000000"
+      ],
+      "guestIds": [
+        "gst_01JF91KAMLADEVI000000",
+        "gst_01JF91OMPRAKASHMALH00",
+        "gst_01JF91SUDHASHARMA0000",
+        "gst_01JF91SUSHILAMALHOTRA0",
+        "gst_01JF91PANDITSHASTRI000",
+        "gst_01JF8Z00000000000000000000000007",
+        "gst_01JF8Z0000000000000000000000000K",
+        "gst_01JF8Z0000000000000000000000000R",
+        "gst_01JF8Z0000000000000000000000000X",
+        "gst_01JF8Z0000000000000000000000000Y",
+        "gst_01JF8Z00000000000000000000000017",
+        "gst_01JF8Z00000000000000000000000018",
+        "gst_01JF8Z0000000000000000000000001E",
+        "gst_01JF8Z0000000000000000000000001F"
+      ],
+      "options": [
+        {
+          "id": "opt_add_heater",
+          "label": "Ek aur heater lagao",
+          "labelEn": "Add one more heater",
+          "effect": "Adds a heater next to Table Chameli (layout change)",
+          "effectEn": "Adds a heater next to Table Chameli (layout change)",
+          "cost": "low",
+          "recommended": true
+        },
+        {
+          "id": "opt_soften",
+          "label": "4 logon ki garmi wali shart narm karo",
+          "labelEn": "Soften the warm-seat rules of 4 guests",
+          "effect": "Turns 4 youngest warm-seat rules soft",
+          "effectEn": "Turns 4 youngest warm-seat rules soft",
+          "cost": "medium"
+        },
+        {
+          "id": "opt_bigger_table",
+          "label": "Gulab ko 14 seat ka banao",
+          "labelEn": "Make Gulab a 14-seat table",
+          "effect": "Changes Gulab to a 14-seat long table",
+          "effectEn": "Changes Gulab to a 14-seat long table",
+          "cost": "low"
+        }
+      ],
+      "resolvedOptionId": null,
+      "detectedBy": "precheck",
+      "createdAt": "2026-12-20T08:05:00Z",
+      "updatedAt": "2026-12-20T08:05:00Z",
+      "version": 1
+    }
+  ]
+}
