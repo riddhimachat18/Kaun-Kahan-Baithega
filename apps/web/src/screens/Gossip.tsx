@@ -589,7 +589,8 @@ export function Gossip() {
                   {proposedRules.map((rule) => (
                     <RuleCard
                       key={rule.id}
-                      rule={rule}
+                      // Stay blocked only while the question that blocks the rule is actually available to answer.
+                      rule={(rule.blockedBy ?? []).some((id) => ambiguities.some((a) => a.id === id)) ? rule : { ...rule, blockedBy: [] }}
                       guests={guests}
                       onPakka={() => confirmRule(rule.id)}
                       onNahi={() => rejectRule(rule.id)}
