@@ -109,6 +109,8 @@ export function Seating() {
             }));
             cacheSnapshot(wid);
             if (j.message) toast({ kind: "success", title: j.message, avatar: "ladki", avatarName: "Didi" });
+            // Repairs carry a diff: open S15 automatically (design 5.3 step 7).
+            if (pr.plan.diff) navigate(`/shaadi/${wid}/${eventId}/seating?diff=${pr.plan.id}`);
           }
           if (j.status === "infeasible") {
             for (const clid of j.clashIds ?? []) {
@@ -157,6 +159,11 @@ export function Seating() {
   };
 
   useEffect(() => () => { if (pollRef.current) window.clearInterval(pollRef.current); }, []);
+
+  /* Opening Late Arrivals with a live plan raises the stale banner (design 6.13). */
+  useEffect(() => {
+    if (showLate && plan) setStaleBanner(true);
+  }, [showLate, plan]);
 
   /* ------------------------------------------------------------------ drag & drop */
   const onDragStart = ({ active }: DragStartEvent) => setDraggingGuest(String(active.id));

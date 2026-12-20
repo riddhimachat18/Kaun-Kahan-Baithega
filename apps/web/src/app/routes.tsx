@@ -14,6 +14,9 @@ import { Hall } from "@/screens/Hall";
 import { Seating } from "@/screens/Seating";
 import { Clashes } from "@/screens/Clashes";
 import { ClashResolver } from "@/screens/ClashResolver";
+import { PlansHistory } from "@/screens/PlansHistory";
+import { Export } from "@/screens/Export";
+import { Settings } from "@/screens/Settings";
 import { ScreenStub } from "@/screens/ScreenStub";
 import { NotFound } from "@/screens/NotFound";
 import { StepOnePreview } from "@/screens/StepOnePreview";
@@ -27,7 +30,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Dashboard /> },
       { path: "new", element: <Dashboard newOpen /> },
       { path: "login", element: <ScreenStub id="S1" title="Swagat hai" titleHi="स्वागत है" step="Cognito sign-in, after mocks" /> },
-      { path: "settings", element: <ScreenStub id="S20" title="Settings" titleHi="सेटिंग्स" step="step 9" /> },
+      { path: "settings", element: <Settings /> },
       {
         path: "shaadi/:wid",
         element: <WeddingLayout />,
@@ -45,8 +48,8 @@ export const router = createBrowserRouter([
           { path: ":event/seating/diff/:pid", element: <Seating /> },
           { path: ":event/late", element: <Seating /> },
           { path: ":event/diff/:pid", element: <Seating /> },
-          { path: ":event/plans", element: <ScreenStub id="S18" title="Purane plan" titleHi="पुराने प्लान" step="step 9" eventScoped /> },
-          { path: ":event/export", element: <ScreenStub id="S19" title="Bhejo" titleHi="भेजो" step="step 9" eventScoped /> },
+          { path: ":event/plans", element: <PlansHistory /> },
+          { path: ":event/export", element: <Export /> },
         ],
       },
       { path: "dev/theme", element: <StepOnePreview /> },
