@@ -2,7 +2,7 @@
  * One table on the Seating Board: avatar grid, fill counter, heatmap badges.
  * Drag target for dnd-kit; glows gold when dragging over (allowed) or mirchi (forbidden).
  */
-import { useDroppable } from "@dnd-kit/core";
+import { useDroppable, useDraggable } from "@dnd-kit/core";
 import { Avatar } from "@/ui/Avatar";
 import { tableFlags } from "@/features/hallScores";
 
@@ -58,25 +58,23 @@ export function TableCard({ tableId, label, capacity, warmth, noise, accessible,
       </div>
       <div className="mt-2 flex flex-wrap gap-1">
         {guests.map((g) => (
-          <button
-            key={g.id}
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onGuestClick(g.id); }}
-            aria-label={g.name}
-            className="kkb-focus relative rounded-full"
-          >
-            <Avatar
-              avatar={g.avatar as "mummy"}
-              name={g.name}
-              size={36}
-              ring={g.side as "ladkewale"}
-              expression={hasViolation ? "stressed" : "happy"}
-            />
-            {assignments[g.id]?.locked && <span className="pointer-events-none absolute -bottom-0.5 -right-0.5 text-[10px]">🔒</span>}
-            {assignments[g.id]?.notified && <span className="pointer-events-none absolute -bottom-0.5 -left-0.5 text-[10px]">✅</span>}
-          </button>
+          <CardGuest key={g.id} guest={g} stressed={hasViolation} locked={!!assignments[g.id]?.locked}
+            notified={!!assignments[g.id]?.notified} onClick={() => onGuestClick(g.id)} />
         ))}
       </div>
     </div>
+  );
+}
+
+function CardGuest({ guest, stressed, locked, notified, onClick }: { guest: Guest; stressed: boolean; locked: boolean; notified: boolean; onClick: () => void }) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: guest.id });
+  return (
+    <button ref={setNodeRef} {...listeners} {...attributes} type="button" title={guest.name} aria-label={guest.name}
+      onClick={(e) => { e.stopPropagation(); onClick(); }}
+      className={`kkb-focus relative cursor-grab rounded-full active:cursor-grabbing ${isDragging ? "opacity-30" : ""}`}>
+      <Avatar avatar={guest.avatar as "mummy"} name={guest.name} size={36} ring={guest.side as "ladkewale"} expression={stressed ? "stressed" : "happy"} />
+      {locked && <span className="pointer-events-none absolute -bottom-0.5 -right-0.5 text-[10px]">🔒</span>}
+      {notified && <span className="pointer-events-none absolute -bottom-0.5 -left-0.5 text-[10px]">✅</span>}
+    </button>
   );
 }

@@ -180,14 +180,26 @@ export function Seating() {
     const toTableId = String(over.id);
     const tableInfo = layout?.tables.find((tb) => tb.id === toTableId);
     if (!tableInfo) return;
-    const currentFill = Object.values(plan.assignments).filter((a) => a.tableId === toTableId).length;
-    if (currentFill >= tableInfo.capacity) {
-      toast({ kind: "error", title: t("error.TABLE_FULL"), avatar: "papa", avatarName: "Papa" });
-      return;
+    const fromTableId = plan.assignments[gid]?.tableId ?? null;
+    if (fromTableId === toTableId) return;
+    const seatedThere = Object.entries(plan.assignments).filter(([, a]) => a.tableId === toTableId);
+    // Full table: swap with someone there who isn't locked (only when the dragged guest already has a seat).
+    let swapWith: string | null = null;
+    if (seatedThere.length >= tableInfo.capacity) {
+      const candidate = fromTableId ? [...seatedThere].reverse().find(([, a]) => !a.locked) : undefined;
+      if (!candidate) {
+        toast({ kind: "error", title: t("error.TABLE_FULL"), avatar: "papa", avatarName: "Papa" });
+        return;
+      }
+      swapWith = candidate[0];
     }
     // optimistic
     const prevAssignments = plan.assignments;
-    setPlan((prev) => prev ? { ...prev, assignments: { ...prev.assignments, [gid]: { tableId: toTableId, seat: null, locked: false, notified: prev.assignments[gid]?.notified ?? false, notifiedAt: null } } } : prev);
+    setPlan((prev) => prev ? { ...prev, assignments: {
+      ...prev.assignments,
+      [gid]: { tableId: toTableId, seat: null, locked: false, notified: prev.assignments[gid]?.notified ?? false, notifiedAt: null },
+      ...(swapWith && fromTableId ? { [swapWith]: { ...prev.assignments[swapWith], tableId: fromTableId } } : {}),
+    } } : prev);
     try {
       const r = await rawRequest<{
         plan: SeatPlan;
@@ -195,7 +207,10 @@ export function Seating() {
         newClashIds: string[];
       }>("POST", `/weddings/${wid}/events/${eventId}/plans/${plan.id}/moves`, {
         version: plan.id ? undefined : 1,
-        moves: [{ guestId: gid, toTableId, seat: null }],
+        moves: [
+          { guestId: gid, toTableId, seat: null },
+          ...(swapWith && fromTableId ? [{ guestId: swapWith, toTableId: fromTableId, seat: null }] : []),
+        ],
       });
       setPlan(r.plan);
       for (const cv of r.newViolations ?? []) {
@@ -298,6 +313,12 @@ export function Seating() {
               className="kkb-focus rounded-full border border-gold-700 px-3 py-1.5 text-xs font-semibold text-ink-900 hover:bg-cream-100">
               ⏰ {c.late}
             </button>
+            {plan && (
+              <button type="button" onClick={() => navigate(`/shaadi/${wid}/${eventId}/export`)}
+                className="kkb-focus rounded-full bg-gold-500 px-4 py-1.5 text-xs font-bold text-ink-900 shadow-pill hover:bg-gold-300">
+                📲 {c.share}
+              </button>
+            )}
             {plan?.diff && (
               <button type="button" onClick={() => navigate(`/shaadi/${wid}/${eventId}/seating?diff=${plan.id}`)}
                 className="kkb-focus rounded-full border border-gold-700 px-3 py-1.5 text-xs font-semibold text-ink-900 hover:bg-cream-100">

@@ -4,7 +4,7 @@
  * a dnd-kit drop target.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useDroppable } from "@dnd-kit/core";
+import { useDroppable, useDraggable } from "@dnd-kit/core";
 import { Avatar } from "@/ui/Avatar";
 import { FIXTURE_BY_TYPE, tableRadiusM } from "../hall/fixtures";
 import { loadFloorPlan, type FloorPlan } from "../hall/floorPlanStore";
@@ -83,7 +83,10 @@ function FloorTable({ table, ppm, guests, violating, assignments, popoverGuest, 
   const hasPopover = popoverGuest && guests.some((g) => g.id === popoverGuest);
 
   return (
-    <div ref={setNodeRef} className="absolute" style={{ left: (table.x ?? 0) * ppm, top: (table.y ?? 0) * ppm, zIndex: hasPopover ? 40 : isOver ? 30 : 1 }}>
+    <div className="absolute" style={{ left: (table.x ?? 0) * ppm, top: (table.y ?? 0) * ppm, zIndex: hasPopover ? 40 : isOver ? 30 : 1 }}>
+      {/* drop area covering the table and its chairs */}
+      <div ref={setNodeRef} className={`absolute rounded-full ${isOver ? "bg-gold-300/25" : ""}`}
+        style={{ width: (ring + av / 2) * 2, height: (ring + av / 2) * 2, left: -(ring + av / 2), top: -(ring + av / 2) }} />
       {/* empty seat dots */}
       {Array.from({ length: table.capacity }, (_, i) => {
         const a = (i / table.capacity) * Math.PI * 2 - Math.PI / 2;
@@ -94,13 +97,8 @@ function FloorTable({ table, ppm, guests, violating, assignments, popoverGuest, 
             style={{ width: av * 0.7, height: av * 0.7, left: x - av * 0.35, top: y - av * 0.35 }} />;
         }
         return (
-          <button key={g.id} type="button" title={g.name} aria-label={g.name}
-            onClick={(e) => { e.stopPropagation(); onGuestClick(g.id); }}
-            className="kkb-focus absolute rounded-full transition hover:z-10 hover:scale-125"
-            style={{ left: x - av / 2, top: y - av / 2, width: av, height: av }}>
-            <Avatar avatar={g.avatar as "mummy"} name={g.name} size={av} ring={g.side as "ladkewale"} expression={violating.has(g.id) ? "stressed" : "happy"} />
-            {assignments[g.id]?.locked && <span className="pointer-events-none absolute -bottom-1 -right-1 text-[9px]">🔒</span>}
-          </button>
+          <SeatedGuest key={g.id} guest={g} size={av} left={x - av / 2} top={y - av / 2}
+            stressed={violating.has(g.id)} locked={!!assignments[g.id]?.locked} onClick={() => onGuestClick(g.id)} />
         );
       })}
       {/* table top */}
@@ -113,5 +111,22 @@ function FloorTable({ table, ppm, guests, violating, assignments, popoverGuest, 
       </div>
       {hasPopover && <div className="absolute" style={{ left: ring + av / 2 + 4, top: -40 }} onClick={(e) => e.stopPropagation()}>{popover}</div>}
     </div>
+  );
+}
+
+/** A seated guest: click for details, drag onto another table to move them. */
+function SeatedGuest({ guest, size, left, top, stressed, locked, onClick }: {
+  guest: Guest; size: number; left: number; top: number; stressed: boolean; locked: boolean; onClick: () => void;
+}) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: guest.id });
+  return (
+    <button ref={setNodeRef} {...listeners} {...attributes} type="button" title={guest.name} aria-label={guest.name}
+      onClick={(e) => { e.stopPropagation(); onClick(); }}
+      className={`kkb-focus group absolute cursor-grab rounded-full transition hover:z-20 hover:scale-125 active:cursor-grabbing ${isDragging ? "opacity-30" : ""}`}
+      style={{ left, top, width: size, height: size }}>
+      <Avatar avatar={guest.avatar as "mummy"} name={guest.name} size={size} ring={guest.side as "ladkewale"} expression={stressed ? "stressed" : "happy"} />
+      {locked && <span className="pointer-events-none absolute -bottom-1 -right-1 text-[9px]">🔒</span>}
+      <span className="pointer-events-none absolute left-1/2 top-full z-30 mt-1 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-ink-900 px-2 py-0.5 text-[10px] font-semibold text-cream-50 group-hover:block">{guest.name}</span>
+    </button>
   );
 }

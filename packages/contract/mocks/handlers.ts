@@ -1242,12 +1242,23 @@ export const handlers = [
     );
     const newViolations: Any[] = [];
     const newClashIds: string[] = [];
+    // Check capacity after all moves together, so a swap between two full tables is allowed.
+    {
+      const finalFill = new Map(fillByTable);
+      for (const move of body?.moves ?? []) {
+        const prev = plan.assignments?.[move.guestId]?.tableId ?? null;
+        if (prev) finalFill.set(prev, (finalFill.get(prev) ?? 1) - 1);
+        finalFill.set(move.toTableId, (finalFill.get(move.toTableId) ?? 0) + 1);
+      }
+      for (const t of layout.tables) {
+        if ((finalFill.get(t.id) ?? 0) > t.capacity) return fail("TABLE_FULL", { tableId: t.id, capacity: t.capacity });
+      }
+    }
     for (const move of body?.moves ?? []) {
       if (!findGuest(c, move.guestId)) return notFound();
       const table = layout.tables.find((t: Any) => t.id === move.toTableId);
       if (!table) return notFound();
       const fill = fillByTable.get(move.toTableId) ?? 0;
-      if (fill >= table.capacity) return fail("TABLE_FULL", { tableId: move.toTableId, capacity: table.capacity });
       const previous = plan.assignments?.[move.guestId]?.tableId ?? null;
       if (previous) fillByTable.set(previous, Math.max(0, (fillByTable.get(previous) ?? 1) - 1));
       fillByTable.set(move.toTableId, fill + 1);
@@ -1259,22 +1270,35 @@ export const handlers = [
         notifiedAt: plan.assignments[move.guestId]?.notifiedAt ?? null,
       };
       // A hard apart rule broken by the drag becomes a manual_move clash (route 42 contract).
-      const occupant = Object.entries(plan.assignments).find(([gid, a]: Any) => gid !== move.guestId && a.tableId === move.toTableId);
-      const apartRule = c.rules.find((r: Any) =>
-        r.type === "apart" && r.strength === "hard" && r.status === "active" &&
-        (r.subjects ?? []).some((s: Any) => s.kind === "guest" && s.id === move.guestId) &&
-        (r.subjects ?? []).some((s: Any) => s.kind === "guest" && s.id === occupant?.[0]),
-      );
+      // Check everyone already at the target table, not just the first person there.
+      const tableMates = Object.entries(plan.assignments)
+        .filter(([gid, a]: Any) => gid !== move.guestId && a.tableId === move.toTableId)
+        .map(([gid]) => gid);
+      let occupant: [string] | undefined;
+      const apartRule = c.rules.find((r: Any) => {
+        if (!(r.type === "apart" && r.strength === "hard" && r.status === "active")) return false;
+        const ids = (r.subjects ?? []).filter((s: Any) => s.kind === "guest").map((s: Any) => s.id);
+        if (!ids.includes(move.guestId)) return false;
+        const mate = tableMates.find((gid) => ids.includes(gid));
+        if (mate) occupant = [mate];
+        return !!mate;
+      });
       if (apartRule && occupant) {
+        const nameOf = (gid: string) => {
+          const g: Any = findGuest(c, gid);
+          return (g?.aliases?.[0] as string | undefined) ?? g?.name ?? "Mehmaan";
+        };
+        const a1 = nameOf(move.guestId), a2 = nameOf(occupant[0]);
         newViolations.push({
           ruleId: apartRule.id, strength: "hard", guestIds: [move.guestId, occupant[0]],
-          headline: "Sharma uncle aur Gupta ji ek hi table par!",
-          headlineEn: "Sharma uncle and Gupta ji are at the same table!",
+          headline: `${a1} aur ${a2} ek hi table par!`,
+          headlineEn: `${a1} and ${a2} are at the same table!`,
         });
+        plan.violations = [...(plan.violations ?? []).filter((v: Any) => v.ruleId !== apartRule.id), { ruleId: apartRule.id, guestIds: [move.guestId, occupant[0]] }];
         const clash = {
           id: newId("clh"), eventId: eid, status: "open", kind: "manual_move",
-          headline: "Sharma uncle aur Gupta ji ek hi table par!",
-          headlineEn: "Sharma uncle and Gupta ji are at the same table!",
+          headline: `${a1} aur ${a2} ek hi table par!`,
+          headlineEn: `${a1} and ${a2} are at the same table!`,
           explanation: "The move you made broke a hard apart rule.",
           explanationEn: "The move you made broke a hard apart rule.",
           ruleIds: [apartRule.id], guestIds: [move.guestId, occupant[0]],
