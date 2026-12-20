@@ -4,3 +4,4 @@ dist/
 *.tsbuildinfo
 # npm lockfile is transient here; pnpm is the workspace package manager (see DECISIONS.md)
 package-lock.json
+deploy/
