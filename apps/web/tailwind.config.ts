@@ -4,47 +4,53 @@ import type { Config } from "tailwindcss";
  * Every colour here mirrors a token in src/theme/tokens.css (design spec section 2).
  * Components use these Tailwind names only; raw hex never appears outside the tokens file.
  */
+/** Token colour that still honours Tailwind opacity modifiers (text-gold-300/80, bg-velvet-900/70). */
+const v = (name: string) => ({ opacityValue }: { opacityValue?: string }) =>
+  opacityValue === undefined
+    ? `var(--kkb-${name})`
+    : `color-mix(in srgb, var(--kkb-${name}) calc(${opacityValue} * 100%), transparent)`;
+
 const config: Config = {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         velvet: {
-          900: "var(--kkb-velvet-900)",
-          800: "var(--kkb-velvet-800)",
-          700: "var(--kkb-velvet-700)",
-          600: "var(--kkb-velvet-600)",
-          500: "var(--kkb-velvet-500)",
+          900: v("velvet-900"),
+          800: v("velvet-800"),
+          700: v("velvet-700"),
+          600: v("velvet-600"),
+          500: v("velvet-500"),
         },
         gold: {
-          300: "var(--kkb-gold-300)",
-          500: "var(--kkb-gold-500)",
-          700: "var(--kkb-gold-700)",
+          300: v("gold-300"),
+          500: v("gold-500"),
+          700: v("gold-700"),
         },
         cream: {
-          50: "var(--kkb-cream-50)",
-          100: "var(--kkb-cream-100)",
-          200: "var(--kkb-cream-200)",
+          50: v("cream-50"),
+          100: v("cream-100"),
+          200: v("cream-200"),
         },
         ink: {
-          600: "var(--kkb-ink-600)",
-          900: "var(--kkb-ink-900)",
+          600: v("ink-600"),
+          900: v("ink-900"),
         },
-        marigold: { 500: "var(--kkb-marigold-500)" },
-        rani: { 500: "var(--kkb-rani-500)" },
-        mehendi: { 600: "var(--kkb-mehendi-600)" },
-        peacock: { 600: "var(--kkb-peacock-600)" },
-        clash: { 500: "var(--kkb-clash-500)" },
-        frost: { 300: "var(--kkb-frost-300)" },
+        marigold: { 500: v("marigold-500") },
+        rani: { 500: v("rani-500") },
+        mehendi: { 600: v("mehendi-600") },
+        peacock: { 600: v("peacock-600") },
+        clash: { 500: v("clash-500") },
+        frost: { 300: v("frost-300") },
         acc: {
-          haldi: "var(--kkb-acc-haldi)",
-          mehendi: "var(--kkb-acc-mehendi)",
-          dholki: "var(--kkb-acc-dholki)",
-          sangeet: "var(--kkb-acc-sangeet)",
-          cocktail: "var(--kkb-acc-cocktail)",
-          shaadi: "var(--kkb-acc-shaadi)",
-          reception: "var(--kkb-acc-reception)",
-          custom: "var(--kkb-acc-custom)",
+          haldi: v("acc-haldi"),
+          mehendi: v("acc-mehendi"),
+          dholki: v("acc-dholki"),
+          sangeet: v("acc-sangeet"),
+          cocktail: v("acc-cocktail"),
+          shaadi: v("acc-shaadi"),
+          reception: v("acc-reception"),
+          custom: v("acc-custom"),
         },
       },
       fontFamily: {

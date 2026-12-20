@@ -46,6 +46,27 @@
    Tailwind's `fixed`/`absolute` utilities on children (side rail, floating jukebox) still win. */
 :where(.kkb-carpet) > :where(*) { position: relative; z-index: 1; }
 
+/* Readable ink on red: anything sitting straight on the velvet carpet gets light ink;
+   light surfaces (cards, paper, cream/gold fills, form fields) switch back to dark ink,
+   and dark fills nested inside those go light again. Works because text-ink-* read these vars. */
+.kkb-carpet {
+  --kkb-ink-900: var(--kkb-cream-100);
+  --kkb-ink-600: var(--kkb-gold-300);
+}
+.kkb-carpet :is(.kkb-card, .kkb-card-flat, .kkb-paper,
+  .bg-cream-50, .bg-cream-100, .bg-cream-200, [class~="bg-cream-50/90"],
+  .bg-gold-300, .bg-gold-500, .bg-marigold-500, .bg-white,
+  input, textarea, select, option),
+.kkb-carpet :is([class*="hover:bg-cream"]):hover {
+  --kkb-ink-900: #3a0d12;
+  --kkb-ink-600: #7a4b4f;
+}
+.kkb-carpet :is(.kkb-card, .kkb-card-flat, .kkb-paper, .bg-cream-50, .bg-cream-100, .bg-cream-200)
+  :is([class*="bg-velvet-"], .bg-clash-500, [class*="bg-mehendi-600"], .bg-peacock-600, .bg-gold-700) {
+  --kkb-ink-900: var(--kkb-cream-100);
+  --kkb-ink-600: var(--kkb-gold-300);
+}
+
 /* ---------------------------------------------------------------- invitation card */
 .kkb-card {
   background-color: var(--kkb-cream-50);
