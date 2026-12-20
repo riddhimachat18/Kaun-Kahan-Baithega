@@ -1,7 +1,6 @@
 /** Header (design 4.3): swaying toran, shaadi title in Rozha One, breadcrumb, save pill. */
 import { useLocation } from "react-router-dom";
 import { Toran } from "@/ui/motifs";
-import { SavePill } from "@/ui/SavePill";
 import { useWeddingParams } from "./useWeddingParams";
 
 const SCREEN_NAMES: Record<string, string> = {
@@ -41,7 +40,6 @@ export function Header({ title, titleHi }: { title?: string; titleHi?: string })
           </h1>
           {crumb && <p className="text-sm text-gold-300/80">{crumb}</p>}
         </div>
-        <SavePill />
       </div>
     </header>
   );

@@ -81,3 +81,8 @@ Choices made where the specs were silent. Newest last.
 - `docs/03-aws-setup.md` replaces `docs/03-aws-setup-free-plan.md` and describes the regular-account setup with IAM users, a USD 15 budget alert and Agent Toolkit.
 - `.kiro/steering/aws-agent-rules.md` now holds AWS Agent Toolkit's rules for the advanced (regular account) experience.
 - The two earlier entries about the Free plan describe what was tried; this entry supersedes them.
+
+## 2026-12-20 — Background, header, Gup-Shup polish (Claude)
+- Carpet background: paisley watermarks removed; only the gold mandala tile (bg-brocade.svg) remains at 0.09 opacity.
+- Header: "Sambhal liya" SavePill removed from all pages (OfflineStrip still shows when offline).
+- Gup-Shup (S10): added hero banner (chatting chibis + counts of notes / rules pakka / rules waiting), a 3-step how-it-works strip, tappable example gossip bubbles that fill the text box, a confirmed-rules preview with link to Rules, and an avatar picker in place of the source dropdown. Copy for these lives in screens/gossip/GossipExtras.tsx so the shared i18n files stay untouched. Voice/text/poll logic unchanged.

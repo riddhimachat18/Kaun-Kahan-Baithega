@@ -27,15 +27,10 @@
 }
 
 .kkb-carpet::before {
-  /* Gold line-art motifs at low opacity (design 2.3): two large ornate paisleys as
-     watermarks plus the repeating mandala tile. All three are gold SVGs in public/textures. */
-  background-image:
-    url("/textures/paisley.svg"),
-    url("/textures/paisley.svg"),
-    url("/textures/bg-brocade.svg");
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-size: 300px auto, 360px auto, 240px 240px;
-  background-position: right -70px top 140px, left -90px bottom -60px, 0 0;
+  /* Gold mandala line-art tile at low opacity (design 2.3), public/textures/bg-brocade.svg. */
+  background-image: url("/textures/bg-brocade.svg");
+  background-repeat: repeat;
+  background-size: 240px 240px;
   opacity: 0.09;
   will-change: transform;
 }

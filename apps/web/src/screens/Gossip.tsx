@@ -26,6 +26,7 @@ import { startRecording, mediaRecorderSupported, type RecordingHandle, type Reco
 import { TranscriptCard } from "./gossip/TranscriptCard";
 import { RuleCard } from "./gossip/RuleCard";
 import { AmbiguitySheet } from "./gossip/AmbiguitySheet";
+import { GossipHero, HowItWorks, ExampleBubbles, RulesPreview } from "./gossip/GossipExtras";
 
 const SOURCES: AvatarKey[] = ["mummy", "dada", "dadi", "papa", "ladki", "ladka"];
 const MAX_SEC = 300;
@@ -60,6 +61,7 @@ export function Gossip() {
   const [error, setError] = useState<string | null>(null);
 
   const handleRef = useRef<RecordingHandle | null>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
   const pollRef = useRef<number | null>(null);
   const events = useMemo(() => (snapshot ? [...snapshot.events].sort((a, b) => a.order - b.order) : []), [snapshot]);
   const guests = snapshot?.guests ?? [];
@@ -308,12 +310,22 @@ export function Gossip() {
   const ambiguities = activeNote?.ambiguities ?? [];
   const currentAmbiguity = ambiguities[ambiguityIdx] ?? null;
   const confirmedActive = snapshot.rules.filter((r) => r.status === "active").length;
+  const waitingRules = snapshot.rules.filter((r) => r.status === "proposed").length;
+  const pickExample = (text: string) => {
+    setTyped(text);
+    window.setTimeout(() => {
+      textRef.current?.focus();
+      textRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 50);
+  };
 
   return (
     <>
       <Header title={t("gossip.title")} titleHi="गपशप" />
       <EventTabs />
-      <main className="grid gap-8 px-4 pb-12 md:px-8 lg:grid-cols-[5fr_7fr]">
+      <main className="grid gap-6 px-4 pb-12 md:px-8 lg:grid-cols-[5fr_7fr]">
+        <GossipHero notes={(notes ?? []).length} pakka={confirmedActive} waiting={waitingRules} />
+        <HowItWorks />
 
         {/* ----------------------------- Left: recorder */}
         <div className="space-y-5">
@@ -374,14 +386,20 @@ export function Gossip() {
               >
                 <Avatar avatar={source} name={t("gossip.source")} size={52} ring="both" expression={recording ? "talk" : "happy"} />
               </motion.span>
-              <select
-                value={source}
-                onChange={(e) => setSource(e.target.value as AvatarKey)}
-                aria-label={t("gossip.source")}
-                className="kkb-paper kkb-focus rounded-input px-2 py-1.5 text-sm text-ink-900"
-              >
-                {SOURCES.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
+              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("gossip.source")}>
+                {SOURCES.filter((k) => k !== source).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    role="radio"
+                    aria-checked={false}
+                    onClick={() => setSource(k)}
+                    className="kkb-focus rounded-full opacity-70 transition hover:-translate-y-0.5 hover:opacity-100"
+                  >
+                    <Avatar avatar={k} name={k} size={32} />
+                  </button>
+                ))}
+              </div>
             </div>
 
             {!mediaRecorderSupported() && (
@@ -395,6 +413,7 @@ export function Gossip() {
             <h3 className="font-quirky text-md text-ink-900">{t("gossip.typeInstead")}</h3>
             <textarea
               value={typed}
+              ref={textRef}
               rows={4}
               onChange={(e) => setTyped(e.target.value)}
               placeholder={t("gossip.placeholder")}
@@ -486,23 +505,18 @@ export function Gossip() {
                 </AnimatePresence>
                 {proposedRules.length === 0 && <p className="text-sm text-ink-600">{t("gossip.noRules")}</p>}
               </div>
-              <div className="kkb-card relative p-4">
-                <MandalaCorner pos="br" size={56} />
-                <h3 className="text-sm font-semibold text-ink-900">{t("gossip.confirmedStack")}</h3>
-                <p className="mt-1 text-sm text-ink-600">
-                  <span className="kkb-num font-display text-h2 text-ink-900">{confirmedActive}</span>
-                  {" "}{t("gossip.confirmedCount")}
-                </p>
-              </div>
+              <RulesPreview wid={wid} rules={snapshot.rules} guests={guests} />
             </>
           ) : activeNote && ["sun", "samajh", "uploading"].includes(status) ? (
-            <ProcessingCard status={status} t={t} />
+            <>
+              <ProcessingCard status={status} t={t} />
+              <ExampleBubbles onPick={pickExample} />
+            </>
           ) : (
-            <div className="kkb-card relative mx-auto max-w-md p-8 text-center">
-              <MandalaCorner pos="tr" />
-              <Avatar avatar="dadi" name="Dadi" size={88} />
-              <p className="mt-3 text-md text-ink-900">{t("gossip.empty")}</p>
-            </div>
+            <>
+              <ExampleBubbles onPick={pickExample} />
+              <RulesPreview wid={wid} rules={snapshot.rules} guests={guests} />
+            </>
           )}
         </section>
       </main>
