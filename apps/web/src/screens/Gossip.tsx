@@ -69,6 +69,7 @@ export function Gossip() {
 
   const handleRef = useRef<RecordingHandle | null>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const fromVoiceRef = useRef(false);
   const [liveMeta, setLiveMeta] = useState<{ lang: string | null; model: string; transcribeMs?: number; bedrockMs?: number; unknown: string[] } | null>(null);
   const pollRef = useRef<number | null>(null);
   const events = useMemo(() => (snapshot ? [...snapshot.events].sort((a, b) => a.order - b.order) : []), [snapshot]);
@@ -98,7 +99,8 @@ export function Gossip() {
       tries++;
       try {
         const res = await getJson<{ gossip: GossipNoteView }>(`/weddings/${wid}/gossip/${gsid}`);
-        const g = res.gossip;
+        // Demo highlights are offsets into the demo's Latin text; drop them for a real (Devanagari) transcript.
+        const g = fromVoiceRef.current ? { ...res.gossip, highlights: [] } : res.gossip;
         upsertNote(wid, g);
         setActiveNote(g);
         if (g.status === "parsing") setStatus("samajh");
@@ -281,6 +283,7 @@ export function Gossip() {
   const submitText = async (override?: string) => {
     if (!wid) return;
     const fromVoice = typeof override === "string";
+    fromVoiceRef.current = fromVoice;
     const text = (fromVoice ? override : typed).trim();
     if (!text) { setError(t("gossip.emptyText")); return; }
     setBusy(true);
@@ -591,6 +594,7 @@ export function Gossip() {
                       onPakka={() => confirmRule(rule.id)}
                       onNahi={() => rejectRule(rule.id)}
                       onBadlo={() => openRuleEdit(rule.id)}
+                      blockedMentions={ambiguities.filter((a) => (rule.blockedBy ?? []).includes(a.id)).map((a) => (a as { mention?: string }).mention ?? "").filter(Boolean)}
                       onAmbiguity={() => { setAmbiguityIdx(ambiguities.findIndex((a) => (rule.blockedBy ?? []).includes(a.id))); setAmbiguityOpen(true); }}
                     />
                   ))}

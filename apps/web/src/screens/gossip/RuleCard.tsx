@@ -12,13 +12,14 @@ import { useT } from "@/i18n/useT";
 type Rule = components["schemas"]["Rule"];
 type Guest = components["schemas"]["Guest"];
 
-export function RuleCard({ rule, guests, onPakka, onNahi, onBadlo, onAmbiguity }: {
+export function RuleCard({ rule, guests, onPakka, onNahi, onBadlo, onAmbiguity, blockedMentions }: {
   rule: Rule;
   guests: Guest[];
   onPakka: () => void;
   onNahi: () => void;
   onBadlo: () => void;
   onAmbiguity?: () => void;
+  blockedMentions?: string[];
 }) {
   const t = useT();
   const [stamped, setStamped] = useState(false);
@@ -104,7 +105,7 @@ export function RuleCard({ rule, guests, onPakka, onNahi, onBadlo, onAmbiguity }
           onClick={onAmbiguity}
           className="kkb-focus mt-3 w-full rounded-input border border-marigold-500 bg-cream-100 px-3 py-2 text-left text-sm text-marigold-500"
         >
-          {t("gossip.blockedBy")} {rule.blockedBy?.join(", ")} → {t("gossip.resolveWho")}
+          {t("gossip.blockedBy")} {blockedMentions?.length ? blockedMentions.join(", ") : ""} → {t("gossip.resolveWho")}
         </button>
       )}
 
