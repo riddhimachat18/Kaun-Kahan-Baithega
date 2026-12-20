@@ -5,3 +5,10 @@ dist/
 # npm lockfile is transient here; pnpm is the workspace package manager (see DECISIONS.md)
 package-lock.json
 deploy/
+
+# build output
+infra/cdk.out/
+infra/lambda-assets/
+infra/node_modules/
+__pycache__/
+*.pyc
