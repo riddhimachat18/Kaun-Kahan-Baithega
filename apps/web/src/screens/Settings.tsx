@@ -9,7 +9,7 @@ import { GotaBorder, MandalaCorner } from "@/ui/motifs";
 import { useT } from "@/i18n/useT";
 import { useUiStore } from "@/store/uiStore";
 import { useShaadiStore } from "@/store/shaadiStore";
-import { toast } from "@/ui/toastStore";
+import { resetDemoCache } from "@/store/persist";
 
 export function Settings() {
   const t = useT();
@@ -92,13 +92,16 @@ export function Settings() {
           <Button variant="danger" className="mt-3" onClick={signOut}>{t("settings.signOut")}</Button>
         </section>
 
-        {/* Data */}
+        {/* Data + demo reset */}
         <section className="kkb-card relative p-5">
           <h2 className="font-display text-q3 text-ink-900">{t("settings.data")}</h2>
-          <Button variant="onCream" className="mt-3" onClick={downloadData}>{t("settings.download")}</Button>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Button variant="onCream" onClick={downloadData}>{t("settings.download")}</Button>
+            <Button variant="danger" onClick={() => void resetDemoCache()}>{t("settings.resetDemo")}</Button>
+          </div>
+          <p className="mt-2 text-xs text-ink-600">{t("settings.resetDemoHint")}</p>
         </section>
       </main>
-      <button type="button" className="hidden" onClick={() => toast({ kind: "info", title: "x" })} aria-hidden="true" />
     </>
   );
 }

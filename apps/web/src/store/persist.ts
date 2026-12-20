@@ -1,5 +1,5 @@
 /** IndexedDB cache (spec 9.1 layer 2): last snapshot per shaadi, the weddings list and the mutation queue. */
-import { createStore, get, set, del } from "idb-keyval";
+import { createStore, get, set, del, clear } from "idb-keyval";
 
 const store = typeof indexedDB !== "undefined" ? createStore("kkb-cache", "kv") : undefined;
 
@@ -35,3 +35,17 @@ export const KEYS = {
   snapshot: (wid: string) => `snapshot:${wid}`,
   queue: "queue",
 };
+
+/** Demo reset: wipe the IndexedDB cache (snapshots, weddings list, queue) and reload. */
+export async function resetDemoCache(): Promise<void> {
+  if (store) {
+    try {
+      await clear(store);
+    } catch {
+      /* ignore */
+    }
+  }
+  localStorage.removeItem("kkb.mockdb");
+  localStorage.removeItem("kkb.ui");
+  location.reload();
+}

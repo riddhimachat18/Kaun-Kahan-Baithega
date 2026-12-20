@@ -2,7 +2,7 @@
 import createClient, { type Middleware } from "openapi-fetch";
 import type { paths } from "@kkb/contract/types";
 
-export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
+export const USE_MOCKS = (import.meta.env.VITE_USE_MOCKS as string | undefined) !== "false";
 export const API_BASE = `${(import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ""}/v1`;
 
 let tokenProvider: () => Promise<string | null> = async () => (USE_MOCKS ? "mock-token" : null);

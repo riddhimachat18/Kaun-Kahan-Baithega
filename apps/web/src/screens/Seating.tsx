@@ -249,8 +249,8 @@ export function Seating() {
       {/* Top action bar */}
       <div className="flex flex-wrap items-center gap-3 border-b border-gold-500/20 px-4 py-3 md:px-8">
         <div className="relative">
-          <Rangoli size={40} spin={solving} className="opacity-80" />
-          <Button quirky className="absolute inset-0 flex items-center justify-center rounded-full text-ink-900"
+          <Rangoli size={44} spin={solving} className="opacity-80" />
+          <Button quirky className="absolute inset-0 flex items-center justify-center whitespace-nowrap px-6 text-q3"
             onClick={() => void solve("fresh")} disabled={solving}>
             {t("cta.solve")}
           </Button>

@@ -19,7 +19,7 @@ export function Splash() {
       </motion.div>
       <div className="flex flex-1 flex-col items-center justify-center gap-8">
         <svg viewBox="0 0 48 48" width="160" height="160" aria-hidden="true" className="kkb-record-spin">
-          <circle cx="24" cy="24" r="23" fill="var(--kkb-vinyl)" stroke="var(--kkb-gold-500)" strokeWidth="1" />
+          <circle cx="24" cy="24" r="23" fill="var(--kkb-velvet-900)" stroke="var(--kkb-gold-500)" strokeWidth="1" />
           {[19, 16, 13].map((r) => (
             <circle key={r} cx="24" cy="24" r={r} fill="none" stroke="var(--kkb-gold-700)" strokeWidth="0.5" />
           ))}

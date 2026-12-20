@@ -21,7 +21,7 @@ import { getJson, rawRequest, isApiError } from "@/api/client";
 import { mutate } from "@/api/queue";
 import { useShaadiStore, type GossipNoteView } from "@/store/shaadiStore";
 import { withFreshStats } from "@/store/derive";
-import { cacheSnapshot } from "@/store/loaders";
+import { cacheSnapshot, loadSnapshot } from "@/store/loaders";
 import { startRecording, mediaRecorderSupported, type RecordingHandle, type RecordingResult } from "@/features/gossip/recorder";
 import { TranscriptCard } from "./gossip/TranscriptCard";
 import { RuleCard } from "./gossip/RuleCard";
@@ -30,6 +30,11 @@ import { GossipHero, HowItWorks, ExampleBubbles, RulesPreview } from "./gossip/G
 
 const SOURCES: AvatarKey[] = ["mummy", "dada", "dadi", "papa", "ladki", "ladka"];
 const MAX_SEC = 300;
+const EXAMPLES = [
+  "Sharma uncle ko Gupta ji se door rakhna, dono ki 2019 se baat band hai",
+  "Nani ko heater ke paas bithana, unke ghutne kharab hain",
+  "Ho sake to Pinky aur Bunty ko saath bitha dena",
+];
 
 type StatusStep = "idle" | "recording" | "uploading" | "sun" | "samajh" | "ready" | "failed";
 
@@ -98,6 +103,9 @@ export function Gossip() {
           if (pollRef.current) window.clearInterval(pollRef.current);
           pollRef.current = null;
           setStatus(g.status === "ready" ? "ready" : "failed");
+          // Refresh the snapshot so the newly proposed rules carry server versions in
+          // the store; Pakka/Nahi then patch and delete the real records.
+          if (g.status === "ready") void loadSnapshot(wid);
         }
       } catch { /* keep polling */ }
       if (tries > 60 && pollRef.current) {
@@ -411,6 +419,20 @@ export function Gossip() {
           {/* Text fallback */}
           <section className="kkb-card p-5">
             <h3 className="font-quirky text-md text-ink-900">{t("gossip.typeInstead")}</h3>
+          {/* Example bubbles: tap to fill the textarea, then Bhejo (demo path). */}
+          <div className="mt-2 flex flex-wrap gap-2">
+            {EXAMPLES.map((ex) => (
+              <button
+                key={ex}
+                type="button"
+                onClick={() => setTyped(ex)}
+                className="kkb-focus max-w-full truncate rounded-full border border-gold-500 bg-cream-100 px-3 py-1 text-left font-hand text-xs text-ink-900 hover:bg-cream-200"
+                title={ex}
+              >
+                {ex}
+              </button>
+            ))}
+          </div>
             <textarea
               value={typed}
               ref={textRef}

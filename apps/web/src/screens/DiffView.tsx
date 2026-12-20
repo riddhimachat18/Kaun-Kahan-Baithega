@@ -1,14 +1,12 @@
 /**
- * S15 Diff view (design 6.15): summary card "Sirf 3 tables hile" + side-by-side table
- * before/after at 50% scale showing moved guests highlighted in rani-pink.
+ * S15 Diff view (design 6.15): summary card "Sirf 3 tables hile" with chips for new /
+ * moved / notified-moved, and the moved-guest list with real names and table labels.
  */
-import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Avatar } from "@/ui/Avatar";
 import { Button } from "@/ui/Button";
 import { CloseIcon } from "@/ui/icons";
 import { useT } from "@/i18n/useT";
-import { getJson } from "@/api/client";
+import { useShaadiStore } from "@/store/shaadiStore";
 import type { SeatPlan } from "@/features/seatPlan";
 
 interface DiffProps {
@@ -16,11 +14,16 @@ interface DiffProps {
   currentPlan: SeatPlan; onClose: () => void;
 }
 
-export function DiffView({ wid, eventId, planId, currentPlan, onClose }: DiffProps) {
+export function DiffView({ wid, eventId, currentPlan, onClose }: DiffProps) {
   const t = useT();
+  const snapshot = useShaadiStore((s) => s.snapshots[wid]);
   const diff = currentPlan.diff;
 
   if (!diff) return null;
+
+  const layout = snapshot?.layouts[eventId] as { tables?: { id: string; label: string }[] } | undefined;
+  const guestName = (gid: string) => snapshot?.guests.find((g) => g.id === gid)?.name ?? gid;
+  const tableLabel = (tid: string) => layout?.tables?.find((tb) => tb.id === tid)?.label ?? tid;
 
   return (
     <motion.div
@@ -37,17 +40,18 @@ export function DiffView({ wid, eventId, planId, currentPlan, onClose }: DiffPro
         <div className="mt-4 flex flex-wrap gap-3">
           {diff.added.length > 0 && <span className="rounded-full bg-mehendi-600 px-3 py-1 text-xs text-cream-50">+{diff.added.length} {t("diff.new")}</span>}
           {diff.moved.length > 0 && <span className="rounded-full bg-marigold-500 px-3 py-1 text-xs text-ink-900">{diff.moved.length} {t("diff.moved")}</span>}
-          {diff.notifiedMoved > 0 && <span className="rounded-full bg-clash-500 px-3 py-1 text-xs text-cream-50">{diff.notifiedMoved} {t("diff.notifiedMoved")}</span>}
-          {diff.notifiedMoved === 0 && <span className="rounded-full bg-mehendi-600/80 px-3 py-1 text-xs text-cream-50">0 {t("diff.notifiedMoved")}</span>}
+          <span className={`rounded-full px-3 py-1 text-xs ${diff.notifiedMoved > 0 ? "bg-clash-500 text-cream-50" : "bg-mehendi-600/80 text-cream-50"}`}>
+            {diff.notifiedMoved} {t("diff.notifiedMoved")}
+          </span>
         </div>
         {diff.moved.length > 0 && (
-          <div className="mt-4 max-h-48 overflow-y-auto space-y-1">
+          <div className="mt-4 max-h-56 overflow-y-auto space-y-1">
             <h3 className="text-xs font-semibold text-ink-900">{t("diff.movedGuests")}</h3>
             {diff.moved.map((m) => (
               <div key={m.guestId} className="flex items-center gap-2 rounded-input bg-cream-100 px-2 py-1 text-xs text-ink-900">
-                <span className="text-rani-500">→</span>
-                <span>{m.guestId}</span>
-                <span className="text-ink-600">{m.fromTableId} → {m.toTableId}</span>
+                <span className="text-rani-500" aria-hidden="true">→</span>
+                <span className="font-semibold">{guestName(m.guestId)}</span>
+                <span className="text-ink-600">{tableLabel(m.fromTableId)} → {tableLabel(m.toTableId)}</span>
               </div>
             ))}
           </div>

@@ -77,6 +77,16 @@ Choices made where the specs were silent. Newest last.
 - **Settings** writes only UI-store prefs (sound, volume, reduced motion, language); sign-out clears `kkb.ui` and reloads, and the data card dumps every cached snapshot as JSON. Auto-confirm is displayed as off with a hint because the contract has no setting field yet.
 - **All copy keys** for these screens shipped in both languages in the same commit.
 
+## 2026-12-20 — Demo-readiness pass (feature freeze)
+
+- **Mocks run in production:** `USE_MOCKS` now defaults to true unless `VITE_USE_MOCKS=false`, so the Amplify build boots the MSW worker without extra config. `vite preview` over the production `dist/` serves `/`, `/mockServiceWorker.js`, `/tracks/tracks.json`, avatars and textures with 200s; the mocks module loads through the chunk graph (it is dynamically imported in `main.tsx`, so it does not appear in `index.html`). Amplify's SPA rewrite `</^[^.]+$/>` only catches extension-less routes, so `/mockServiceWorker.js` and the hashed assets serve as files.
+- **Gossip demo path:** three example bubbles above the textarea fill it with the spec's canonical transcripts ("Sharma uncle ko Gupta ji se door…"), and when a polled note turns `ready` the snapshot reloads so its proposed rules carry server `version`s — Pakka now PATCHes and Nahi deletes the real records instead of no-op optimistic writes.
+- **Late Arrivals → repair timing:** the panel waits 600 ms after flipping RSVPs before starting the repair solve, so the 400 ms-debounced RSVP batch lands first and the solver sees the new attendance.
+- **Diff view labels:** moved guests render names and table labels from the snapshot instead of raw ids.
+- **Splash record:** fills with `--kkb-velvet-900` (a `--kkb-vinyl` token never existed, so the record body rendered transparent).
+- **Reset demo (Settings):** `resetDemoCache()` clears the `kkb-cache` IndexedDB store (snapshots, weddings list, queue) plus `kkb.mockdb` and `kkb.ui` from localStorage, then reloads — the MSW restore finds no mirror and re-seeds "Riya ki Shaadi" clean for the next take.
+
+
 ## 2026-12-20 — Step 5: S10 Gup-Shup and S11 Niyam (MediaRecorder path)
 
 

@@ -363,6 +363,8 @@
   "settings.signOut": "Sign out",
   "settings.data": "Data",
   "settings.download": "Mera data download karo",
+  "settings.resetDemo": "Demo reset karo",
+  "settings.resetDemoHint": "Cache aur mock data saaf ho kar app seed se dobarah khulegi.",
   "cta.confirmAll": "Sab Pakka",
   "cta.rejectRule": "Nahi",
   "cta.editRule": "Badlo",

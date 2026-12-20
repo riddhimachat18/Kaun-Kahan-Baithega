@@ -363,6 +363,8 @@
   "settings.signOut": "Sign out",
   "settings.data": "Data",
   "settings.download": "Download my data",
+  "settings.resetDemo": "Reset demo",
+  "settings.resetDemoHint": "Clears cached data and mock state, then reloads from the seed.",
   "cta.confirmAll": "Confirm all",
   "cta.rejectRule": "Reject",
   "cta.editRule": "Edit",

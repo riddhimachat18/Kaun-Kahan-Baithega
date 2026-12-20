@@ -35,8 +35,8 @@ export default function LateArrivals({ wid, eventId, plan, onRepair, onClose }: 
     setBusy(true);
     try {
       for (const gid of selected) flipRsvp(wid, eventId, gid, "yes");
-      onRepair();
-      onClose();
+      // Let the debounced RSVP batch land before the repair solve reads attendance.
+      window.setTimeout(() => { onRepair(); onClose(); }, 600);
     } catch (e) {
       setBusy(false);
       if (isApiError(e)) toast({ kind: "error", title: e.messageHi, avatar: "papa", avatarName: "Papa" });
