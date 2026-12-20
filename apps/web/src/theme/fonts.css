@@ -1,0 +1,25 @@
+/* Font roles (design spec 2.2). Devanagari gets +1 px and looser leading so matras never clip. */
+html { font-size: 16px; }
+
+.kkb-body {
+  font-family: Mukta, system-ui, sans-serif;
+  color: var(--kkb-ink-900);
+  background-color: var(--kkb-velvet-900);
+}
+
+.font-display { font-family: "Rozha One", serif; font-weight: 400; }
+.font-quirky { font-family: "Yatra One", serif; font-weight: 400; }
+.font-hand { font-family: Kalam, cursive; }
+
+.kkb-display { font-family: "Rozha One", serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.kkb-quirky { font-family: "Yatra One", serif; }
+.kkb-hand { font-family: Kalam, cursive; }
+
+.kkb-num { font-variant-numeric: tabular-nums; }
+
+/* Devanagari helper text runs one step larger with roomy leading. */
+:lang(hi) .kkb-dev, .kkb-dev {
+  font-size: 1em;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}

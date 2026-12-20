@@ -22,3 +22,18 @@ Choices made where the specs were silent. Newest last.
 - **Duplicate wedding copy semantics:** route 9 rewrites guest/family/rule/table/event ids (plans, clashes and gossip are never copied) and rebuilds `title` from the new blank; the response reports what was copied.
 - **MSW paths:** handlers match `/v1/...` path-only patterns, which works against same-origin requests and the dev server proxy alike.
 - **Package manager:** pnpm is the intended workspace tool (BUILD-ORDER.md); this phase used plain `npm`/`npx` only because pnpm was not installed on the authoring machine. `packages/contract/package.json` is manager-agnostic.
+
+## 2026-12-20 — Phase 2, steps 2–4 (app shell, state layer, first screens)
+
+- **Install fix:** `d3-force` was pinned to `^3.0.3`, which does not exist (latest 3.0.0); this is what stopped the first `npm install`. Now `^3.0.0`.
+- **Vite alias fix:** the object-form alias `"@kkb/contract"` prefix-matched `@kkb/contract/mocks` and `/types`, breaking the build. Aliases are now an array of exact-match regexes.
+- **One install is enough:** `packages/contract` imports `msw` but has no `node_modules` in a fresh clone. `vite.config.ts` dedupes `msw`/`react`/`react-dom` and `tsconfig.json` maps `msw` to `apps/web/node_modules`, so `npm install` in `apps/web` alone runs the app.
+- **Carpet CSS fix:** `.kkb-carpet > * { position: relative }` overrode Tailwind's `fixed` on the side rail and pushed every page down by a screen height. Now `:where(.kkb-carpet) > :where(*)` (zero specificity).
+- **Mock persistence:** MSW keeps its DB in memory, so `src/api/mocks.ts` mirrors it to `localStorage` (`kkb.mockdb`) after each mocked response and restores it on boot; a reload keeps shaadis created in the session. `@kkb/contract/mocks` now also exports `getMockDb`. Dev helpers in mock mode: `kkbResetMocks()` and `kkbToast({...})` in the browser console.
+- **Mutation queue (`src/api/queue.ts`):** every write goes through `mutate()`; IndexedDB-backed, one leader tab drains it (`navigator.locks`), per-key coalescing, Idempotency-Key = queue item id, one field-merge retry on 409, 1→30 s backoff offline, `keepalive` flush on `pagehide`/hidden. Screens register response appliers with `registerApplier(name, fn)` so replayed items after a reload still update the store.
+- **Restore on reload:** opening `/` on a fresh load jumps to `lastRoute` (spec 9.2 step 1). In-app navigation to `/` (logo) is unaffected.
+- **Jukebox:** one shared `<audio>` (`features/jukebox/player.ts`); position saved every 2 s; after reload shows "▶ Phir se bajao?" because browsers block autoplay. Beat-synced toran pulse (design 4.2, optional) is not built yet.
+- **Tracks are placeholders:** the 6 MP3s in `public/tracks/` are silent. Replace with real royalty-free files (Pixabay Music / YouTube Audio Library) and update `license`/`source` in `tracks.json` before the demo video.
+- **Event chips:** dark accents (sangeet, reception, mehendi, cocktail) use cream text when filled (`accentText()` in `features/events.ts`).
+- **Routes:** every screen of design 5.1 has a route; unbuilt ones render `ScreenStub` with the step that builds them. `/dev/theme` keeps the step-1 theme preview.
+- **Built so far:** shell (rail, header, event tabs, mobile bar, save pill, offline strip, toasts incl. the clash toast), state layer, S0 Splash, S2 Dashboard, S3 New Shaadi, S4 Wedding Home, 404. Next: S5 Event sheet, S6–S9 guests and families (rest of step 4).

@@ -1,0 +1,38 @@
+/* Design spec section 2 tokens. This file is the ONLY place raw hex values live. */
+:root {
+  /* velvet carpet */
+  --kkb-velvet-900: #3e0610;
+  --kkb-velvet-800: #5c0a17;
+  --kkb-velvet-700: #7a0e1a;
+  --kkb-velvet-600: #9b1b2a;
+  --kkb-velvet-500: #b8283a;
+  /* zari gold */
+  --kkb-gold-500: #d4a64a;
+  --kkb-gold-300: #f2d48a;
+  --kkb-gold-700: #9c7422;
+  /* invitation paper */
+  --kkb-cream-50: #fff9ee;
+  --kkb-cream-100: #fff1d6;
+  --kkb-cream-200: #f6e3bc;
+  /* ink on cream */
+  --kkb-ink-900: #3a0d12;
+  --kkb-ink-600: #7a4b4f;
+  /* accents */
+  --kkb-marigold-500: #f4a300;
+  --kkb-rani-500: #e0457b;
+  --kkb-mehendi-600: #4f7d3a;
+  --kkb-peacock-600: #16807a;
+  --kkb-clash-500: #ff5a36;
+  --kkb-frost-300: #9ed8f5;
+  /* event accents */
+  --kkb-acc-haldi: #f7c948;
+  --kkb-acc-mehendi: #6b9b3a;
+  --kkb-acc-dholki: #f28c28;
+  --kkb-acc-sangeet: #a3449b;
+  --kkb-acc-cocktail: #1fa2a0;
+  --kkb-acc-shaadi: #d4a64a;
+  --kkb-acc-reception: #2d3e8c;
+  --kkb-acc-custom: #d99a86;
+  /* jukebox record */
+  --kkb-vinyl: #140306;
+}

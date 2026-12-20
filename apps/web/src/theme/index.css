@@ -1,0 +1,164 @@
+@import "./tokens.css";
+@import "./fonts.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------- carpet background */
+/* Gradient + brocade tile at 7% + 3% film grain (design 2.1). */
+.kkb-carpet {
+  background-color: var(--kkb-velvet-700);
+  background-image: radial-gradient(
+    ellipse at 50% 30%,
+    var(--kkb-velvet-600) 0%,
+    var(--kkb-velvet-700) 45%,
+    var(--kkb-velvet-800) 80%,
+    var(--kkb-velvet-900) 100%
+  );
+}
+
+.kkb-carpet::before,
+.kkb-carpet::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kkb-carpet::before {
+  background-image: url("/textures/bg-brocade.svg");
+  background-repeat: repeat;
+  opacity: 0.07;
+  will-change: transform;
+}
+
+.kkb-carpet::after {
+  background-image: url("/textures/grain.png");
+  background-repeat: repeat;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+/* Content sits above the fixed texture layers. :where() keeps this at zero specificity so
+   Tailwind's `fixed`/`absolute` utilities on children (side rail, floating jukebox) still win. */
+:where(.kkb-carpet) > :where(*) { position: relative; z-index: 1; }
+
+/* ---------------------------------------------------------------- invitation card */
+.kkb-card {
+  background-color: var(--kkb-cream-50);
+  border: 1.5px solid var(--kkb-gold-500);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(62, 6, 16, 0.45);
+  position: relative;
+}
+
+.kkb-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--kkb-gold-300);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.kkb-card-flat {
+  background-color: var(--kkb-cream-50);
+  border: 1.5px solid var(--kkb-gold-500);
+  border-radius: 20px;
+}
+
+/* Cream surface for inputs and cells */
+.kkb-paper {
+  background-color: var(--kkb-cream-100);
+  border-radius: 12px;
+}
+
+/* ---------------------------------------------------------------- focus ring */
+.kkb-focus {
+  outline: none;
+}
+.kkb-focus:focus-visible {
+  outline: 3px solid var(--kkb-gold-300);
+  box-shadow: 0 0 0 6px rgba(184, 40, 58, 0.55);
+  border-radius: 12px;
+}
+
+/* Buttons keep the ring on their own shape. */
+button.kkb-focus:focus-visible,
+a.kkb-focus:focus-visible {
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kkb-carpet::before { transform: none !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.12s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.12s !important;
+  }
+}
+
+/* ---------------------------------------------------------------- micro-interactions */
+/* Gold ripple on button press (design 7.2 #2). */
+.kkb-ripple {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: radial-gradient(circle, var(--kkb-gold-300) 0%, transparent 70%);
+  animation: kkb-ripple 600ms ease-out forwards;
+}
+@keyframes kkb-ripple {
+  from { transform: scale(0); opacity: 0.8; }
+  to { transform: scale(18); opacity: 0; }
+}
+
+/* Kalash tick draws in on save (7.2 #10). */
+.kkb-draw path, .kkb-draw circle { stroke-dasharray: 80; stroke-dashoffset: 80; animation: kkb-draw 300ms ease-out forwards; }
+@keyframes kkb-draw { to { stroke-dashoffset: 0; } }
+
+/* Gold shimmer sweep for card hover and skeletons (7.1 shimmer). */
+.kkb-shimmer { position: relative; overflow: hidden; }
+.kkb-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(242, 212, 138, 0.35) 50%, transparent 80%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.kkb-shimmer:hover::after, .kkb-skeleton::after { animation: kkb-shimmer-kf 600ms ease-out; }
+.kkb-skeleton::after { animation-iteration-count: infinite; animation-duration: 1.2s; }
+
+/* Flame flicker used by Diya (design 2.3). */
+.kkb-flame { transform-origin: 50% 100%; animation: kkb-flicker-kf 900ms ease-in-out infinite; }
+
+/* Range input styled as a shehnai (jukebox volume). */
+.kkb-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--kkb-gold-500), var(--kkb-marigold-500)); }
+.kkb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--kkb-cream-50); border: 2px solid var(--kkb-gold-700); }
+.kkb-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--kkb-cream-50); border: 2px solid var(--kkb-gold-700); }
+
+/* Curtain wipe between events (7.2 #9). */
+.kkb-curtain { background: var(--kkb-velvet-600); }
+
+/* Reduced-motion class set from Settings, mirrors the media query. */
+.kkb-reduced *, .kkb-reduced *::before, .kkb-reduced *::after {
+  animation-duration: 0.12s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.12s !important;
+}
+
+@keyframes kkb-shimmer-kf { from { transform: translateX(-120%); } to { transform: translateX(220%); } }
+@keyframes kkb-flicker-kf {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.82) translateY(1px); opacity: 0.85; }
+}
+@keyframes kkb-spin-kf { to { transform: rotate(360deg); } }
+@keyframes kkb-bob-kf { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes kkb-note-kf { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } to { transform: translate(10px, -36px); opacity: 0; } }
+.kkb-record-spin { animation: kkb-spin-kf 1.8s linear infinite; }
+.kkb-bob { animation: kkb-bob-kf 500ms ease-in-out infinite; }
+.kkb-note { animation: kkb-note-kf 2.4s ease-out infinite; }

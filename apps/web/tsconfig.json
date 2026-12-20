@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "msw": ["./node_modules/msw/lib/core/index.d.mts"],
+      "@kkb/contract": ["../../packages/contract/index.ts"],
+      "@kkb/contract/types": ["../../packages/contract/types.ts"],
+      "@kkb/contract/mocks": ["../../packages/contract/mocks/index.ts"],
+      "@kkb/contract/constants.json": ["../../packages/contract/constants.json"]
+    }
+  },
+  "include": ["src", "vite.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}
