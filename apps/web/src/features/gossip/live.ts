@@ -47,6 +47,10 @@ export async function runLiveGossip(input: { text?: string; blob?: Blob; mimeTyp
   }
   const res = await fetch(GOSSIP_LIVE_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((data as { error?: string }).error ?? `HTTP ${res.status}`);
+  if (!res.ok) {
+    const err = new Error((data as { error?: string }).error ?? `HTTP ${res.status}`) as Error & { transcript?: string };
+    err.transcript = (data as { transcript?: string }).transcript;
+    throw err;
+  }
   return data as LiveResult;
 }

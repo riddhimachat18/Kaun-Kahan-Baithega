@@ -122,7 +122,8 @@ export function Gossip() {
 
   /* ------------------------------------------------------------------ live: Transcribe + Bedrock via function URL */
   // Returns true when the live path handled the note; false means fall back to the regular flow.
-  const runLive = async (input: { text?: string; blob?: Blob; mimeType?: string; durationSec?: number }): Promise<boolean> => {
+  // Returns true when handled; a string when only Transcribe worked (the transcript); false to fall back fully.
+  const runLive = async (input: { text?: string; blob?: Blob; mimeType?: string; durationSec?: number }): Promise<boolean | string> => {
     if (!GOSSIP_LIVE_URL || !wid) return false;
     const kind = input.blob ? "voice" : "text";
     const pendingId = `live_${Date.now().toString(36)}`;
@@ -137,7 +138,8 @@ export function Gossip() {
       if (flip) window.clearTimeout(flip);
       console.warn("Live gossip failed, using demo flow:", e);
       setActiveNote(null);
-      return false;
+      const tr = (e as { transcript?: string }).transcript;
+      return input.blob && tr ? tr : false;
     }
     if (flip) window.clearTimeout(flip);
     const scope = scopeAll ? { allEvents: true } : { eventIds: scopeEvents.length ? scopeEvents : [events[0]?.id].filter(Boolean) as string[] };
@@ -178,7 +180,14 @@ export function Gossip() {
   const submitVoice = async (result: RecordingResult) => {
     if (!wid) return;
     setBusy(true);
-    if (await runLive({ blob: result.blob, mimeType: result.mimeType, durationSec: result.durationSec })) { setBusy(false); return; }
+    const live = await runLive({ blob: result.blob, mimeType: result.mimeType, durationSec: result.durationSec });
+    if (live === true) { setBusy(false); return; }
+    if (typeof live === "string") {
+      // Amazon Transcribe heard it; read the real transcript through the regular text flow.
+      setBusy(false);
+      await submitText(live);
+      return;
+    }
     setError(null);
     setStatus("uploading");
     try {
@@ -269,13 +278,14 @@ export function Gossip() {
   };
 
   /* ------------------------------------------------------------------ text submit */
-  const submitText = async () => {
+  const submitText = async (override?: string) => {
     if (!wid) return;
-    const text = typed.trim();
+    const fromVoice = typeof override === "string";
+    const text = (fromVoice ? override : typed).trim();
     if (!text) { setError(t("gossip.emptyText")); return; }
     setBusy(true);
     setError(null);
-    if (await runLive({ text })) { setTyped(""); setBusy(false); return; }
+    if (!fromVoice && (await runLive({ text })) === true) { setTyped(""); setBusy(false); return; }
     setStatus("sun");
     try {
       const res = await rawRequest<{ gossip: { id: string; status: string } }>(
