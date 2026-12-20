@@ -17,19 +17,21 @@ import { EventTabs } from "@/app/EventTabs";
 import { useWeddingParams } from "@/app/useWeddingParams";
 import { Avatar } from "@/ui/Avatar";
 import { Button } from "@/ui/Button";
-import { Rangoli, MandalaCorner } from "@/ui/motifs";
+import { MandalaCorner } from "@/ui/motifs";
 import { useT } from "@/i18n/useT";
 import { getJson, rawRequest, isApiError } from "@/api/client";
 import { mutate } from "@/api/queue";
 import { useShaadiStore } from "@/store/shaadiStore";
 import { cacheSnapshot } from "@/store/loaders";
 import { toast } from "@/ui/toastStore";
-import { tableFlags } from "@/features/hallScores";
 import { TableCard } from "./seating/TableCard";
 import { GuestPopover } from "./seating/GuestPopover";
 import { SolvingShow } from "./seating/SolvingShow";
 import type { SeatPlan } from "@/features/seatPlan";
 import LateArrivals from "./LateArrivals";
+import { FloorBoard } from "./seating/FloorBoard";
+import { SEAT_COPY } from "./seating/copy";
+import { useUiStore } from "@/store/uiStore";
 import { DiffView } from "./DiffView";
 
 export type { SeatPlan };
@@ -73,6 +75,10 @@ export function Seating() {
   const [draggingGuest, setDraggingGuest] = useState<string | null>(null);
   const [popoverGuest, setPopoverGuest] = useState<string | null>(null);
   const pollRef = useRef<number | null>(null);
+  const [view, setView] = useState<"floor" | "cards">("floor");
+  const [trayQuery, setTrayQuery] = useState("");
+  const lang = useUiStore((st) => st.prefs.lang);
+  const c = SEAT_COPY[lang] ?? SEAT_COPY.en;
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
@@ -226,13 +232,13 @@ export function Seating() {
   if (noHall) {
     return (
       <>
-        <Header title="Kaun Kahan Baithega?" titleHi="कौन कहाँ बैठेगा?" />
+        <Header title={c.title} titleHi="कौन कहाँ बैठेगा?" />
         <EventTabs />
         <div className="kkb-card relative mx-auto mt-16 max-w-md p-8 text-center">
           <MandalaCorner pos="tl" />
           <Avatar avatar="dada" name="Dada" size={88} />
-          <p className="mt-3 text-md text-ink-900">{t("board.noHall")}</p>
-          <Button quirky className="mt-4" onClick={() => navigate(`/shaadi/${wid}/${eventId}/hall`)}>{t("board.goHall")}</Button>
+          <p className="mt-3 text-md text-ink-900">{c.noHall}</p>
+          <Button quirky className="mt-4" onClick={() => navigate(`/shaadi/${wid}/${eventId}/hall`)}>{c.goHall}</Button>
         </div>
         {showLate && <LateArrivals wid={wid} eventId={eventId} plan={plan} onRepair={() => { void solve("repair"); }} onClose={() => navigate(`/shaadi/${wid}/${eventId}/seating`)} />}
       </>
@@ -240,122 +246,136 @@ export function Seating() {
   }
 
   const tables = layout.tables;
+  const seatedCount = attending.length - unseatedIds.length;
+  const breaks = plan?.violations.length ?? 0;
+  const q = trayQuery.trim().toLowerCase();
+  const trayGuests = unseatedIds
+    .map((gid) => snapshot.guests.find((x) => x.id === gid))
+    .filter((g): g is (typeof snapshot.guests)[number] => !!g && (!q || g.name.toLowerCase().includes(q)));
+
+  const seatedAt = (tableId: string) =>
+    Object.entries(plan?.assignments ?? {})
+      .filter(([, a]) => a.tableId === tableId)
+      .map(([gid]) => snapshot.guests.find((g) => g.id === gid))
+      .filter(Boolean) as typeof snapshot.guests;
+
+  const popover = popoverGuest && (() => {
+    const g = snapshot.guests.find((x) => x.id === popoverGuest);
+    if (!g) return null;
+    return (
+      <GuestPopover guestId={g.id} name={g.name} avatar={g.avatar} side={g.side}
+        locked={plan?.assignments[g.id]?.locked ?? false} notified={plan?.assignments[g.id]?.notified ?? false}
+        onLock={() => toggleLock(g.id)} onNotify={() => toggleNotify(g.id)} onClose={() => setPopoverGuest(null)} />
+    );
+  })();
 
   return (
     <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={(e) => { void onDragEnd(e); }}>
-      <Header title="Kaun Kahan Baithega?" titleHi="कौन कहाँ बैठेगा?" />
+      <Header title={c.title} titleHi="कौन कहाँ बैठेगा?" />
       <EventTabs />
 
-      {/* Top action bar */}
-      <div className="flex flex-wrap items-center gap-3 border-b border-gold-500/20 px-4 py-3 md:px-8">
-        <div className="relative">
-          <Rangoli size={44} spin={solving} className="opacity-80" />
-          <Button quirky className="absolute inset-0 flex items-center justify-center whitespace-nowrap px-6 text-q3"
-            onClick={() => void solve("fresh")} disabled={solving}>
-            {t("cta.solve")}
+      <div className="space-y-3 px-4 pb-6 md:px-8">
+        {/* Toolbar */}
+        <div className="kkb-card-flat flex flex-wrap items-center gap-3 px-4 py-3">
+          <Button quirky className="px-6" onClick={() => void solve("fresh")} disabled={solving}>
+            🪄 {plan ? c.seatAgain : c.seatAll}
           </Button>
-        </div>
-        {staleBanner && (
-          <Button variant="secondary" onClick={() => void solve("repair")}>{t("cta.repair")}</Button>
-        )}
-        {plan && (
-          <span className="rounded-full border border-gold-500/50 px-3 py-1 text-xs text-gold-300">
-            Plan v{plan.versionNo} · {t("board.score")} {plan.score.total}%
-          </span>
-        )}
-        <div className="ml-auto flex gap-2">
-          <Button variant="secondary" onClick={() => navigate(`/shaadi/${wid}/${eventId}/seating?late`)}>
-            {t("board.lateArrivals")}
-          </Button>
-          {plan?.diff && (
-            <Button variant="ghost" onClick={() => navigate(`/shaadi/${wid}/${eventId}/diff/${plan.id}`)}>
-              {t("board.viewDiff")}
-            </Button>
-          )}
-        </div>
-      </div>
-
-      {/* Stale banner */}
-      <AnimatePresence>
-        {staleBanner && (
-          <motion.div initial={{ y: -32, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -32, opacity: 0 }}
-            className="flex items-center gap-4 border-b border-marigold-500 bg-cream-50 px-6 py-3 text-ink-900">
-            <span className="text-marigold-500">📯</span>
-            <p className="flex-1 text-sm">{t("board.staleBanner")}</p>
-            <Button quirky onClick={() => { setStaleBanner(false); void solve("repair"); }}>{t("cta.repair")}</Button>
-            <Button variant="onCream" onClick={() => setStaleBanner(false)}>{t("common.cancel")}</Button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <main className="relative flex h-[calc(100vh-290px)] overflow-hidden">
-        {/* Unseated tray */}
-        <aside className="flex w-56 shrink-0 flex-col border-r border-gold-500/20 bg-velvet-900/70 overflow-y-auto p-3">
-          <h2 className="mb-2 font-quirky text-sm text-gold-300">
-            {unseatedIds.length > 0 ? `${unseatedIds.length} ${t("board.unseated")}` : t("board.allSeated")}
-          </h2>
-          {unseatedIds.length === 0 && (
-            <div className="text-center pt-6">
-              <Avatar avatar="munni" name="Munni" size={56} />
-              <p className="mt-2 text-xs text-gold-300">{t("board.allSeated")}</p>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <Stat label={c.seated} value={`${seatedCount}/${attending.length}`} />
+            {plan && <Stat label={c.happy} value={`${plan.score.total}%`} tone="text-mehendi-600" />}
+            {plan && <Stat label={c.breaks} value={String(breaks)} tone={breaks ? "text-clash-500" : "text-mehendi-600"} />}
+          </div>
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <div className="flex overflow-hidden rounded-full border border-gold-700" role="radiogroup" aria-label={c.view}>
+              {(["floor", "cards"] as const).map((v) => (
+                <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)}
+                  className={`kkb-focus px-3 py-1.5 text-xs font-semibold ${view === v ? "bg-gold-500 text-ink-900" : "text-ink-600 hover:bg-cream-100"}`}>
+                  {v === "floor" ? "🗺 " + c.floor : "▦ " + c.cards}
+                </button>
+              ))}
             </div>
-          )}
-          {unseatedIds.map((gid) => {
-            const g = snapshot.guests.find((x) => x.id === gid);
-            if (!g) return null;
-            return (
-              <DraggableGuest key={gid} guestId={gid} avatar={g.avatar} name={g.name} side={g.side} />
-            );
-          })}
-        </aside>
-
-        {/* Board */}
-        <div className="relative flex-1 overflow-auto p-4">
-          <AnimatePresence>
-            {solving && <SolvingShow progress={jobProgress} stage={jobStage} />}
-          </AnimatePresence>
-          <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))" }}>
-            {tables.map((tb) => {
-              const seated = Object.entries(plan?.assignments ?? {})
-                .filter(([, a]) => a.tableId === tb.id)
-                .map(([gid]) => snapshot.guests.find((g) => g.id === gid))
-                .filter(Boolean) as typeof snapshot.guests;
-              const hasViolation = plan?.violations.some((v) => seated.some((g) => v.guestIds.includes(g.id))) ?? false;
-              return (
-                <div key={tb.id} className="relative">
-                  {popoverGuest && Object.entries(plan?.assignments ?? {}).some(([gid, a]) => gid === popoverGuest && a.tableId === tb.id) && (
-                    <GuestPopover
-                      guestId={popoverGuest}
-                      name={snapshot.guests.find((g) => g.id === popoverGuest)?.name ?? ""}
-                      avatar={snapshot.guests.find((g) => g.id === popoverGuest)?.avatar ?? "papa"}
-                      side={snapshot.guests.find((g) => g.id === popoverGuest)?.side ?? "both"}
-                      locked={plan?.assignments[popoverGuest]?.locked ?? false}
-                      notified={plan?.assignments[popoverGuest]?.notified ?? false}
-                      onLock={() => toggleLock(popoverGuest)}
-                      onNotify={() => toggleNotify(popoverGuest)}
-                      onClose={() => setPopoverGuest(null)}
-                    />
-                  )}
-                  <TableCard
-                    tableId={tb.id}
-                    label={tb.label}
-                    capacity={tb.capacity}
-                    warmth={tb.warmth}
-                    noise={tb.noise}
-                    accessible={tb.accessible}
-                    guests={seated}
-                    assignments={plan?.assignments ?? {}}
-                    hasViolation={hasViolation}
-                    onGuestClick={(gid) => setPopoverGuest(gid === popoverGuest ? null : gid)}
-                    onTableClick={() => setPopoverGuest(null)}
-                    forbidden={false}
-                  />
-                </div>
-              );
-            })}
+            <button type="button" onClick={() => navigate(`/shaadi/${wid}/${eventId}/seating?late`)}
+              className="kkb-focus rounded-full border border-gold-700 px-3 py-1.5 text-xs font-semibold text-ink-900 hover:bg-cream-100">
+              ⏰ {c.late}
+            </button>
+            {plan?.diff && (
+              <button type="button" onClick={() => navigate(`/shaadi/${wid}/${eventId}/seating?diff=${plan.id}`)}
+                className="kkb-focus rounded-full border border-gold-700 px-3 py-1.5 text-xs font-semibold text-ink-900 hover:bg-cream-100">
+                🔀 {c.changes}
+              </button>
+            )}
           </div>
         </div>
-      </main>
+
+        {/* Stale banner */}
+        <AnimatePresence>
+          {staleBanner && (
+            <motion.div initial={{ y: -12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }}
+              className="kkb-card-flat flex flex-wrap items-center gap-3 border-l-4 border-marigold-500 px-4 py-2.5 text-ink-900">
+              <span aria-hidden="true">📯</span>
+              <p className="flex-1 text-sm">{c.stale}</p>
+              <Button quirky onClick={() => { setStaleBanner(false); void solve("repair"); }}>{c.repair}</Button>
+              <Button variant="onCream" onClick={() => setStaleBanner(false)}>{c.later}</Button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="flex h-[calc(100vh-330px)] min-h-[460px] gap-3">
+          {/* Unseated tray */}
+          <aside className="kkb-card-flat flex w-64 shrink-0 flex-col p-3">
+            <h2 className="font-display text-md text-ink-900">
+              {unseatedIds.length ? c.notSeated(unseatedIds.length) : c.allSeated}
+            </h2>
+            <p className="mt-0.5 text-xs text-ink-600">{plan ? c.dragHint : c.firstHint}</p>
+            {unseatedIds.length > 6 && (
+              <input value={trayQuery} onChange={(e) => setTrayQuery(e.target.value)} placeholder={c.search}
+                className="kkb-paper kkb-focus mt-2 w-full px-3 py-1.5 text-sm text-ink-900" />
+            )}
+            <div className="mt-2 flex-1 space-y-1 overflow-y-auto pr-1">
+              {unseatedIds.length === 0 && (
+                <div className="pt-8 text-center">
+                  <Avatar avatar="ladki" name="Didi" size={64} expression="happy" />
+                  <p className="mt-2 text-sm text-ink-600">{c.allSeatedBody}</p>
+                </div>
+              )}
+              {trayGuests.map((g) => (
+                <DraggableGuest key={g.id} guestId={g.id} avatar={g.avatar} name={g.name} side={g.side} disabled={!plan} />
+              ))}
+            </div>
+          </aside>
+
+          {/* Board */}
+          <div className="relative flex-1 overflow-hidden rounded-card border border-gold-500/50 bg-velvet-900/60">
+            <AnimatePresence>
+              {solving && <SolvingShow progress={jobProgress} stage={jobStage} />}
+            </AnimatePresence>
+            {view === "floor" ? (
+              <FloorBoard wid={wid} eventId={eventId} hall={(layout as unknown as { hall: { widthM: number; heightM: number } }).hall}
+                tables={tables} features={(layout.features ?? []) as { id: string; type: string; x: number; y: number; label: string | null }[]}
+                seatedAt={seatedAt} violating={violatingGuests} assignments={plan?.assignments ?? {}}
+                popoverGuest={popoverGuest} popover={popover}
+                onGuestClick={(gid) => setPopoverGuest(gid === popoverGuest ? null : gid)} onBlank={() => setPopoverGuest(null)} />
+            ) : (
+              <div className="h-full overflow-auto p-4" onClick={() => setPopoverGuest(null)}>
+                <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))" }}>
+                  {tables.map((tb) => {
+                    const seated = seatedAt(tb.id);
+                    const hasViolation = seated.some((g) => violatingGuests.has(g.id));
+                    return (
+                      <div key={tb.id} className="relative">
+                        {popoverGuest && seated.some((g) => g.id === popoverGuest) && <div className="absolute left-2 top-10 z-30">{popover}</div>}
+                        <TableCard tableId={tb.id} label={tb.label} capacity={tb.capacity} warmth={tb.warmth} noise={tb.noise}
+                          accessible={tb.accessible} guests={seated} assignments={plan?.assignments ?? {}} hasViolation={hasViolation}
+                          onGuestClick={(gid) => setPopoverGuest(gid === popoverGuest ? null : gid)} onTableClick={() => setPopoverGuest(null)} forbidden={false} />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       <DragOverlay>
         {draggingGuest && (() => {
@@ -365,39 +385,43 @@ export function Seating() {
       </DragOverlay>
 
       {showLate && (
-        <LateArrivals
-          wid={wid}
-          eventId={eventId}
-          plan={plan as SeatPlan | null}
+        <LateArrivals wid={wid} eventId={eventId} plan={plan as SeatPlan | null}
           onRepair={() => { setStaleBanner(false); void solve("repair"); }}
-          onClose={() => navigate(`/shaadi/${wid}/${eventId}/seating`)}
-        />
+          onClose={() => navigate(`/shaadi/${wid}/${eventId}/seating`)} />
       )}
       {diffPid && plan && (
-        <DiffView
-          wid={wid}
-          eventId={eventId}
-          planId={diffPid}
-          currentPlan={plan as SeatPlan}
-          onClose={() => navigate(`/shaadi/${wid}/${eventId}/seating`)}
-        />
+        <DiffView wid={wid} eventId={eventId} planId={diffPid} currentPlan={plan as SeatPlan}
+          onClose={() => navigate(`/shaadi/${wid}/${eventId}/seating`)} />
       )}
     </DndContext>
   );
 }
 
-function DraggableGuest({ guestId, avatar, name, side }: { guestId: string; avatar: string; name: string; side: string }) {
-  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: guestId });
+function Stat({ label, value, tone = "text-ink-900" }: { label: string; value: string; tone?: string }) {
+  return (
+    <span className="inline-flex items-baseline gap-1.5 rounded-full bg-cream-100 px-3 py-1">
+      <b className={`kkb-num font-display text-md ${tone}`}>{value}</b>
+      <span className="text-xs text-ink-600">{label}</span>
+    </span>
+  );
+}
+
+function DraggableGuest({ guestId, avatar, name, side, disabled }: { guestId: string; avatar: string; name: string; side: string; disabled?: boolean }) {
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: guestId, disabled });
+  const sideLabel = side === "ladkewale" ? "Groom's side" : side === "ladkiwale" ? "Bride's side" : "Both sides";
   return (
     <div
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      className={`mb-1 flex cursor-grab items-center gap-2 rounded-full px-2 py-1 ${isDragging ? "opacity-40" : "hover:bg-velvet-600"}`}
+      className={`flex items-center gap-2 rounded-input border border-transparent px-2 py-1 ${disabled ? "" : "cursor-grab"} ${isDragging ? "opacity-40" : "hover:border-gold-500 hover:bg-cream-100"}`}
       style={transform ? { transform: `translate(${transform.x}px,${transform.y}px)` } : undefined}
     >
-      <Avatar avatar={avatar as "mummy"} name={name} size={36} ring={side as "ladkewale"} />
-      <span className="text-xs text-gold-300 truncate">{name}</span>
+      <Avatar avatar={avatar as "mummy"} name={name} size={34} ring={side as "ladkewale"} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold text-ink-900">{name}</span>
+        <span className="block text-[11px] text-ink-600">{sideLabel}</span>
+      </span>
     </div>
   );
 }

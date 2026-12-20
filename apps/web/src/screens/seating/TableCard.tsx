@@ -47,7 +47,7 @@ export function TableCard({ tableId, label, capacity, warmth, noise, accessible,
       className={`kkb-card-flat relative cursor-pointer p-3 transition ${borderColor} ${isOver ? "scale-[1.02]" : ""}`}
     >
       <div className="flex items-center justify-between">
-        <span className="font-display text-xs text-ink-900">{label}</span>
+        <span className="text-sm font-bold text-ink-900">{label}</span>
         <span className={`kkb-num rounded-full px-2 text-xs ${isFull ? "bg-clash-500 text-cream-50" : "bg-cream-200 text-ink-600"}`}>{fill}/{capacity}</span>
       </div>
       <div className="mt-1 flex flex-wrap gap-0.5">
@@ -63,12 +63,12 @@ export function TableCard({ tableId, label, capacity, warmth, noise, accessible,
             type="button"
             onClick={(e) => { e.stopPropagation(); onGuestClick(g.id); }}
             aria-label={g.name}
-            className="kkb-focus rounded-full"
+            className="kkb-focus relative rounded-full"
           >
             <Avatar
               avatar={g.avatar as "mummy"}
               name={g.name}
-              size={34}
+              size={36}
               ring={g.side as "ladkewale"}
               expression={hasViolation ? "stressed" : "happy"}
             />

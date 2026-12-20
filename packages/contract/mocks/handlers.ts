@@ -190,18 +190,38 @@ function startJob(wid: string, eid: string, mode: "fresh" | "repair", basePlanId
   return job;
 }
 
+/** First plan for an event with no plan yet: attending guests, family by family, into this event's tables. */
+function greedyAssignments(c: WeddingContent, eid: string): Record<string, Any> {
+  const tables: Any[] = c.layouts[eid]?.tables ?? [];
+  const rsvp: Record<string, string> = (c.rsvps as Any)[eid] ?? {};
+  const guests: Any[] = [...c.guests].filter((g: Any) => rsvp[g.id] === "yes")
+    .sort((a: Any, b: Any) => String(a.familyId ?? a.id).localeCompare(String(b.familyId ?? b.id)));
+  const out: Record<string, Any> = {};
+  const fill: Record<string, number> = {};
+  let ti = 0;
+  for (const g of guests) {
+    while (ti < tables.length && (fill[tables[ti].id] ?? 0) >= tables[ti].capacity) ti++;
+    if (ti >= tables.length) break;
+    const t = tables[ti];
+    out[g.id] = { tableId: t.id, seat: fill[t.id] ?? 0, locked: false, notified: false, notifiedAt: null };
+    fill[t.id] = (fill[t.id] ?? 0) + 1;
+  }
+  return out;
+}
+
 function materializePlan(job: MockJob): string {
   const c = contentOf(job.weddingId)!;
   if (job.donePlanId) return job.donePlanId;
   const eid = job.eventId;
-  const base = c.currentPlans[eid] ?? Object.values(c.currentPlans)[0] ?? null;
+  const base = c.currentPlans[eid] ?? null;
   const plans = (c.plans[eid] ??= []);
   const maxVersionNo = plans.reduce((m: number, p: Any) => Math.max(m, p.versionNo ?? 0), 0);
   const plan = structuredClone(base ?? {
-    id: newId("pln"), eventId: eid, assignments: {}, unseated: [],
+    id: newId("pln"), eventId: eid, assignments: greedyAssignments(c, eid), unseated: [],
     score: { total: 90, softSatisfied: 44, softTotal: 47, warmthMet: 14, warmthNeeded: 14 },
     violations: [], tablesView: [], origin: "solver",
   });
+  if (!base) plan.tablesView = rebuildTablesView(c, eid, plan);
   plan.id = newId("pln");
   plan.eventId = eid;
   plan.versionNo = maxVersionNo + 1;
